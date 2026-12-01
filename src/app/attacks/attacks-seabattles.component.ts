@@ -64,8 +64,7 @@ interface RankingLineSB {
 })
 export class AttacksSeabattlesComponent
   extends AttacksSeabattlesAbstractComponent
-  implements OnInit, OnDestroy
-{
+  implements OnInit, OnDestroy {
   private readonly attacksSeabattlesComponentChangeDetectorRef = inject(ChangeDetectorRef);
   protected override http: HttpClient;
   protected override socket: Socket;
@@ -310,7 +309,7 @@ export class AttacksSeabattlesComponent
     const url =
       this.socket.url +
       '/api/rankingSeaBattles/' +
-      this.rankingPage.toString() +
+      this.rankingPage().toString() +
       '.json';
     this.http
       .get(url)
