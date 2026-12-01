@@ -61,7 +61,7 @@
                 <span class="input-group-text" role="button" (click)="rankingPageChange(rankingPage() - 1)"
                   (keyup.enter)="rankingPageChange(rankingPage() - 1)" tabindex="0">&lt;</span>
                 <select class="form-select" #mySelect (change)="rankingPageChange(parseInt(mySelect.value))"
-                  [ngModel]="rankingPage" title="{{ 'Change page' | translate }}">
+                  [ngModel]="rankingPage()" title="{{ 'Change page' | translate }}">
                   @for (id of Tools.range(1, rankingMax()); track id) {
                   <option value="{{ id }}" [translate]="'Page ' + (id)"></option>
                   }
