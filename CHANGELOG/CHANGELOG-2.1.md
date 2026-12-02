@@ -53,3 +53,7 @@
 
 # 2.1.14
 * Fix joining an alliance
+
+# 2.1.15
+* Fix in the Sea Battles
+* Fix multiple UI issues
