@@ -185,10 +185,12 @@ export class DiplomacyComponent implements OnInit, OnDestroy {
   }
 
   setAlliance(alliance: object) {
-    this.allianceProfile.set(alliance as AllianceProfile);
+    this.allianceProfile.set({
+      ...(alliance as AllianceProfile),
+      started: 0,
+    });
     if (this.allianceProfile().pact_id) {
       this.socket.emit('alliancePactInfo', this.allianceProfile().pact_id);
     }
-    this.allianceProfile().started = 0;
   }
 }

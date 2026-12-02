@@ -128,7 +128,7 @@ export class RankingalliancesComponent implements OnInit, OnDestroy {
       '/api/rankingAlliances/' +
       this.rankingPage().toString() +
       '/' +
-      this.rankingOrder +
+      this.rankingOrder() +
       '.json';
 
     this.http
@@ -177,7 +177,7 @@ export class RankingalliancesComponent implements OnInit, OnDestroy {
 
     if (this.rankingOrder() && this.rankingOrder() != 'level') {
       void this.router.navigate([
-        '/rankingalliances/' + page.toString() + '/' + this.rankingOrder,
+        '/rankingalliances/' + page.toString() + '/' + this.rankingOrder(),
       ]);
     } else {
       void this.router.navigate(['/rankingalliances/' + page.toString()]);

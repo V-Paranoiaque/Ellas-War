@@ -93,10 +93,13 @@ export class AllianceprofileComponent implements OnInit, OnDestroy {
   triangleExclamation = triangleExclamation;
 
   constructor() {
-    this.allianceProfile().alliance_img =
-      '../assets/styles/' +
-      Tools.getStyle(this.user.getProperty('style') as string) +
-      '/default-profile.webp';
+    this.allianceProfile.update(profile => ({
+      ...profile,
+      alliance_img:
+        '../assets/styles/' +
+        Tools.getStyle(this.user.getProperty('style') as string) +
+        '/default-profile.webp',
+    }));
 
     this.subProfile1 = new Subscription();
     this.subProfile2 = new Subscription();
@@ -162,7 +165,10 @@ export class AllianceprofileComponent implements OnInit, OnDestroy {
               .get("This alliance doesn't exist")
               .subscribe((res: string) => {
                 this.allianceprofileComponentChangeDetectorRef.markForCheck();
-                this.allianceProfile().alliance_name = res;
+                this.allianceProfile.update(profile => ({
+                  ...profile,
+                  alliance_name: res,
+                }));
               });
           }
         });
@@ -171,7 +177,10 @@ export class AllianceprofileComponent implements OnInit, OnDestroy {
         .get("This alliance doesn't exist")
         .subscribe((res: string) => {
           this.allianceprofileComponentChangeDetectorRef.markForCheck();
-          this.allianceProfile().alliance_name = res;
+          this.allianceProfile.update(profile => ({
+            ...profile,
+            alliance_name: res,
+          }));
         });
     }
   }
