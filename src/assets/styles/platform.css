@@ -1,4 +1,4 @@
-/*** This file is replaced by platform's specific CSS ***/
+/*** Web only: native shells load platform-<name>.css instead (see PlatformService) ***/
 .platform-web {
   display: inline-block;
 }

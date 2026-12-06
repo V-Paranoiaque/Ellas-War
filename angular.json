@@ -86,7 +86,7 @@
                 }
               ],
               "index": {
-                "input": "merges/index.html",
+                "input": "src/index.mobile.html",
                 "output": "index.html"
               },
               "budgets": [

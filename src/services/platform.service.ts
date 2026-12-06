@@ -1,0 +1,83 @@
+import { Injectable } from '@angular/core';
+import { Capacitor } from '@capacitor/core';
+
+/**
+ * Platforms the front-end can run on:
+ * - web: regular browser (ellaswar.com, dev server)
+ * - android / ios: Capacitor native shell
+ * - electron: desktop shell (see electron/main.cjs)
+ */
+export type AppPlatform = 'web' | 'android' | 'ios' | 'electron';
+
+/** API exposed by electron/preload.cjs through contextBridge */
+export interface ElectronBridge {
+  platform: 'electron';
+  openExternal: (url: string) => Promise<void>;
+}
+
+declare global {
+  interface Window {
+    ewElectron?: ElectronBridge;
+  }
+}
+
+@Injectable({ providedIn: 'root' })
+export class PlatformService {
+  getPlatform(): AppPlatform {
+    if (window.ewElectron) {
+      return 'electron';
+    }
+    const platform = Capacitor.getPlatform();
+    if (platform === 'android' || platform === 'ios') {
+      return platform;
+    }
+    return 'web';
+  }
+
+  /** True inside the Capacitor Android/iOS shell */
+  isNative(): boolean {
+    return Capacitor.isNativePlatform();
+  }
+
+  /** Platform specific stylesheet, relative to assets/styles/ */
+  getPlatformCss(): string {
+    const platform = this.getPlatform();
+    return platform === 'web'
+      ? 'platform.css'
+      : 'platform-' + platform + '.css';
+  }
+
+  /** Open an URL in the system browser */
+  openExternal(url: string): void {
+    if (window.ewElectron) {
+      void window.ewElectron.openExternal(url);
+    } else {
+      window.open(url, '_blank', 'noopener');
+    }
+  }
+
+  /**
+   * Native Google sign-in (Android Credential Manager / iOS SDK).
+   * Returns the Google ID token to send to the server. On iOS the server
+   * client id is the web one, so the token audience is the same everywhere.
+   */
+  async googleLogin(webClientId: string, iOSClientId: string): Promise<string> {
+    // Loaded on demand to keep the plugin out of the web bundle
+    const { SocialLogin } = await import('@capgo/capacitor-social-login');
+    // Only the ID token is needed: skip the extra OAuth authorization step
+    await SocialLogin.initialize({
+      google: {
+        webClientId,
+        iOSClientId,
+        iOSServerClientId: webClientId,
+        skipAuthOnlyAuthorizationAfterSignIn: true,
+      },
+    });
+    const res = await SocialLogin.login({ provider: 'google', options: {} });
+    const result = res.result as { idToken?: string | null };
+    if (!result.idToken) {
+      throw new Error('No Google ID token received');
+    }
+    return result.idToken;
+  }
+}

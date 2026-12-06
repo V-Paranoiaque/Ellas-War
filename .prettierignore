@@ -5,6 +5,12 @@
 /tmp
 /out-tsc
 /bazel-out
+/web
+/www
+
+# Native projects (Capacitor)
+/android
+/ios
 
 # Node
 /node_modules

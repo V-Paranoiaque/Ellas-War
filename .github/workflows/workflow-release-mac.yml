@@ -3,9 +3,6 @@ name: Workflow Mac
 on:
   workflow_call:
     inputs:
-      electron:
-        required: true
-        type: string
       node:
         required: true
         type: string
@@ -32,7 +29,6 @@ jobs:
       
       - name: Install dependencies
         run: |
-          npm install -g cordova
           npm install
 
       - name: Download the project
@@ -44,8 +40,4 @@ jobs:
       
       - name: Build packages
         run: |
-          cp res/electron/build-pipeline-mac.json build.json
-          cordova platform add electron@^${{ inputs.electron }}
-          cordova build electron --no-telemetry --release
-        env:
-          GH_TOKEN: '${{ secrets.GH_TOKEN }}'
+          npm run electron:build -- --mac dmg --x64 --arm64

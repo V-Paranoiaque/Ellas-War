@@ -33,6 +33,9 @@ export const environment = {
   google: {
     client_id:
       '516434350883-uqounu7irl3u2jl42dph661dsqg0vvnj.apps.googleusercontent.com',
+    // iOS OAuth client (native sign-in in the Capacitor iOS app)
+    ios_client_id:
+      '516434350883-qo9nfv1jnp5jvgqjikcnjdvf9g0piutp.apps.googleusercontent.com',
   },
   discord: 'https://discord.gg/gbhWrPJjfh',
 };

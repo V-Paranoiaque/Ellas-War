@@ -1,8 +1,0 @@
-{
-  "electron": {
-    "mac": {
-      "package": [ "dmg" ],
-      "arch": [ "x64", "arm64" ]
-    }
-  }
-}
