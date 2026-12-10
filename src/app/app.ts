@@ -20,12 +20,8 @@ import { environment } from '../environments/environment';
 import { registerLocaleData } from '@angular/common';
 import { Subscription } from 'rxjs';
 import localeFr from '@angular/common/locales/fr';
+import { PlatformService } from '../services/platform.service';
 
-declare let cordova: {
-  InAppBrowser: {
-    open: (url: string, arg1: string, arg2: string) => object;
-  };
-};
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -42,6 +38,7 @@ export class AppComponent implements OnInit, OnDestroy {
   sanitizer = inject(DomSanitizer);
   private readonly oauthService = inject(OAuthService);
   private readonly titleService = inject(Title);
+  private readonly platform = inject(PlatformService);
 
   title = 'Ellas War';
 
@@ -58,7 +55,9 @@ export class AppComponent implements OnInit, OnDestroy {
 
     this.cssBase = './assets/styles/';
     this.cssUrl = this.setUrl(this.setStyle());
-    this.cssPlatform = this.setUrl(this.cssBase + 'platform.css');
+    this.cssPlatform = this.setUrl(
+      this.cssBase + this.platform.getPlatformCss()
+    );
 
     this.oauthInit();
 
@@ -186,11 +185,7 @@ export class AppComponent implements OnInit, OnDestroy {
         '&flowName=GeneralOAuthFlow' +
         '&nonce=' +
         token;
-      cordova.InAppBrowser.open(
-        url,
-        '_system',
-        'location=yes,clearsessioncache=yes'
-      );
+      this.platform.openExternal(url);
     });
 
     this.socket.on('oauth2Close', () => {

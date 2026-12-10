@@ -1,0 +1,15 @@
+{
+  "name": "ellaswar",
+  "productName": "EllasWar",
+  "version": "0.0.0",
+  "description": "Desktop application for the online game Ellas War",
+  "homepage": "https://ellaswar.eu",
+  "author": {
+    "name": "Ellas War Team",
+    "email": "contact@ellaswar.com"
+  },
+  "license": "AGPL-3.0-or-later",
+  "desktopName": "com.ellaswar.ewnext.desktop",
+  "main": "main.cjs",
+  "private": true
+}

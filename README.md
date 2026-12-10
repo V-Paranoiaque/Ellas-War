@@ -26,23 +26,50 @@ To scan the code and export the results to SonarQube, run `npm run sonar`.
 | Platform | Command | Artifacts |
 | ------------- | ------------- | ------------- |
 | All | `npm run build` | web & www |
-| Mobile | `npm run wbuild` | web |
-| Web |`npm run mbuild` | www |
+| Web | `npm run wbuild` | web |
+| Mobile & desktop | `npm run mbuild` | www |
 
 ### Supported platforms
 
 | Platform | Supported | Details | Google Auth | In App purchases |
 | ------------- |:-------------:| ----- |:-----:|:-----:|
-| Android | :white_check_mark: | Cordova | :white_check_mark: | :x: |
-| AppImages | :white_check_mark: | Cordova + Electron | :white_check_mark: | :x: |
-| Flatpack | :white_check_mark: | Cordova + Electron | :white_check_mark: | :x: |
-| iOS | :ballot_box_with_check: | Cordova | :white_check_mark: | :x: |
-| MacOS | :ballot_box_with_check: | Cordova + Electron | :white_check_mark: | :x: |
-| Snap | :white_check_mark: | Cordova + Electron | :white_check_mark: | :x: |
+| Android | :white_check_mark: | Capacitor | :white_check_mark: | :x: |
+| AppImages | :white_check_mark: | Electron | :white_check_mark: | :x: |
+| Flatpack | :white_check_mark: | Electron | :white_check_mark: | :x: |
+| iOS | :ballot_box_with_check: | Capacitor | :white_check_mark: | :x: |
+| MacOS | :ballot_box_with_check: | Electron | :white_check_mark: | :x: |
+| Snap | :white_check_mark: | Electron | :white_check_mark: | :x: |
 | Web | :white_check_mark: | | :white_check_mark: | :white_check_mark: |
-| Windows | :white_check_mark: | Cordova + Electron | :white_check_mark: | :x: |
+| Windows | :white_check_mark: | Electron | :white_check_mark: | :x: |
 
-It's possible to build the project for more platforms using Electron, for more information check the [Cordova documentation](https://cordova.apache.org/docs/en/latest/guide/platforms/electron/index.html).
+### Native applications
+
+All native applications use the mobile build (`npm run mbuild`, output in `www/`).
+
+#### Desktop (Electron)
+
+The Electron shell lives in `electron/` and the packaging configuration in `electron-builder.config.cjs`.
+
+| Action | Command |
+| ------------- | ------------- |
+| Run locally | `npm run mbuild && npm run electron:start` |
+| Package | `npm run electron:build -- --linux AppImage` (any electron-builder target: `snap`, `rpm`, `flatpak`, `--win msi`, `--mac dmg`...) |
+
+Packages are written in `dist/electron/`. Building a snap requires `snapcraft`, an rpm requires `rpmbuild`.
+
+#### Android & iOS (Capacitor)
+
+The native projects are `android/` and `ios/`. The app version comes from `package.json`.
+
+| Action | Command |
+| ------------- | ------------- |
+| Copy the web build to Android | `npm run mbuild && npm run android:sync` |
+| Run on a device / emulator | `npm run android:run` |
+| Open in Android Studio | `npm run android:open` |
+| Copy the web build to iOS (macOS only) | `npm run mbuild && npm run ios:sync` |
+| Open in Xcode | `npm run ios:open` |
+
+Android requires JDK 21 and the Android SDK 36, iOS requires Xcode.
 
 ### Stores
 - [Google Play Store](https://play.google.com/store/apps/details?id=com.ellaswar.ewnextmobile)

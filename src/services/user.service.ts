@@ -1,18 +1,10 @@
-import {
-  Component,
-  Injectable,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, Injectable, inject, signal } from '@angular/core';
 import { OAuthService } from 'angular-oauth2-oidc';
 import { Router } from '@angular/router';
 import { environment } from './../environments/environment';
 import { SocketComponent as Socket } from './socketio.service';
 import { ToolsComponent as Tools } from './tools.service';
-
-declare let device: {
-  platform: string;
-};
+import { PlatformService } from './platform.service';
 
 type UserInfo = Record<string, unknown>;
 
@@ -33,6 +25,7 @@ export class UserComponent {
   private readonly router = inject(Router);
   private readonly oauthService = inject(OAuthService);
   private readonly socket = inject(Socket);
+  private readonly platform = inject(PlatformService);
 
   private readonly initSignal = signal(0);
   private readonly infoSignal = signal<UserInfo>({});
@@ -484,7 +477,7 @@ export class UserComponent {
     if (
       datas.ress_lvl &&
       this.getPropertyNb('level') >=
-      datas.ress_lvl[ress as keyof typeof datas.ress_lvl]
+        datas.ress_lvl[ress as keyof typeof datas.ress_lvl]
     ) {
       return true;
     } else {
@@ -575,24 +568,24 @@ export class UserComponent {
     if (environment.mobile == 0) {
       this.oauthService.initImplicitFlow();
     }
-    //Native Cordova plugin
-    else if (device.platform == 'Android' || device.platform == 'iOS') {
-      const plugins = window['plugins' as keyof typeof window];
-      plugins.googleplus.login(
-        {
-          scopes: 'profile email',
-          webClientId: environment.google.client_id,
-        },
-        (obj: { idToken: string }) => {
-          this.socket.emit('mobileGoogle', {
-            token: obj.idToken,
-            extra: this.getExtra(),
-          });
-        },
-        (msg: Error) => {
-          alert('error: ' + msg.toString());
-        }
-      );
+    //Native Google sign-in (Capacitor Android/iOS)
+    else if (this.platform.isNative()) {
+      this.platform
+        .googleLogin(
+          environment.google.client_id,
+          environment.google.ios_client_id
+        )
+        .then(
+          (idToken: string) => {
+            this.socket.emit('mobileGoogle', {
+              token: idToken,
+              extra: this.getExtra(),
+            });
+          },
+          (msg: unknown) => {
+            alert('error: ' + String(msg));
+          }
+        );
     } else {
       this.socket.emit('oauth2Server', {
         extra: this.getExtra(),
