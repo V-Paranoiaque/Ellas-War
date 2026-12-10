@@ -4,6 +4,13 @@
 // "mobile" build (www/) is shipped as an extra resource.
 const { version } = require('./package.json');
 
+const snapBase = process.env.EW_SNAP_BASE === 'core24' ? 'core24' : 'core22';
+const snapOptions = {
+  grade: 'stable',
+  confinement: 'strict',
+  summary: 'Online strategy game in ancient Greece',
+};
+
 /** @type {import('electron-builder').Configuration} */
 module.exports = {
   appId: 'com.ellaswar.ewnext',
@@ -34,12 +41,17 @@ module.exports = {
     },
   },
   // Snap name comes from electron/package.json ("ellaswar", as on snapcraft.io)
+  // EW_SNAP_BASE=core24 builds with snapcraft in LXD (x64, arm64), otherwise
+  // core22 with electron-builder's prebuilt template (armv7l)
   snapcraft: {
-    base: 'core22',
-    core22: {
-      grade: 'stable',
-      confinement: 'strict',
-      summary: 'Online strategy game in ancient Greece',
+    base: snapBase,
+    core22: snapOptions,
+    core24: {
+      ...snapOptions,
+      useLXD: true,
+      // The gnome extension adds the desktop/display/GPU plugs, but not the
+      // network one needed to reach the game server
+      plugs: ['browser-support', 'network', 'audio-playback'],
     },
   },
   flatpak: {
