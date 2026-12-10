@@ -10,11 +10,11 @@ jobs:
 
     steps:
       - name: Download the mobile project
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: "mobile.zip"
       - name: Download the web project
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: "web.zip"
 
