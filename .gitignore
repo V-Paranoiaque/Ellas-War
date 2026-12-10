@@ -56,11 +56,9 @@ Thumbs.db
 /web.tar
 /web.zip
 
-# Cordova
-/plugins/
-/platforms/
+# Native apps (Electron / Capacitor)
 /www
-build.json
+/dist
 
 # Certs
 *.keystore

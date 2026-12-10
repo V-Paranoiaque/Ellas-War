@@ -13,13 +13,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ inputs.node }}
       
       - name: Cache node modules
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.npm
           key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}
@@ -27,7 +27,7 @@ jobs:
             ${{ runner.os }}-build
       
       - name: Cache www directory
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/work/Ellas-War/Ellas-War/www
           key: www-${{ github.run_id }}
@@ -49,13 +49,13 @@ jobs:
           zip -r mobile.zip www
 
       - name: Upload web zip file to release
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           path: /home/runner/work/Ellas-War/Ellas-War/web.zip
           name: web.zip
           compression-level: 0
       - name: Upload mobile zip file to release
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           path: /home/runner/work/Ellas-War/Ellas-War/mobile.zip
           name: mobile.zip

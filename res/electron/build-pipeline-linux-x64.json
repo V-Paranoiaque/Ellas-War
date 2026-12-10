@@ -1,9 +1,0 @@
-{
-  "electron": {
-    "linux": {
-      "package": ["AppImage", "apk", "flatpak", "rpm", "snap"],
-      "arch": [ "x64" ],
-      "category": "Game"
-    }
-  }
-}

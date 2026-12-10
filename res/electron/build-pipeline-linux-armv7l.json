@@ -1,9 +1,0 @@
-{
-  "electron": {
-    "linux": {
-      "package": ["AppImage", "apk", "rpm", "snap"],
-      "arch": [ "armv7l" ],
-      "category": "Game"
-    }
-  }
-}

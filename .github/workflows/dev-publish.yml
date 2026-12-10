@@ -8,13 +8,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
       
       - name: Cache node modules
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.npm
           key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}
@@ -33,25 +33,17 @@ jobs:
           npm run mbuild
 
       - name: Install Snapcraft
-        uses: samuelmeuli/action-snapcraft@v2
+        uses: samuelmeuli/action-snapcraft@v3
       
-      - name: Install dependencies
+      - name: Build snap package
         run: |
-          npm install -g cordova
-      
-      - name: Build packages
-        run: |
-          cordova platform add electron@^${{ env.electron }}
-          cp res/electron/build-snap-dev.json build.json
-          cordova build electron --no-telemetry --edge
+          npm run electron:build -- --linux snap --x64
         env:
-          GH_TOKEN: '${{ secrets.GH_TOKEN }}'
-          electron: 4.0.0
-          SNAPCRAFT_STORE_CREDENTIALS: '${{ secrets.snapcraft_token_edge }}'
-      
+          SNAPCRAFT_BUILD_ENVIRONMENT: host
+
       - name: Publish Snap
         run: |
-          FILE=$(ls platforms/electron/build/*.snap)
+          FILE=$(ls dist/electron/*.snap)
           for i in $FILE
           do
             snapcraft upload --release=edge $i

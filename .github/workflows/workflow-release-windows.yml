@@ -3,9 +3,6 @@ name: Workflow Windows
 on:
   workflow_call:
     inputs:
-      electron:
-        required: true
-        type: string
       node:
         required: true
         type: string
@@ -16,8 +13,8 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ inputs.node }}
   
@@ -27,7 +24,7 @@ jobs:
           echo "::set-output name=dir::$(npm config get cache)"
       
       - name: Cache node modules
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ steps.npm-cache.outputs.dir }}
           key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
@@ -36,11 +33,10 @@ jobs:
       
       - name: Install dependencies
         run: |
-          npm install -g cordova
           npm install
   
       - name: Download the project
-        uses: robinraju/release-downloader@v1.9
+        uses: robinraju/release-downloader@v1.13
         with:
           latest: true
           fileName: "mobile.zip"
@@ -49,7 +45,7 @@ jobs:
   
       - name: Write pfx cert
         id: write_pfx
-        uses: timheuer/base64-to-file@v1
+        uses: timheuer/base64-to-file@v2
         with:
           fileName: 'sign_TemporaryKey.pfx'
           encodedString: ${{ secrets.WINDOWS_BUILD_KEY }}
@@ -57,24 +53,22 @@ jobs:
       - name: Build packages
         run: |
           cp ${{ env.KEY_PATH }} sign_TemporaryKey.pfx
-          cp res/electron/build-pipeline-windows-appx.json build.json
-          cordova platform add electron@^${{ inputs.electron }}
-          cp -r res/electron/appx platforms/electron/build-res/
-          cordova build electron --no-telemetry --release
+          npm run electron:build -- --win appx --x64 --ia32 --arm64
           rm sign_TemporaryKey.pfx
         env:
+          CSC_LINK: sign_TemporaryKey.pfx
           CSC_KEY_PASSWORD: '${{ secrets.CSC_KEY_PASSWORD }}'
-          GH_TOKEN: '${{ secrets.GH_TOKEN }}'
           KEY_PATH: ${{ steps.write_pfx.outputs.filePath }}
   package-windows-msi-x86:
     name: "Build windows x86 msi packages"
     runs-on: windows-latest
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: ${{ inputs.node }}
+          # 22 is the last compatible version with x86 win
+          node-version: 22
   
       - name: Get npm cache directory
         id: npm-cache
@@ -82,7 +76,7 @@ jobs:
           echo "::set-output name=dir::$(npm config get cache)"
       
       - name: Cache node modules
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ steps.npm-cache.outputs.dir }}
           key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
@@ -91,12 +85,11 @@ jobs:
       
       - name: Install dependencies
         run: |
-          npm install -g cordova
           npm install
-          npm install --save electron@43
+          npm install --save-dev electron@43
 
       - name: Download the project
-        uses: robinraju/release-downloader@v1.9
+        uses: robinraju/release-downloader@v1.13
         with:
           latest: true
           fileName: "mobile.zip"
@@ -105,7 +98,7 @@ jobs:
   
       - name: Write pfx cert
         id: write_pfx
-        uses: timheuer/base64-to-file@v1
+        uses: timheuer/base64-to-file@v2
         with:
           fileName: 'sign_TemporaryKey.pfx'
           encodedString: ${{ secrets.WINDOWS_BUILD_KEY }}
@@ -113,22 +106,19 @@ jobs:
       - name: Build packages
         run: |
           cp ${{ env.KEY_PATH }} sign_TemporaryKey.pfx
-          cordova platform add electron@^${{ inputs.electron }}
-          cp -r res/electron/appx platforms/electron/build-res/
-          cp res/electron/build-pipeline-windows-x86-msi.json build.json
-          cordova build electron --no-telemetry --release
+          npm run electron:build -- --win msi --ia32
           rm sign_TemporaryKey.pfx
         env:
+          CSC_LINK: sign_TemporaryKey.pfx
           CSC_KEY_PASSWORD: '${{ secrets.CSC_KEY_PASSWORD }}'
-          GH_TOKEN: '${{ secrets.GH_TOKEN }}'
           KEY_PATH: ${{ steps.write_pfx.outputs.filePath }}
   package-windows-msi-x64:
     name: "Build windows x64 msi packages"
     runs-on: windows-latest
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ inputs.node }}
 
@@ -138,7 +128,7 @@ jobs:
           echo "::set-output name=dir::$(npm config get cache)"
       
       - name: Cache node modules
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ steps.npm-cache.outputs.dir }}
           key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
@@ -147,11 +137,10 @@ jobs:
       
       - name: Install dependencies
         run: |
-          npm install -g cordova
           npm install
 
       - name: Download the project
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: "mobile.zip"
       - name: Extract the project
@@ -159,7 +148,7 @@ jobs:
 
       - name: Write pfx cert
         id: write_pfx
-        uses: timheuer/base64-to-file@v1
+        uses: timheuer/base64-to-file@v2
         with:
           fileName: 'sign_TemporaryKey.pfx'
           encodedString: ${{ secrets.WINDOWS_BUILD_KEY }}
@@ -167,12 +156,9 @@ jobs:
       - name: Build packages
         run: |
           cp ${{ env.KEY_PATH }} sign_TemporaryKey.pfx
-          cordova platform add electron@^${{ inputs.electron }}
-          cp -r res/electron/appx platforms/electron/build-res/
-          cp res/electron/build-pipeline-windows-msi.json build.json
-          cordova build electron --no-telemetry --release
+          npm run electron:build -- --win msi --x64
           rm sign_TemporaryKey.pfx
         env:
+          CSC_LINK: sign_TemporaryKey.pfx
           CSC_KEY_PASSWORD: '${{ secrets.CSC_KEY_PASSWORD }}'
-          GH_TOKEN: '${{ secrets.GH_TOKEN }}'
           KEY_PATH: ${{ steps.write_pfx.outputs.filePath }}

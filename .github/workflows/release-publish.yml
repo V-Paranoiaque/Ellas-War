@@ -11,7 +11,7 @@ jobs:
     uses: ./.github/workflows/workflow-release-prepare.yml
     secrets: inherit
     with:
-      node: 22
+      node: 24
   
   #Android
   package-android:
@@ -19,8 +19,7 @@ jobs:
     secrets: inherit
     needs: prepare
     with:
-      android: 13.0.0
-      node: 22
+      node: 24
 
   #Upload ZIP
   zip:
