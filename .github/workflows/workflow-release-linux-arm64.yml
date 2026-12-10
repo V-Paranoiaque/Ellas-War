@@ -54,11 +54,7 @@ jobs:
 
       - name: Build packages
         run: |
-          npm run electron:build -- --linux AppImage apk flatpak rpm --arm64
-
-      - name: Build snap package
-        run: |
-          npm run electron:build -- --linux snap --arm64
+          npm run electron:build -- --linux AppImage apk flatpak rpm snap --arm64
         env:
           EW_SNAP_BASE: core24
       
