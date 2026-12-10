@@ -53,7 +53,7 @@ jobs:
 
       - name: Build snap package
         run: |
-          sudo SNAPCRAFT_BUILD_ENVIRONMENT=host USE_SYSTEM_FPM=true npm run electron:build -- --linux snap --arm64
+          sudo env "PATH=$PATH" SNAPCRAFT_BUILD_ENVIRONMENT=host USE_SYSTEM_FPM=true npm run electron:build -- --linux snap --arm64
         env:
           SNAPCRAFT_BUILD_ENVIRONMENT: host
           USE_SYSTEM_FPM: true
