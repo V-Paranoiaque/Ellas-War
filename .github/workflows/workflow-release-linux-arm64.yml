@@ -54,7 +54,7 @@ jobs:
 
       - name: Build packages
         run: |
-          npm run electron:build -- --linux AppImage apk flatpak rpm snap --arm64
+          npm run electron:build -- --linux AppImage apk flatpak rpm snap --arm64 --publish always
         env:
           EW_SNAP_BASE: core24
           GH_TOKEN: '${{ secrets.GH_TOKEN }}'

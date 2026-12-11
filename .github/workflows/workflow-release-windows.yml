@@ -73,7 +73,7 @@ jobs:
             Sort-Object { [version]$_.Directory.Parent.Name } | Select-Object -Last 1
           $env:ELECTRON_BUILDER_WINDOWS_KITS_PATH = $makeappx.DirectoryName
           Write-Host "Windows Kits: $env:ELECTRON_BUILDER_WINDOWS_KITS_PATH"
-          npm run electron:build -- --win appx --x64 --arm64
+          npm run electron:build -- --win appx --x64 --arm64 --publish always
         env:
           GH_TOKEN: '${{ secrets.GH_TOKEN }}'
   package-windows-appx-x86:
@@ -135,6 +135,6 @@ jobs:
 
       - name: Build packages
         run: |
-          npm run electron:build -- --win appx --ia32
+          npm run electron:build -- --win appx --ia32 --publish always
         env:
           GH_TOKEN: '${{ secrets.GH_TOKEN }}'

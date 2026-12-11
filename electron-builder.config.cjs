@@ -33,7 +33,15 @@ module.exports = {
     { from: 'res/electron/icon@2x.png', to: 'icon.png' },
   ],
   artifactName: '${name}-${version}-${arch}.${ext}',
-  publish: null,
+  // `--publish always` (release workflows, needs GH_TOKEN) uploads the
+  // packages to the draft GitHub release v<version>, created if missing.
+  // Snap and AppX are never uploaded there (they go to their stores).
+  publish: {
+    provider: 'github',
+    owner: 'V-Paranoiaque',
+    repo: 'Ellas-War',
+    releaseType: 'draft',
+  },
 
   linux: {
     icon: 'res/electron/icon@2x.png',

@@ -43,7 +43,7 @@ jobs:
 
       - name: Build snap package
         run: |
-          npm run electron:build -- --linux snap --x64
+          npm run electron:build -- --linux snap --x64 --publish never
         env:
           EW_SNAP_BASE: core24
 

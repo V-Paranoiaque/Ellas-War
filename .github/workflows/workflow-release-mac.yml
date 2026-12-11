@@ -40,6 +40,6 @@ jobs:
       
       - name: Build packages
         run: |
-          npm run electron:build -- --mac dmg --x64 --arm64
+          npm run electron:build -- --mac dmg --x64 --arm64 --publish always
         env:
           GH_TOKEN: '${{ secrets.GH_TOKEN }}'
