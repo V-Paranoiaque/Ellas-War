@@ -17,6 +17,10 @@ module.exports = {
   productName: 'EllasWar',
   copyright: 'Copyright © Ellas War Team',
   extraMetadata: { version },
+  // The legacy winCodeSign-2.6.0 signtool fails to sign appx on the
+  // windows-latest runners ("SignTool Error: A required function is not
+  // present"): use the Windows Kits 10.0.26100 bundle (makeappx + signtool)
+  toolsets: { winCodeSign: '1.1.0' },
   directories: {
     app: 'electron',
     buildResources: 'res/electron',
@@ -62,6 +66,11 @@ module.exports = {
   win: {
     icon: 'res/electron/icon.png',
     target: ['msi'],
+    // CI imports the pfx into the Windows certificate store and signs by
+    // thumbprint, so the password is never on the signtool command line
+    ...(process.env.WIN_CERT_SHA1 && {
+      signtoolOptions: { certificateSha1: process.env.WIN_CERT_SHA1 },
+    }),
   },
   appx: {
     applicationId: 'PearlDev.EllasWar',

@@ -50,15 +50,23 @@ jobs:
           fileName: 'sign_TemporaryKey.pfx'
           encodedString: ${{ secrets.WINDOWS_BUILD_KEY }}
    
-      - name: Build packages
+      # Sign from the certificate store by thumbprint (WIN_CERT_SHA1, see
+      # electron-builder.config.cjs): the password never reaches the signtool
+      # command line that electron-builder prints when signing fails
+      - name: Import the signing certificate
         run: |
-          cp ${{ env.KEY_PATH }} sign_TemporaryKey.pfx
-          npm run electron:build -- --win appx --x64 --arm64
-          rm sign_TemporaryKey.pfx
+          $password = ConvertTo-SecureString -String $env:CSC_KEY_PASSWORD.Trim() -AsPlainText -Force
+          $cert = Import-PfxCertificate -FilePath $env:KEY_PATH -CertStoreLocation Cert:\CurrentUser\My -Password $password |
+            Where-Object HasPrivateKey | Select-Object -First 1
+          "WIN_CERT_SHA1=$($cert.Thumbprint)" >> $env:GITHUB_ENV
+          Remove-Item $env:KEY_PATH
         env:
-          CSC_LINK: sign_TemporaryKey.pfx
           CSC_KEY_PASSWORD: '${{ secrets.CSC_KEY_PASSWORD }}'
           KEY_PATH: ${{ steps.write_pfx.outputs.filePath }}
+
+      - name: Build packages
+        run: |
+          npm run electron:build -- --win appx --x64 --arm64
   package-windows-appx-x86:
     name: "Build windows store packages x86"
     runs-on: windows-latest
@@ -102,15 +110,23 @@ jobs:
           fileName: 'sign_TemporaryKey.pfx'
           encodedString: ${{ secrets.WINDOWS_BUILD_KEY }}
    
-      - name: Build packages
+      # Sign from the certificate store by thumbprint (WIN_CERT_SHA1, see
+      # electron-builder.config.cjs): the password never reaches the signtool
+      # command line that electron-builder prints when signing fails
+      - name: Import the signing certificate
         run: |
-          cp ${{ env.KEY_PATH }} sign_TemporaryKey.pfx
-          npm run electron:build -- --win appx --ia32
-          rm sign_TemporaryKey.pfx
+          $password = ConvertTo-SecureString -String $env:CSC_KEY_PASSWORD.Trim() -AsPlainText -Force
+          $cert = Import-PfxCertificate -FilePath $env:KEY_PATH -CertStoreLocation Cert:\CurrentUser\My -Password $password |
+            Where-Object HasPrivateKey | Select-Object -First 1
+          "WIN_CERT_SHA1=$($cert.Thumbprint)" >> $env:GITHUB_ENV
+          Remove-Item $env:KEY_PATH
         env:
-          CSC_LINK: sign_TemporaryKey.pfx
           CSC_KEY_PASSWORD: '${{ secrets.CSC_KEY_PASSWORD }}'
           KEY_PATH: ${{ steps.write_pfx.outputs.filePath }}
+
+      - name: Build packages
+        run: |
+          npm run electron:build -- --win appx --ia32
   package-windows-msi-x86:
     name: "Build windows x86 msi packages"
     runs-on: windows-latest
@@ -155,15 +171,23 @@ jobs:
           fileName: 'sign_TemporaryKey.pfx'
           encodedString: ${{ secrets.WINDOWS_BUILD_KEY }}
    
-      - name: Build packages
+      # Sign from the certificate store by thumbprint (WIN_CERT_SHA1, see
+      # electron-builder.config.cjs): the password never reaches the signtool
+      # command line that electron-builder prints when signing fails
+      - name: Import the signing certificate
         run: |
-          cp ${{ env.KEY_PATH }} sign_TemporaryKey.pfx
-          npm run electron:build -- --win msi --ia32
-          rm sign_TemporaryKey.pfx
+          $password = ConvertTo-SecureString -String $env:CSC_KEY_PASSWORD.Trim() -AsPlainText -Force
+          $cert = Import-PfxCertificate -FilePath $env:KEY_PATH -CertStoreLocation Cert:\CurrentUser\My -Password $password |
+            Where-Object HasPrivateKey | Select-Object -First 1
+          "WIN_CERT_SHA1=$($cert.Thumbprint)" >> $env:GITHUB_ENV
+          Remove-Item $env:KEY_PATH
         env:
-          CSC_LINK: sign_TemporaryKey.pfx
           CSC_KEY_PASSWORD: '${{ secrets.CSC_KEY_PASSWORD }}'
           KEY_PATH: ${{ steps.write_pfx.outputs.filePath }}
+
+      - name: Build packages
+        run: |
+          npm run electron:build -- --win msi --ia32
   package-windows-msi-x64:
     name: "Build windows x64 msi packages"
     runs-on: windows-latest
@@ -206,12 +230,20 @@ jobs:
           fileName: 'sign_TemporaryKey.pfx'
           encodedString: ${{ secrets.WINDOWS_BUILD_KEY }}
     
-      - name: Build packages
+      # Sign from the certificate store by thumbprint (WIN_CERT_SHA1, see
+      # electron-builder.config.cjs): the password never reaches the signtool
+      # command line that electron-builder prints when signing fails
+      - name: Import the signing certificate
         run: |
-          cp ${{ env.KEY_PATH }} sign_TemporaryKey.pfx
-          npm run electron:build -- --win msi --x64
-          rm sign_TemporaryKey.pfx
+          $password = ConvertTo-SecureString -String $env:CSC_KEY_PASSWORD.Trim() -AsPlainText -Force
+          $cert = Import-PfxCertificate -FilePath $env:KEY_PATH -CertStoreLocation Cert:\CurrentUser\My -Password $password |
+            Where-Object HasPrivateKey | Select-Object -First 1
+          "WIN_CERT_SHA1=$($cert.Thumbprint)" >> $env:GITHUB_ENV
+          Remove-Item $env:KEY_PATH
         env:
-          CSC_LINK: sign_TemporaryKey.pfx
           CSC_KEY_PASSWORD: '${{ secrets.CSC_KEY_PASSWORD }}'
           KEY_PATH: ${{ steps.write_pfx.outputs.filePath }}
+
+      - name: Build packages
+        run: |
+          npm run electron:build -- --win msi --x64
