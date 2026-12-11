@@ -35,7 +35,7 @@ module.exports = {
   artifactName: '${name}-${version}-${arch}.${ext}',
   // `--publish always` (release workflows, needs GH_TOKEN) uploads the
   // packages to the draft GitHub release v<version>, created if missing.
-  // Snap and AppX are never uploaded there (they go to their stores).
+  // Snaps go to the Snap Store instead (see snapcraft).
   publish: {
     provider: 'github',
     owner: 'V-Paranoiaque',
@@ -57,6 +57,9 @@ module.exports = {
   // core22 with electron-builder's prebuilt template (armv7l)
   snapcraft: {
     base: snapBase,
+    // `--publish always` uploads the snap with SNAPCRAFT_STORE_CREDENTIALS;
+    // without this, electron-builder releases it to the "edge" channel
+    publish: { provider: 'snapStore', channels: ['stable'] },
     core22: snapOptions,
     core24: {
       ...snapOptions,
