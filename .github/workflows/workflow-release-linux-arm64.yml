@@ -35,10 +35,15 @@ jobs:
       
       - name: Install Snapcraft
         uses: samuelmeuli/action-snapcraft@v3
-      
+
+      # The core24 snap is built by snapcraft inside an LXD container
+      - name: Setup LXD
+        uses: canonical/setup-lxd@v1
+        with:
+          channel: latest/stable
+
       - name: Install dependencies
         run: |
-          sudo snap install multipass --edge
           sudo apt update -qq
           sudo apt install -y -qq flatpak-builder rpm 
           sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
@@ -49,14 +54,9 @@ jobs:
 
       - name: Build packages
         run: |
-          npm run electron:build -- --linux AppImage apk flatpak rpm --arm64
-
-      - name: Build snap package
-        run: |
-          sudo env "PATH=$PATH" SNAPCRAFT_BUILD_ENVIRONMENT=host USE_SYSTEM_FPM=true npm run electron:build -- --linux snap --arm64
+          npm run electron:build -- --linux AppImage apk flatpak rpm snap --arm64
         env:
-          SNAPCRAFT_BUILD_ENVIRONMENT: host
-          USE_SYSTEM_FPM: true
+          EW_SNAP_BASE: core24
       
       - name: Publish Snap
         run: |

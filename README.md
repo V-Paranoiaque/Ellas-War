@@ -53,7 +53,7 @@ The Electron shell lives in `electron/` and the packaging configuration in `elec
 | Action | Command |
 | ------------- | ------------- |
 | Run locally | `npm run mbuild && npm run electron:start` |
-| Package | `npm run electron:build -- --linux AppImage` (any electron-builder target: `snap`, `rpm`, `flatpak`, `--win msi`, `--mac dmg`...) |
+| Package | `npm run electron:build -- --linux AppImage` (any electron-builder target: `snap`, `rpm`, `flatpak`, `--win appx`, `--mac dmg`...) |
 
 Packages are written in `dist/electron/`. Building a snap requires `snapcraft`, an rpm requires `rpmbuild`.
 

@@ -35,7 +35,13 @@ jobs:
       
       - name: Install Snapcraft
         uses: samuelmeuli/action-snapcraft@v3
-      
+
+      # The core24 snap is built by snapcraft inside an LXD container
+      - name: Setup LXD
+        uses: canonical/setup-lxd@v1
+        with:
+          channel: latest/stable
+
       - name: Install dependencies
         run: |
           sudo apt update -qq
@@ -50,7 +56,7 @@ jobs:
         run: |
           npm run electron:build -- --linux AppImage apk flatpak rpm snap --x64
         env:
-          SNAPCRAFT_BUILD_ENVIRONMENT: host
+          EW_SNAP_BASE: core24
 
       - name: Publish Snap
         run: |

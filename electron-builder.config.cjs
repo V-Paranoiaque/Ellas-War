@@ -4,12 +4,23 @@
 // "mobile" build (www/) is shipped as an extra resource.
 const { version } = require('./package.json');
 
+const snapBase = process.env.EW_SNAP_BASE === 'core24' ? 'core24' : 'core22';
+const snapOptions = {
+  grade: 'stable',
+  confinement: 'strict',
+  summary: 'Online strategy game in ancient Greece',
+};
+
 /** @type {import('electron-builder').Configuration} */
 module.exports = {
   appId: 'com.ellaswar.ewnext',
   productName: 'EllasWar',
   copyright: 'Copyright © Ellas War Team',
   extraMetadata: { version },
+  // The legacy winCodeSign-2.6.0 signtool fails to sign appx on the
+  // windows-latest runners ("SignTool Error: A required function is not
+  // present"): use the Windows Kits 10.0.26100 bundle (makeappx + signtool)
+  toolsets: { winCodeSign: '1.1.0' },
   directories: {
     app: 'electron',
     buildResources: 'res/electron',
@@ -34,12 +45,17 @@ module.exports = {
     },
   },
   // Snap name comes from electron/package.json ("ellaswar", as on snapcraft.io)
+  // EW_SNAP_BASE=core24 builds with snapcraft in LXD (x64, arm64), otherwise
+  // core22 with electron-builder's prebuilt template (armv7l)
   snapcraft: {
-    base: 'core22',
-    core22: {
-      grade: 'stable',
-      confinement: 'strict',
-      summary: 'Online strategy game in ancient Greece',
+    base: snapBase,
+    core22: snapOptions,
+    core24: {
+      ...snapOptions,
+      useLXD: true,
+      // The gnome extension adds the desktop/display/GPU plugs, but not the
+      // network one needed to reach the game server
+      plugs: ['browser-support', 'network', 'audio-playback'],
     },
   },
   flatpak: {
@@ -49,7 +65,12 @@ module.exports = {
 
   win: {
     icon: 'res/electron/icon.png',
-    target: ['msi'],
+    target: ['appx'],
+    // CI imports the pfx into the Windows certificate store and signs by
+    // thumbprint, so the password is never on the signtool command line
+    ...(process.env.WIN_CERT_SHA1 && {
+      signtoolOptions: { certificateSha1: process.env.WIN_CERT_SHA1 },
+    }),
   },
   appx: {
     applicationId: 'PearlDev.EllasWar',
