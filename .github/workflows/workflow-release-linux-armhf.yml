@@ -47,15 +47,6 @@ jobs:
         run: |
           npm run electron:build -- --linux AppImage apk rpm snap --armv7l --publish always
         env:
-          SNAPCRAFT_BUILD_ENVIRONMENT: host
           GH_TOKEN: '${{ secrets.GH_TOKEN }}'
-      
-      - name: Publish Snap
-        run: |
-          FILE=$(ls dist/electron/*.snap)
-          for i in $FILE
-          do
-            snapcraft upload --release=stable $i
-          done
-        env:
+          SNAPCRAFT_BUILD_ENVIRONMENT: host
           SNAPCRAFT_STORE_CREDENTIALS: '${{ secrets.SNAPCRAFT_TOKEN }}'

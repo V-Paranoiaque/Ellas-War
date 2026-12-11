@@ -58,13 +58,4 @@ jobs:
         env:
           EW_SNAP_BASE: core24
           GH_TOKEN: '${{ secrets.GH_TOKEN }}'
-
-      - name: Publish Snap
-        run: |
-          FILE=$(ls dist/electron/*.snap)
-          for i in $FILE
-          do
-            snapcraft upload --release=stable $i
-          done
-        env:
           SNAPCRAFT_STORE_CREDENTIALS: '${{ secrets.SNAPCRAFT_TOKEN }}'
