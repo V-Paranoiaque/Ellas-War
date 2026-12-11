@@ -66,6 +66,13 @@ jobs:
 
       - name: Build packages
         run: |
+          # The winCodeSign 1.1.0 toolset picks makeappx/signtool by target
+          # arch: the arm64 tools cannot run on this x64 runner (spawn UNKNOWN).
+          # Use the runner's x64 Windows SDK tools for every arch instead.
+          $makeappx = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\makeappx.exe" |
+            Sort-Object { [version]$_.Directory.Parent.Name } | Select-Object -Last 1
+          $env:ELECTRON_BUILDER_WINDOWS_KITS_PATH = $makeappx.DirectoryName
+          Write-Host "Windows Kits: $env:ELECTRON_BUILDER_WINDOWS_KITS_PATH"
           npm run electron:build -- --win appx --x64 --arm64
   package-windows-appx-x86:
     name: "Build windows store packages x86"
