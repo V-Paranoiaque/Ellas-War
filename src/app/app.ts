@@ -171,21 +171,18 @@ export class AppComponent implements OnInit, OnDestroy {
 
     this.socket.on('oauth2Server', (token: string) => {
       this.appComponentChangeDetectorRef.markForCheck();
-      const url =
-        'https://accounts.google.com/o/oauth2/v2/auth/identifier' +
-        '?client_id=' +
-        environment.google.client_id +
-        '&response_type=id_token token' +
-        '&state=' +
-        token +
-        '&redirect_uri=' +
-        this.user.config.url +
-        '/auth/google' +
-        '&scope=profile email' +
-        '&flowName=GeneralOAuthFlow' +
-        '&nonce=' +
-        token;
-      this.platform.openExternal(url);
+      // Standard OAuth endpoint
+      const params = new URLSearchParams({
+        client_id: environment.google.client_id,
+        response_type: 'id_token token',
+        state: token,
+        redirect_uri: this.user.config.url + '/auth/google',
+        scope: 'profile email',
+        nonce: token,
+      });
+      this.platform.openExternal(
+        'https://accounts.google.com/o/oauth2/v2/auth?' + params.toString()
+      );
     });
 
     this.socket.on('oauth2Close', () => {
