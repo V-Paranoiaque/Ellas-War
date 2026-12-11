@@ -65,7 +65,7 @@ module.exports = {
 
   win: {
     icon: 'res/electron/icon.png',
-    target: ['msi'],
+    target: ['appx'],
     // CI imports the pfx into the Windows certificate store and signs by
     // thumbprint, so the password is never on the signtool command line
     ...(process.env.WIN_CERT_SHA1 && {
