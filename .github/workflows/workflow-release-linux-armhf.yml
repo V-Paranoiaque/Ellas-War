@@ -48,6 +48,7 @@ jobs:
           npm run electron:build -- --linux AppImage apk rpm snap --armv7l
         env:
           SNAPCRAFT_BUILD_ENVIRONMENT: host
+          GH_TOKEN: '${{ secrets.GH_TOKEN }}'
       
       - name: Publish Snap
         run: |

@@ -74,6 +74,8 @@ jobs:
           $env:ELECTRON_BUILDER_WINDOWS_KITS_PATH = $makeappx.DirectoryName
           Write-Host "Windows Kits: $env:ELECTRON_BUILDER_WINDOWS_KITS_PATH"
           npm run electron:build -- --win appx --x64 --arm64
+        env:
+          GH_TOKEN: '${{ secrets.GH_TOKEN }}'
   package-windows-appx-x86:
     name: "Build windows store packages x86"
     runs-on: windows-latest
@@ -134,3 +136,5 @@ jobs:
       - name: Build packages
         run: |
           npm run electron:build -- --win appx --ia32
+        env:
+          GH_TOKEN: '${{ secrets.GH_TOKEN }}'
