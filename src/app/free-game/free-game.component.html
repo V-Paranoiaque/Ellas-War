@@ -7,7 +7,9 @@
         <div class="column left-column flex-grow-1"></div>
         <div class="card">
           <div class="card-body">
-            <h1 class="text-center" [translate]="'Ellas War, a free game'"></h1>
+            <h1 class="text-center" [translate]="'Ellas War, a community-driven strategy game'"></h1>
+
+            <p class="text-center" [translate]="'Ellas War is a multiplayer strategy game set in ancient Greece, played in your browser or with our apps. It is funded by its players, and its website and apps are open source.'"></p>
 
             <br />
 
@@ -19,9 +21,16 @@
             <br />
             <br />
 
-            <h2 class="text-center" [translate]="'Functioning of the Favors'"></h2>
+            <h2 class="text-center" [translate]="'How Favors Work'"></h2>
 
             <p [translate]="'When purchasing through the payment system, your account is credited with one or more favors. These will allow you to get bonuses in the game. In order not to disadvantage those who do not take favors, these can be exchanged between players. You can also get favors by inviting friends to sign up on Ellas War via sponsorship or by games regularly held on the facebook page.'"></p>
+
+            <br />
+            <br />
+
+            <h2 class="text-center" [translate]="'Open-source website and apps'"></h2>
+
+            <p [translate]="'The Ellas War website and apps are open source; only the game server is not. You can read their code, report bugs or suggest improvements on our GitHub repository.'"></p>
 
             <br />
             <p class="text-center">
@@ -36,7 +45,7 @@
                 <app-ic-icon [icon]="githubOctocat" class="fs-1"></app-ic-icon>
               </a>
               &nbsp;
-              <a href="{{ environment.discord }}" target="_blank" rel="external nofollow noopener">
+              <a href="{{ environment.discord }}" title="{{ 'Join us on Discord' | translate }}" target="_blank" rel="external nofollow noopener">
                 <app-ic-icon [icon]="discordIcon" class="fs-1"></app-ic-icon>
               </a>
             </p>

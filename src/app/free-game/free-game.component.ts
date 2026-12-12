@@ -54,7 +54,7 @@ export class FreeGameComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.sub = this.translate
-      .get('Visit Ancient Greece for free')
+      .get('How Ellas War is funded - favors and open-source apps')
       .subscribe((res: string) => {
         this.freeGameComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);
