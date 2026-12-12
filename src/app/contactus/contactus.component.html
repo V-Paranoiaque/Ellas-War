@@ -7,77 +7,81 @@
         <div class="column left-column flex-grow-1"></div>
         <div class="card">
           <div class="card-body">
-            <h1 class="text-center" [translate]="'Contact us'"></h1>
+            <h1 class="text-center mb-3" [translate]="'Contact us'"></h1>
 
-            <div
-              class="col-sm-6 offset-sm-3 col-12 text-center"
-              role="alert"
+            <div class="px-2 px-sm-3 pb-3">
+              <p class="text-center mb-4" [translate]="'Our staff are volunteers however we will try to answer you as soon as possible.'"></p>
 
-              ng-show="contactError > 0">
-              <br />
-              <div>
-                @switch (contactError) {
-                  @case (1) {
-                    <div class="alert alert-danger" [translate]="'Please enter your name'"></div>
-                  }
-                  @case (2) {
-                    <div class="alert alert-danger" [translate]="'Please enter your email'"></div>
-                  }
-                  @case (3) {
-                    <div class="alert alert-danger" [translate]="'Please enter your message'"></div>
-                  }
-                  @case (5) {
-                    <div class="alert alert-success" [translate]="'Your message has been sent, we will try to answer you in the shortest possible time.'"></div>
-                  }
-                }
-              </div>
-            </div>
+              @if (contactError > 0) {
+                <div class="row" role="alert">
+                  <div class="col-sm-6 offset-sm-3 col-12 text-center">
+                    @switch (contactError) {
+                      @case (1) {
+                        <div class="alert alert-danger" [translate]="'Please enter your name'"></div>
+                      }
+                      @case (2) {
+                        <div class="alert alert-danger" [translate]="'Please enter your email'"></div>
+                      }
+                      @case (3) {
+                        <div class="alert alert-danger" [translate]="'Please enter your message'"></div>
+                      }
+                      @case (5) {
+                        <div class="alert alert-success" [translate]="'Your message has been sent, we will try to answer you in the shortest possible time.'"></div>
+                      }
+                    }
+                  </div>
+                </div>
+              }
 
-            <div class="row">
-              <div class="text-center" [translate]="'Our staff are volunteers however we will try to answer you as soon as possible.'"></div>
-              <div class="col-lg-5 offset-lg-1 col-md-6 col-12">
-                <div class="mb-3">
-                  <input
-                    type="text"
-                    title="{{ 'Enter your name' | translate }}"
-                    required
-                    id="contact-name"
-                    placeholder="{{ 'Your name' | translate }}"
-                    class="form-control"
-                    [(ngModel)]="contactname" />
+              <div class="row">
+                <div class="col-lg-5 offset-lg-1 col-md-6 col-12">
+                  <div class="mb-3">
+                    <label class="visually-hidden" for="contact-name" [translate]="'Your name'"></label>
+                    <input
+                      type="text"
+                      title="{{ 'Enter your name' | translate }}"
+                      required
+                      id="contact-name"
+                      autocomplete="name"
+                      placeholder="{{ 'Your name' | translate }}"
+                      class="form-control"
+                      [(ngModel)]="contactname" />
+                  </div>
                 </div>
-              </div>
-              <div class="col-lg-5 col-md-6 col-12">
-                <div class="mb-3">
-                  <input
-                    type="email"
-                    title="{{ 'Enter your email' | translate }}"
-                    required
-                    id="contact-mail"
-                    placeholder="{{ 'Your email' | translate }}"
-                    class="form-control"
-                    [(ngModel)]="contactemail" />
+                <div class="col-lg-5 col-md-6 col-12">
+                  <div class="mb-3">
+                    <label class="visually-hidden" for="contact-mail" [translate]="'Your email'"></label>
+                    <input
+                      type="email"
+                      title="{{ 'Enter your email' | translate }}"
+                      required
+                      id="contact-mail"
+                      autocomplete="email"
+                      placeholder="{{ 'Your email' | translate }}"
+                      class="form-control"
+                      [(ngModel)]="contactemail" />
+                  </div>
                 </div>
-              </div>
-              <div class="col-lg-10 offset-lg-1 col-12">
-                <div class="mb-3">
-                  <textarea
-                    title="{{ 'Enter your message' | translate }}"
-                    required
-                    id="contact-message"
-                    placeholder="{{ 'Your message' | translate }}"
-                    class="form-control"
-                    rows="5"
-                    [(ngModel)]="contacttext"></textarea>
+                <div class="col-lg-10 offset-lg-1 col-12">
+                  <div class="mb-4">
+                    <label class="visually-hidden" for="contact-message" [translate]="'Your message'"></label>
+                    <textarea
+                      title="{{ 'Enter your message' | translate }}"
+                      required
+                      id="contact-message"
+                      placeholder="{{ 'Your message' | translate }}"
+                      class="form-control"
+                      rows="5"
+                      [(ngModel)]="contacttext"></textarea>
+                  </div>
                 </div>
-              </div>
-              <div class="col-lg-12 text-center">
-                <br />
-                <button
-                  (click)="contactsend()"
-                  class="btn btn-primary btn-lg"
-                  type="submit"
-                  [translate]="'Send'"></button>
+                <div class="col-12 text-center">
+                  <button
+                    (click)="contactsend()"
+                    class="btn btn-primary btn-lg"
+                    type="submit"
+                    [translate]="'Send'"></button>
+                </div>
               </div>
             </div>
           </div>

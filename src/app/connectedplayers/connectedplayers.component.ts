@@ -10,9 +10,10 @@ import {
 } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { SocketComponent as Socket } from '../../services/socketio.service';
-import { Title } from '@angular/platform-browser';
+import { Title, Meta } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import { TranslateDirective, TranslateService } from '@ngx-translate/core';
+import { ToolsComponent as Tools } from '../../services/tools.service';
 import { UserComponent as User } from '../../services/user.service';
 import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -42,6 +43,7 @@ export class ConnectedplayersComponent implements OnInit, OnDestroy {
   translate = inject(TranslateService);
   readonly currentLocale = inject(LocaleService).currentLocale;
   private readonly titleService = inject(Title);
+  private readonly metaService = inject(Meta);
 
   public connected = signal<
     {
@@ -54,14 +56,21 @@ export class ConnectedplayersComponent implements OnInit, OnDestroy {
     }[]
   >([]);
   private subTitle: Subscription;
+  private subDesc: Subscription;
   private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
     this.subTitle = new Subscription();
+    this.subDesc = new Subscription();
   }
 
   ngOnInit() {
     this.getPage();
+    this.subDesc = Tools.setDescription(
+      this.translate,
+      this.metaService,
+      'See which players are connected right now on Ellas War, with their level, their field and their alliance in this ancient Greece strategy game.'
+    );
 
     this.socket.on('chatUserPlayersRefresh', () => {
       this.connectedplayersComponentChangeDetectorRef.markForCheck();
@@ -72,6 +81,7 @@ export class ConnectedplayersComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.socket.removeListener('chatUserPlayersRefresh');
     this.subTitle.unsubscribe();
+    this.subDesc.unsubscribe();
   }
 
   getPage() {

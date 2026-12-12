@@ -15,7 +15,7 @@ import {
   ReactiveFormsModule,
 } from '@angular/forms';
 import { environment } from './../../environments/environment';
-import { Title } from '@angular/platform-browser';
+import { Title, Meta } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import {
   TranslateDirective,
@@ -23,6 +23,7 @@ import {
   TranslateService,
 } from '@ngx-translate/core';
 
+import { ToolsComponent as Tools } from '../../services/tools.service';
 import { IcIconComponent } from '../../services/ic-icon.service';
 import { MainLeftSubComponent } from '../main/main-left.sub-component';
 import { MainRightSubComponent } from '../main/main-right.sub-component';
@@ -47,12 +48,14 @@ import googleIcon from '@iconify-icons/logos/google-icon';
 export class LoginComponent implements OnInit, OnDestroy {
   private readonly loginComponentChangeDetectorRef = inject(ChangeDetectorRef);
   private readonly titleService = inject(Title);
+  private readonly metaService = inject(Meta);
   translate = inject(TranslateService);
   private readonly socket = inject(Socket);
   user = inject(User);
   private readonly formBuilder = inject(FormBuilder);
 
   private sub: Subscription;
+  private subDesc: Subscription;
 
   loginForm: FormGroup;
   loginError: number;
@@ -63,6 +66,7 @@ export class LoginComponent implements OnInit, OnDestroy {
     this.loginForm = this.formBuilder.group({});
     this.loginError = 0;
     this.sub = new Subscription();
+    this.subDesc = new Subscription();
   }
 
   ngOnInit() {
@@ -95,11 +99,17 @@ export class LoginComponent implements OnInit, OnDestroy {
         this.loginComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);
       });
+    this.subDesc = Tools.setDescription(
+      this.translate,
+      this.metaService,
+      'Log in to your Ellas War account and return to your city in ancient Greece to develop it, lead your army and fight alongside your alliance.'
+    );
   }
 
   ngOnDestroy() {
     this.socket.removeListener('connection');
     this.sub.unsubscribe();
+    this.subDesc.unsubscribe();
   }
 
   onSubmit(data: object) {

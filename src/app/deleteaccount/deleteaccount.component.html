@@ -6,15 +6,19 @@
       <div class="d-flex column-block">
         <div class="column left-column flex-grow-1"></div>
         <div class="card">
-          <div class="card-body">
-            <div [translate]="'We are really sad that you want to leave us. If we can do anything to make you stay, don\'t hesitate to contact us.'"></div>
-            <div [translate]="'The process to delete your account is:'"></div>
-            <ul>
-              <li [translate]="'Connect to your account'"></li>
-              <li [translate]="'Send us a message using the support page'"></li>
-              <li [translate]="'You will be asked for confirmation'"></li>
+          <div class="card-body px-2 px-sm-3 pb-3">
+            <h1 class="text-center mb-4" [translate]="'Delete your account'"></h1>
+            <p [translate]="'We are really sad that you want to leave us. If we can do anything to make you stay, don\'t hesitate to contact us.'"></p>
+            <h2 class="h5 mt-4 mb-3" [translate]="'The process to delete your account is:'"></h2>
+            <ol class="mb-4">
+              <li class="mb-1" [translate]="'Connect to your account'"></li>
+              <li class="mb-1" [translate]="'Send us a message using the support page'"></li>
+              <li class="mb-1" [translate]="'You will be asked for confirmation'"></li>
               <li [translate]="'The request will be processed as fast as possible'"></li>
-            </ul>
+            </ol>
+            <div class="text-center">
+              <a class="btn btn-primary" [routerLink]="['/login']" [translate]="'Connect'"></a>
+            </div>
           </div>
         </div>
         <div class="column right-column flex-grow-1"></div>

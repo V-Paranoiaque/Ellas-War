@@ -6,13 +6,14 @@ import {
   OnDestroy,
   inject,
 } from '@angular/core';
-import { Title } from '@angular/platform-browser';
+import { Title, Meta } from '@angular/platform-browser';
 import {
   TranslateDirective,
   TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
+import { ToolsComponent as Tools } from '../../services/tools.service';
 
 import arrowLeft from '@iconify/icons-fa6-solid/arrow-left';
 import arrowRight from '@iconify/icons-fa6-solid/arrow-right';
@@ -40,11 +41,35 @@ export class DiscoverthegameComponent implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly titleService = inject(Title);
+  private readonly metaService = inject(Meta);
   translate = inject(TranslateService);
 
   public page: string;
 
   private sub: Subscription;
+  private subDesc: Subscription;
+
+  private readonly descriptions: Record<string, string> = {
+    '': 'Discover Ellas War through screenshots: visualize your Greek city and quickly access its buildings, army, temples, trade and other actions.',
+    constructions:
+      'Construct the buildings that make up your Greek city in Ellas War and develop the production of the resources needed by your people and army.',
+    treasure:
+      'Shelter your drachmas in the treasure of your city in Ellas War and protect your wealth from looting, within the limits of each treasure level.',
+    temples:
+      'Build temples in Ellas War and enjoy the powers of the Greek gods: each of the 11 temples gives a unique advantage to your city and army.',
+    recruitment:
+      'Recruit hoplites and other units in Ellas War to defend your Greek city from invaders and prepare your conquests in ancient Greece.',
+    army: 'Build a varied army in Ellas War: each unit has unique characteristics to carry out your conquests or defend your city against enemies.',
+    attack:
+      'Develop your offensive strategy in Ellas War: choose the units sent to battle and the order in which they enter the enemy cities.',
+    defense:
+      'Defend your city in Ellas War: choose the units that protect it and the order in which they go to battle, with the help of your towers.',
+    trade:
+      'Buy the resources you need for your city or army at the agora, the marketplace of Ellas War, and keep your Greek city growing.',
+    sell: 'Sell at the agora of Ellas War the resources looted during your attacks or coming from your production, and earn drachmas for your city.',
+    games: 'The games have been removed in Ellas War Next V2.',
+    treeofthegods: 'The tree of the gods has been removed in Ellas War Next V2.',
+  };
 
   arrowLeft = arrowLeft;
   arrowRight = arrowRight;
@@ -52,6 +77,7 @@ export class DiscoverthegameComponent implements OnInit, OnDestroy {
   constructor() {
     this.page = '';
     this.sub = new Subscription();
+    this.subDesc = new Subscription();
   }
 
   ngOnInit() {
@@ -167,10 +193,18 @@ export class DiscoverthegameComponent implements OnInit, OnDestroy {
             });
           break;
       }
+
+      this.subDesc.unsubscribe();
+      this.subDesc = Tools.setDescription(
+        this.translate,
+        this.metaService,
+        this.descriptions[this.page] ?? this.descriptions['']
+      );
     });
   }
 
   ngOnDestroy() {
     this.sub.unsubscribe();
+    this.subDesc.unsubscribe();
   }
 }

@@ -7,7 +7,11 @@ import {
   inject,
 } from '@angular/core';
 import { Title, Meta } from '@angular/platform-browser';
-import { TranslateDirective, TranslateService } from '@ngx-translate/core';
+import {
+  TranslateDirective,
+  TranslatePipe,
+  TranslateService,
+} from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { UserComponent as User } from '../../services/user.service';
 import { environment } from '../../environments/environment';
@@ -28,6 +32,7 @@ import discordIcon from '@iconify-icons/logos/discord-icon';
     MainRightSubComponent,
     RouterModule,
     TranslateDirective,
+    TranslatePipe,
   ],
 })
 export class HelpComponent implements OnInit, OnDestroy {

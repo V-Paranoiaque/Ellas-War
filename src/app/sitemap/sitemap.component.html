@@ -7,100 +7,26 @@
         <div class="column left-column flex-grow-1"></div>
         <div class="card">
           <div class="card-body">
-            <div class="row">
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/']" [translate]="'Home'"></a>
-              </div>
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/login']" [translate]="'Connect'"></a>
-              </div>
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/register']" [translate]="'Register'"></a>
-              </div>
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/news']" [translate]="'News'"></a>
-              </div>
+            <h1 class="text-center mb-4" [translate]="'Sitemap'"></h1>
 
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/discoverthegame']" [translate]="'Discover the game'"></a>
-              </div>
-
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/strategy-game']" [translate]="'Set up your strategy'"></a>
-              </div>
-
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/free-game']" [translate]="'A community-driven strategy game'"></a>
-              </div>
-
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/rankingplayers/1']" [translate]="'Player Ranking'"></a>
-              </div>
-
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/rankingalliances/1']" [translate]="'Alliance Ranking'"></a>
-              </div>
-
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/honor']" [translate]="'Honor Ranking'"></a>
-              </div>
-
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/rankingseabattles/1']" [translate]="'Sea Battles Ranking'"></a>
-              </div>
-
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/credits']" [translate]="'Credits'"></a>
-              </div>
-
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/team']" [translate]="'Ellas War team'"></a>
-              </div>
-
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/teamrecruitment']" [translate]="'Ellas War Staff recruitment'"></a>
-              </div>
-
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/community']" [translate]="'Community'"></a>
-              </div>
-
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/fewwords']" [translate]="'A few words about Ellas War'"></a>
-              </div>
-
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/connectedplayers']" [translate]="'Connected players'"></a>
-              </div>
-
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/lostpassword']" [translate]="'Forgot your password'"></a>
-              </div>
-
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/partners']" [translate]="'Ellas War Partners'"></a>
-              </div>
-
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/tandcs']" [translate]="'Terms and Conditions of use'"></a>
-              </div>
-
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/confidentiality']" [translate]="'Privacy policy'"></a>
-              </div>
-
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/help']" [translate]="'Help'"></a>
-              </div>
-
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/deleteaccount']" [translate]="'Delete your account'"></a>
-              </div>
-
-              <div class="col-lg-4 col-sm-6 col-12">
-                <a [routerLink]="['/contactus']" [translate]="'Contact us'"></a>
-              </div>
-            </div>
+            <nav class="row g-4 px-2 px-sm-3 pb-3" [attr.aria-label]="'Sitemap' | translate">
+              @for (section of sections; track section.title) {
+                <section class="col-12 col-sm-6 col-lg-4">
+                  <h2 class="h5 pb-2 mb-2 border-bottom" [translate]="section.title"></h2>
+                  <ul class="list-unstyled mb-0">
+                    @for (link of section.links; track link.route) {
+                      <li class="py-1">
+                        <a
+                          class="link-offset-2 link-underline-opacity-0 link-underline-opacity-100-hover"
+                          [routerLink]="link.route"
+                          [translate]="link.label"
+                        ></a>
+                      </li>
+                    }
+                  </ul>
+                </section>
+              }
+            </nav>
           </div>
         </div>
         <div class="column right-column flex-grow-1"></div>

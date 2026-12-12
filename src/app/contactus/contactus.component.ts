@@ -7,7 +7,8 @@ import {
   inject,
 } from '@angular/core';
 import { SocketComponent as Socket } from '../../services/socketio.service';
-import { Title } from '@angular/platform-browser';
+import { Title, Meta } from '@angular/platform-browser';
+import { ToolsComponent as Tools } from '../../services/tools.service';
 import { Subscription } from 'rxjs';
 import {
   TranslateDirective,
@@ -38,6 +39,7 @@ export class ContactusComponent implements OnInit, OnDestroy {
   private readonly socket = inject(Socket);
   translate = inject(TranslateService);
   private readonly titleService = inject(Title);
+  private readonly metaService = inject(Meta);
 
   public contactemail: string;
   public contactError: number;
@@ -45,6 +47,7 @@ export class ContactusComponent implements OnInit, OnDestroy {
   public contacttext: string;
 
   private sub: Subscription;
+  private subDesc: Subscription;
 
   constructor() {
     this.contactemail = '';
@@ -52,6 +55,7 @@ export class ContactusComponent implements OnInit, OnDestroy {
     this.contactname = '';
     this.contacttext = '';
     this.sub = new Subscription();
+    this.subDesc = new Subscription();
   }
 
   ngOnInit() {
@@ -66,6 +70,11 @@ export class ContactusComponent implements OnInit, OnDestroy {
         this.contactusComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);
       });
+    this.subDesc = Tools.setDescription(
+      this.translate,
+      this.metaService,
+      'Send a message to the Ellas War team with the contact form. Ask a question about the game, report a problem or share your ideas.'
+    );
 
     this.socket.on('contact', data => {
       this.contactusComponentChangeDetectorRef.markForCheck();
@@ -76,6 +85,7 @@ export class ContactusComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.socket.removeListener('contact');
     this.sub.unsubscribe();
+    this.subDesc.unsubscribe();
   }
 
   contactsend() {

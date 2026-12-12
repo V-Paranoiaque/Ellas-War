@@ -5,9 +5,10 @@ import {
   OnDestroy,
   inject,
 } from '@angular/core';
-import { Title } from '@angular/platform-browser';
+import { Title, Meta } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import { UserComponent as User } from '../../services/user.service';
+import { ToolsComponent as Tools } from '../../services/tools.service';
 import {
   TranslateDirective,
   TranslatePipe,
@@ -30,13 +31,16 @@ import { MainRightSubComponent } from '../main/main-right.sub-component';
 export class StrategyGameComponent implements OnInit, OnDestroy {
   private readonly strategyGameComponentChangeDetectorRef = inject(ChangeDetectorRef);
   private readonly titleService = inject(Title);
+  private readonly metaService = inject(Meta);
   translate = inject(TranslateService);
   user = inject(User);
 
   private sub: Subscription;
+  private subDesc: Subscription;
 
   constructor() {
     this.sub = new Subscription();
+    this.subDesc = new Subscription();
   }
 
   ngOnInit() {
@@ -46,9 +50,15 @@ export class StrategyGameComponent implements OnInit, OnDestroy {
         this.strategyGameComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);
       });
+    this.subDesc = Tools.setDescription(
+      this.translate,
+      this.metaService,
+      'Discover the key strategic choices of Ellas War: worship the right gods, vary your field and build the right army to attack or defend your city.'
+    );
   }
 
   ngOnDestroy() {
     this.sub.unsubscribe();
+    this.subDesc.unsubscribe();
   }
 }

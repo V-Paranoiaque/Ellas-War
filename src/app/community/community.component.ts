@@ -5,13 +5,14 @@ import {
   OnDestroy,
   inject,
 } from '@angular/core';
-import { Title } from '@angular/platform-browser';
+import { Title, Meta } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import {
   TranslateDirective,
   TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
+import { ToolsComponent as Tools } from '../../services/tools.service';
 import { UserComponent as User } from '../../services/user.service';
 import { environment } from './../../environments/environment';
 
@@ -37,10 +38,12 @@ import githubOctocat from '@iconify-icons/logos/github-octocat';
 export class CommunityComponent implements OnInit, OnDestroy {
   private readonly communityComponentChangeDetectorRef = inject(ChangeDetectorRef);
   private readonly titleService = inject(Title);
+  private readonly metaService = inject(Meta);
   translate = inject(TranslateService);
   user = inject(User);
 
   private sub: Subscription;
+  private subDesc: Subscription;
 
   environment = environment;
 
@@ -50,6 +53,7 @@ export class CommunityComponent implements OnInit, OnDestroy {
 
   constructor() {
     this.sub = new Subscription();
+    this.subDesc = new Subscription();
   }
 
   ngOnInit() {
@@ -59,9 +63,15 @@ export class CommunityComponent implements OnInit, OnDestroy {
         this.communityComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);
       });
+    this.subDesc = Tools.setDescription(
+      this.translate,
+      this.metaService,
+      'Join the Ellas War community on Facebook, Discord and GitHub to get help, share your strategies and talk with the other players of the game.'
+    );
   }
 
   ngOnDestroy() {
     this.sub.unsubscribe();
+    this.subDesc.unsubscribe();
   }
 }

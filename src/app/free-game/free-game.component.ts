@@ -6,7 +6,7 @@ import {
   inject,
 } from '@angular/core';
 import { UserComponent as User } from '../../services/user.service';
-import { Title } from '@angular/platform-browser';
+import { Title, Meta } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import {
   TranslateDirective,
@@ -14,6 +14,7 @@ import {
   TranslateService,
 } from '@ngx-translate/core';
 import { environment } from './../../environments/environment';
+import { ToolsComponent as Tools } from '../../services/tools.service';
 
 import { IcIconComponent } from '../../services/ic-icon.service';
 import { MainLeftSubComponent } from '../main/main-left.sub-component';
@@ -37,10 +38,12 @@ import githubOctocat from '@iconify-icons/logos/github-octocat';
 export class FreeGameComponent implements OnInit, OnDestroy {
   private readonly freeGameComponentChangeDetectorRef = inject(ChangeDetectorRef);
   private readonly titleService = inject(Title);
+  private readonly metaService = inject(Meta);
   translate = inject(TranslateService);
   user = inject(User);
 
   private sub: Subscription;
+  private subDesc: Subscription;
 
   environment = environment;
 
@@ -50,6 +53,7 @@ export class FreeGameComponent implements OnInit, OnDestroy {
 
   constructor() {
     this.sub = new Subscription();
+    this.subDesc = new Subscription();
   }
 
   ngOnInit() {
@@ -59,9 +63,15 @@ export class FreeGameComponent implements OnInit, OnDestroy {
         this.freeGameComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);
       });
+    this.subDesc = Tools.setDescription(
+      this.translate,
+      this.metaService,
+      'Discover how Ellas War is funded by its players through favors, how favors work in the game, and where to find its open-source website and apps.'
+    );
   }
 
   ngOnDestroy() {
     this.sub.unsubscribe();
+    this.subDesc.unsubscribe();
   }
 }

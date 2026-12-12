@@ -7,49 +7,49 @@
         <div class="column left-column flex-grow-1"></div>
         <div class="card">
           <div class="card-body">
-            <h1 class="text-center" [translate]="'Ellas War, a community-driven strategy game'"></h1>
+            <h1 class="text-center mb-3" [translate]="'Ellas War, a community-driven strategy game'"></h1>
 
-            <p class="text-center" [translate]="'Ellas War is a multiplayer strategy game set in ancient Greece, played in your browser or with our apps. It is funded by its players, and its website and apps are open source.'"></p>
+            <div class="px-2 px-sm-3 pb-3">
+              <p class="text-center mb-4" [translate]="'Ellas War is a multiplayer strategy game set in ancient Greece, played in your browser or with our apps. It is funded by its players, and its website and apps are open source.'"></p>
 
-            <br />
+              <section class="mb-4">
+                <h2 class="h4 text-center mb-3" [translate]="'Game Financing'"></h2>
 
-            <h2 class="text-center" [translate]="'Game Financing'"></h2>
+                <p class="mb-2" [translate]="'The game is free but the team has to finance its needs. Indeed servers and domain names are not free. For this we have set up a favor system, buying a favor will allow you to help the game and get various benefits. For this we use Paypal as payment system.'"></p>
+                <p class="mb-0" [translate]="'From the beginning, the game has always managed to self-fund. If you want to help us, the best thing you can do is send the game link to your friends. Our best reward is to know that the site you like.'"></p>
+              </section>
 
-            <div [translate]="'The game is free but the team has to finance its needs. Indeed servers and domain names are not free. For this we have set up a favor system, buying a favor will allow you to help the game and get various benefits. For this we use Paypal as payment system.'"></div>
-            <div [translate]="'From the beginning, the game has always managed to self-fund. If you want to help us, the best thing you can do is send the game link to your friends. Our best reward is to know that the site you like.'"></div>
+              <section class="mb-4">
+                <h2 class="h4 text-center mb-3" [translate]="'How Favors Work'"></h2>
 
-            <br />
-            <br />
+                <p class="mb-0" [translate]="'When purchasing through the payment system, your account is credited with one or more favors. These will allow you to get bonuses in the game. In order not to disadvantage those who do not take favors, these can be exchanged between players. You can also get favors by inviting friends to sign up on Ellas War via sponsorship or by games regularly held on the facebook page.'"></p>
+              </section>
 
-            <h2 class="text-center" [translate]="'How Favors Work'"></h2>
+              <section>
+                <h2 class="h4 text-center mb-3" [translate]="'Open-source website and apps'"></h2>
 
-            <p [translate]="'When purchasing through the payment system, your account is credited with one or more favors. These will allow you to get bonuses in the game. In order not to disadvantage those who do not take favors, these can be exchanged between players. You can also get favors by inviting friends to sign up on Ellas War via sponsorship or by games regularly held on the facebook page.'"></p>
+                <p class="mb-3" [translate]="'The Ellas War website and apps are open source; only the game server is not. You can read their code, report bugs or suggest improvements on our GitHub repository.'"></p>
 
-            <br />
-            <br />
-
-            <h2 class="text-center" [translate]="'Open-source website and apps'"></h2>
-
-            <p [translate]="'The Ellas War website and apps are open source; only the game server is not. You can read their code, report bugs or suggest improvements on our GitHub repository.'"></p>
-
-            <br />
-            <p class="text-center">
-              <a href="{{ user.config.fb_page }}" title="{{ 'Follow us on our Facebook Page' | translate }}"
-                target="_blank" rel="external nofollow noopener">
-                <app-ic-icon [icon]="facebookIcon" class="fs-1"></app-ic-icon>
-              </a>
-              &nbsp;
-              <a href="https://github.com/V-Paranoiaque/Ellas-War/"
-                title="{{ 'Access to our GitHub repository' | translate }}" target="_blank"
-                rel="external nofollow noopener">
-                <app-ic-icon [icon]="githubOctocat" class="fs-1"></app-ic-icon>
-              </a>
-              &nbsp;
-              <a href="{{ environment.discord }}" title="{{ 'Join us on Discord' | translate }}" target="_blank" rel="external nofollow noopener">
-                <app-ic-icon [icon]="discordIcon" class="fs-1"></app-ic-icon>
-              </a>
-            </p>
-            <br />
+                <div class="d-flex justify-content-center gap-4">
+                  <a href="{{ user.config.fb_page }}" title="{{ 'Follow us on our Facebook Page' | translate }}"
+                    [attr.aria-label]="'Follow us on our Facebook Page' | translate"
+                    target="_blank" rel="external nofollow noopener">
+                    <app-ic-icon [icon]="facebookIcon" class="fs-1"></app-ic-icon>
+                  </a>
+                  <a href="https://github.com/V-Paranoiaque/Ellas-War/"
+                    title="{{ 'Access to our GitHub repository' | translate }}"
+                    [attr.aria-label]="'Access to our GitHub repository' | translate"
+                    target="_blank" rel="external nofollow noopener">
+                    <app-ic-icon [icon]="githubOctocat" class="fs-1"></app-ic-icon>
+                  </a>
+                  <a href="{{ environment.discord }}" title="{{ 'Join us on Discord' | translate }}"
+                    [attr.aria-label]="'Join us on Discord' | translate"
+                    target="_blank" rel="external nofollow noopener">
+                    <app-ic-icon [icon]="discordIcon" class="fs-1"></app-ic-icon>
+                  </a>
+                </div>
+              </section>
+            </div>
           </div>
         </div>
         <div class="column right-column flex-grow-1"></div>

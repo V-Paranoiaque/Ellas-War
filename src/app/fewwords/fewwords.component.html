@@ -7,54 +7,56 @@
         <div class="column left-column flex-grow-1"></div>
         <div class="card">
           <div class="card-body">
-            <h1 class="text-center" [translate]="'A few words about Ellas War'"></h1>
-            <br />
-            <h2 class="text-center" [translate]="'Ellas War Presentation'"></h2>
-            <p
-              [innerHTML]="
-                'Ellas War is a free online browser strategy game. The action takes place approximately around -500 during the Golden Age of ancient Greece.'
-                  | translate
-              "></p>
+            <h1 class="text-center mb-4" [translate]="'A few words about Ellas War'"></h1>
+            <div class="px-2 px-sm-3 pb-3">
+              <h2 class="h3 text-center mb-2" [translate]="'Ellas War Presentation'"></h2>
+              <p
+                class="mb-4"
+                [innerHTML]="
+                  'Ellas War is a free online browser strategy game. The action takes place approximately around -500 during the Golden Age of ancient Greece.'
+                    | translate
+                "></p>
 
-            <h2 class="text-center" [translate]="'Additional services'"></h2>
-            <p
-              [innerHTML]="
-                'In addition to the site, Ellas War also has a Facebook page and a GitHub repository.'
-                  | translate
-              "></p>
+              <h2 class="h3 text-center mb-2" [translate]="'Additional services'"></h2>
+              <p
+                class="mb-4"
+                [innerHTML]="
+                  'In addition to the site, Ellas War also has a Facebook page and a GitHub repository.'
+                    | translate
+                "></p>
 
-            <p class="text-center">
-              <a
-                href="{{ user.config.fb_page }}"
-                title="{{ 'Follow us on our Facebook Page' | translate }}"
-                target="_blank"
-                rel="external nofollow noopener">
-                <app-ic-icon [icon]="facebookIcon" class="fs-1"></app-ic-icon>
-              </a>
-              &nbsp;
-              <a
-                href="https://github.com/V-Paranoiaque/Ellas-War/"
-                title="{{ 'Access to our GitHub repository' | translate }}"
-                target="_blank"
-                rel="external nofollow noopener">
-                <app-ic-icon [icon]="githubOctocat" class="fs-1"></app-ic-icon>
-              </a>
-              &nbsp;
-              <a
-                href="{{ environment.discord }}"
-                target="_blank"
-                rel="external nofollow noopener">
-                <app-ic-icon [icon]="discordIcon" class="fs-1"></app-ic-icon>
-              </a>
-            </p>
+              <p class="d-flex justify-content-center gap-4 mb-4">
+                <a
+                  href="{{ user.config.fb_page }}"
+                  title="{{ 'Follow us on our Facebook Page' | translate }}"
+                  target="_blank"
+                  rel="external nofollow noopener">
+                  <app-ic-icon [icon]="facebookIcon" class="fs-1"></app-ic-icon>
+                </a>
+                <a
+                  href="https://github.com/V-Paranoiaque/Ellas-War/"
+                  title="{{ 'Access to our GitHub repository' | translate }}"
+                  target="_blank"
+                  rel="external nofollow noopener">
+                  <app-ic-icon [icon]="githubOctocat" class="fs-1"></app-ic-icon>
+                </a>
+                <a
+                  href="{{ environment.discord }}"
+                  title="{{ 'Join us on Discord' | translate }}"
+                  target="_blank"
+                  rel="external nofollow noopener">
+                  <app-ic-icon [icon]="discordIcon" class="fs-1"></app-ic-icon>
+                </a>
+              </p>
 
-            <h2 class="text-center" [translate]="'The team of the game'"></h2>
-            <p
-              [innerHTML]="
-                'The Ellas War team is constituted by the administrators from members of the game.'
-                  | translate
-              "></p>
-            <br />
+              <h2 class="h3 text-center mb-2" [translate]="'The team of the game'"></h2>
+              <p
+                class="mb-0"
+                [innerHTML]="
+                  'The Ellas War team is constituted by the administrators from members of the game.'
+                    | translate
+                "></p>
+            </div>
           </div>
         </div>
         <div class="column right-column flex-grow-1"></div>

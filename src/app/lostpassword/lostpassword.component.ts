@@ -8,7 +8,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { Title } from '@angular/platform-browser';
+import { Title, Meta } from '@angular/platform-browser';
 import { HttpClient } from '@angular/common/http';
 import { SocketComponent as Socket } from '../../services/socketio.service';
 import {
@@ -16,6 +16,7 @@ import {
   TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
+import { ToolsComponent as Tools } from '../../services/tools.service';
 import { UserComponent as User } from '../../services/user.service';
 import { Subscription } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -41,6 +42,7 @@ export class LostpasswordComponent implements OnInit, OnDestroy {
   private readonly lostpasswordComponentChangeDetectorRef = inject(ChangeDetectorRef);
   private readonly http = inject(HttpClient);
   private readonly titleService = inject(Title);
+  private readonly metaService = inject(Meta);
   user = inject(User);
   translate = inject(TranslateService);
   private readonly socket = inject(Socket);
@@ -50,9 +52,11 @@ export class LostpasswordComponent implements OnInit, OnDestroy {
   public lostvalue = '';
 
   private subTitle: Subscription;
+  private subDesc: Subscription;
 
   constructor() {
     this.subTitle = new Subscription();
+    this.subDesc = new Subscription();
   }
 
   ngOnInit() {
@@ -62,10 +66,16 @@ export class LostpasswordComponent implements OnInit, OnDestroy {
         this.lostpasswordComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);
       });
+    this.subDesc = Tools.setDescription(
+      this.translate,
+      this.metaService,
+      'Forgot your Ellas War password? Enter your username or email address to receive a new password by email and get back to your city.'
+    );
   }
 
   ngOnDestroy() {
     this.subTitle.unsubscribe();
+    this.subDesc.unsubscribe();
   }
 
   lostpassword() {

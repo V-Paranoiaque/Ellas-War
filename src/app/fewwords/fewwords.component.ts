@@ -5,7 +5,7 @@ import {
   OnDestroy,
   inject,
 } from '@angular/core';
-import { Title } from '@angular/platform-browser';
+import { Title, Meta } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import {
   TranslateDirective,
@@ -13,6 +13,7 @@ import {
   TranslateService,
 } from '@ngx-translate/core';
 import { UserComponent as User } from '../../services/user.service';
+import { ToolsComponent as Tools } from '../../services/tools.service';
 import { environment } from './../../environments/environment';
 
 import { IcIconComponent } from '../../services/ic-icon.service';
@@ -37,10 +38,12 @@ import githubOctocat from '@iconify-icons/logos/github-octocat';
 export class FewwordsComponent implements OnInit, OnDestroy {
   private readonly fewwordsComponentChangeDetectorRef = inject(ChangeDetectorRef);
   private readonly titleService = inject(Title);
+  private readonly metaService = inject(Meta);
   translate = inject(TranslateService);
   user = inject(User);
 
   private sub: Subscription;
+  private subDesc: Subscription;
 
   environment = environment;
 
@@ -50,6 +53,7 @@ export class FewwordsComponent implements OnInit, OnDestroy {
 
   constructor() {
     this.sub = new Subscription();
+    this.subDesc = new Subscription();
   }
 
   ngOnInit() {
@@ -59,9 +63,15 @@ export class FewwordsComponent implements OnInit, OnDestroy {
         this.fewwordsComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);
       });
+    this.subDesc = Tools.setDescription(
+      this.translate,
+      this.metaService,
+      'Learn more about Ellas War, a strategy game set in ancient Greece and online since 2007: its story, its team and its Facebook, Discord and GitHub pages.'
+    );
   }
 
   ngOnDestroy() {
     this.sub.unsubscribe();
+    this.subDesc.unsubscribe();
   }
 }

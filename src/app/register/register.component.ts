@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { SocketComponent as Socket } from '../../services/socketio.service';
-import { Title } from '@angular/platform-browser';
+import { Title, Meta } from '@angular/platform-browser';
 import {
   FormBuilder,
   FormGroup,
@@ -27,6 +27,7 @@ import { environment } from './../../environments/environment';
 import { UserComponent as User } from '../../services/user.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
+import { ToolsComponent as Tools } from '../../services/tools.service';
 import { IcIconComponent } from '../../services/ic-icon.service';
 import { MainLeftSubComponent } from '../main/main-left.sub-component';
 import { MainRightSubComponent } from '../main/main-right.sub-component';
@@ -57,12 +58,14 @@ export class RegisterComponent implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   translate = inject(TranslateService);
   private readonly titleService = inject(Title);
+  private readonly metaService = inject(Meta);
   private readonly formBuilder = inject(FormBuilder);
   private readonly destroyRef = inject(DestroyRef);
 
   registerForm: FormGroup;
   public rerror: number;
   private subTitle: Subscription;
+  private subDesc: Subscription;
   public login = signal('');
 
   facebookIcon = facebookIcon;
@@ -72,6 +75,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
     this.registerForm = this.formBuilder.group({});
     this.rerror = 0;
     this.subTitle = new Subscription();
+    this.subDesc = new Subscription();
   }
 
   ngOnInit() {
@@ -102,6 +106,11 @@ export class RegisterComponent implements OnInit, OnDestroy {
         this.registerComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);
       });
+    this.subDesc = Tools.setDescription(
+      this.translate,
+      this.metaService,
+      'Create your Ellas War account in a few seconds, build your city in ancient Greece, raise an army and join an alliance in this online strategy game.'
+    );
 
     this.registerForm = this.formBuilder.group({
       server: this.socket.server,
@@ -120,6 +129,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.socket.removeListener('register');
     this.subTitle.unsubscribe();
+    this.subDesc.unsubscribe();
   }
 
   onSubmit(data: object) {

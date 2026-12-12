@@ -3,11 +3,18 @@
 <main class="mt-1 mb-4">
   <div class="container">
     <div class="row">
-      <div class="col-12 col-lg-4 col-md-6 offset-lg-2">
+      <div class="col-12 col-lg-8 offset-lg-2">
         <div class="card mb-2">
-          <div class="card-header" [translate]="'Contact us'"></div>
-          <div class="card-body" [translate]="'Contact directly Ellas War staff. The Ellas War team will try to answer you as quickly as possible. For more difficult cases, it meets every Tuesday.'"></div>
-          <div class="card-body text-center">
+          <div class="card-body py-3">
+            <h1 class="h3 text-center mb-0" [translate]="'Do you need help with Ellas War?'"></h1>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-lg-4 col-md-6 offset-lg-2 d-flex">
+        <section class="card flex-grow-1 mb-2">
+          <h2 class="card-header fs-6 fw-normal mb-0" [translate]="'Contact us'"></h2>
+          <p class="card-body px-3 mb-0" [translate]="'Contact directly Ellas War staff. The Ellas War team will try to answer you as quickly as possible. For more difficult cases, it meets every Tuesday.'"></p>
+          <div class="card-body d-flex flex-wrap align-items-end justify-content-center gap-2 pb-3">
             @if (user.getPropertyNb('id') > 0) {
               <a
                 class="btn btn-primary"
@@ -28,18 +35,19 @@
               id="discord-mobile"
               rel="external nofollow noopener"
               class="btn btn-discord"
-              role="btn">
-              <app-ic-icon [icon]="discordIcon" role="button"></app-ic-icon>
+              [attr.title]="'Join us on Discord' | translate"
+              [attr.aria-label]="'Join us on Discord' | translate">
+              <app-ic-icon [icon]="discordIcon"></app-ic-icon>
             </a>
           </div>
-        </div>
+        </section>
       </div>
       <div class="col-12 col-lg-4 col-md-6 offset-lg-0 d-flex">
-        <div class="card d-flex mb-2">
-          <div class="card-header" [translate]="'Facebook page'"></div>
-          <div class="card-body" [translate]="'The Ellas War community is found on the Facebook Page. You can find help and communicate with other players.'"></div>
+        <section class="card flex-grow-1 mb-2">
+          <h2 class="card-header fs-6 fw-normal mb-0" [translate]="'Facebook page'"></h2>
+          <p class="card-body px-3 mb-0" [translate]="'The Ellas War community is found on the Facebook Page. You can find help and communicate with other players.'"></p>
           <div
-            class="card-body text-center d-flex align-items-end justify-content-center">
+            class="card-body d-flex align-items-end justify-content-center pb-3">
             <a
               class="btn btn-primary"
               target="_blank"
@@ -48,7 +56,7 @@
               href="{{ user.config.fb_page }}"
               [translate]="'Facebook page'"></a>
           </div>
-        </div>
+        </section>
       </div>
     </div>
   </div>

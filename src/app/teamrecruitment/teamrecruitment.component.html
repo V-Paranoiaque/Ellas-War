@@ -7,41 +7,45 @@
         <div class="column left-column flex-grow-1"></div>
         <div class="card">
           <div class="card-body">
-            <h1 class="text-center" [translate]="'Ellas War Staff recruitment'"></h1>
+            <h1 class="text-center mb-4" [translate]="'Ellas War Staff recruitment'"></h1>
 
-            <br />
+            <div class="px-2 px-sm-3 pb-3">
+              <div class="mb-4" [innerHTML]="'Ellas War is evolving rapidly' | translate"></div>
+              <ul class="list-unstyled d-flex justify-content-center flex-wrap gap-4 mb-4">
+                <li>
+                  <a
+                    href="{{ user.config.fb_page }}"
+                    title="{{ 'Follow us on our Facebook Page' | translate }}"
+                    [attr.aria-label]="'Follow us on our Facebook Page' | translate"
+                    target="_blank"
+                    rel="external nofollow noopener">
+                    <app-ic-icon [icon]="facebookIcon" class="fs-1"></app-ic-icon>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/V-Paranoiaque/Ellas-War/"
+                    title="{{ 'Access to our GitHub repository' | translate }}"
+                    [attr.aria-label]="'Access to our GitHub repository' | translate"
+                    target="_blank"
+                    rel="external nofollow noopener">
+                    <app-ic-icon [icon]="githubOctocat" class="fs-1"></app-ic-icon>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="{{ environment.discord }}"
+                    title="{{ 'Join us on Discord' | translate }}"
+                    [attr.aria-label]="'Join us on Discord' | translate"
+                    target="_blank"
+                    rel="external nofollow noopener">
+                    <app-ic-icon [icon]="discordIcon" class="fs-1"></app-ic-icon>
+                  </a>
+                </li>
+              </ul>
 
-            <div
-              [innerHTML]="'Ellas War is evolving rapidly' | translate"></div>
-
-            <br />
-            <p class="text-center">
-              <a
-                href="{{ user.config.fb_page }}"
-                title="{{ 'Follow us on our Facebook Page' | translate }}"
-                target="_blank"
-                rel="external nofollow noopener">
-                <app-ic-icon [icon]="facebookIcon" class="fs-1"></app-ic-icon>
-              </a>
-              &nbsp;
-              <a
-                href="https://github.com/V-Paranoiaque/Ellas-War/"
-                title="{{ 'Access to our GitHub repository' | translate }}"
-                target="_blank"
-                rel="external nofollow noopener">
-                <app-ic-icon [icon]="githubOctocat" class="fs-1"></app-ic-icon>
-              </a>
-              &nbsp;
-              <a
-                href="{{ environment.discord }}"
-                target="_blank"
-                rel="external nofollow noopener">
-                <app-ic-icon [icon]="discordIcon" class="fs-1"></app-ic-icon>
-              </a>
-            </p>
-            <br />
-
-            <div [translate]="'We are also looking for people with technical or artistic skills. The tasks are many and all people of goodwill are appreciated.'"></div>
+              <p class="mb-0" [translate]="'We are also looking for people with technical or artistic skills. The tasks are many and all people of goodwill are appreciated.'"></p>
+            </div>
           </div>
         </div>
         <div class="column right-column flex-grow-1"></div>

@@ -7,20 +7,18 @@
         <div class="column left-column flex-grow-1"></div>
         <div class="card">
           <div class="card-body">
-            <h2 class="text-center" [translate]="'Ellas War team'"></h2>
-            <br />
-            <p
-              [innerHTML]="
-                'If you think you have the qualities required to' | translate
-              "></p>
-            <div class="text-center" itemscope>
-              <strong [translate]="'Administrator'"></strong
-              ><strong [translate]="':'"></strong>
-              <span itemprop="name">Mighty</span>
-              <br />
-              <strong [translate]="'High priest'"></strong
-              ><strong [translate]="':'"></strong> Topgun
-              <br />
+            <h1 class="text-center mb-4" [translate]="'Ellas War team'"></h1>
+
+            <div class="px-2 px-sm-3 pb-3">
+              <p class="mb-4" [innerHTML]="
+                  'If you think you have the qualities required to' | translate
+                "></p>
+              <ul class="list-unstyled text-center mb-0">
+                <li class="py-1" itemscope itemtype="https://schema.org/Person">
+                  <strong [translate]="'Administrator'"></strong><strong [translate]="':'"></strong>
+                  <span class="ms-1" itemprop="name">Mighty</span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>

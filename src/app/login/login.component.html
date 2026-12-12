@@ -6,16 +6,14 @@
       <div class="d-flex column-block">
         <div class="column left-column flex-grow-1"></div>
         <div class="card">
-          <div class="card-body">
-            <h1 class="text-center" [translate]="'Connect'"></h1>
+          <div class="card-body px-2 px-sm-3 pb-3">
+            <h1 class="text-center mb-4" [translate]="'Connect'"></h1>
 
             @if (loginError === 1) {
-              <div>
-                <div
-                  class="alert alert-danger text-center"
-                  role="alert"
-                  [translate]="'Wrong username or password'"></div>
-              </div>
+              <div
+                class="alert alert-danger text-center"
+                role="alert"
+                [translate]="'Wrong username or password'"></div>
             }
 
             <form
@@ -26,9 +24,9 @@
               <fieldset>
                 <legend class="visually-hidden" [translate]="'Login to the game'"></legend>
 
-                <label class="fw-bold" for="server" [translate]="'Server'"></label>
+                <label class="form-label fw-bold" for="server" [translate]="'Server'"></label>
                 <select
-                  class="form-select mb-2"
+                  class="form-select mb-3"
                   name="server"
                   id="server"
                   formControlName="server"
@@ -43,15 +41,16 @@
 
                 <label
                   id="username-label"
-                  class="fw-bold"
+                  class="form-label fw-bold"
                   for="username"
                   [translate]="'Username'"
                   ></label
                 >
                 <input
-                  class="form-control mb-2"
+                  class="form-control mb-3"
                   type="text"
                   id="username"
+                  autocomplete="username"
                   placeholder="{{ 'Login' | translate }}"
                   name="username"
                   formControlName="username"
@@ -60,7 +59,7 @@
 
                 <label
                   id="password-label"
-                  class="fw-bold"
+                  class="form-label fw-bold"
                   for="password"
                   [translate]="'Password'"
                   ></label
@@ -69,16 +68,17 @@
                   class="form-control mb-4"
                   type="password"
                   id="password"
+                  autocomplete="current-password"
                   placeholder="{{ 'Password' | translate }}"
                   name="password"
                   formControlName="password"
                   aria-labelledby="password-label"
                   required="required" />
 
-                <div class="text-center mb-2">
+                <div class="d-grid col-sm-8 mx-auto mb-3">
                   <input type="hidden" formControlName="mobile" name="mobile" />
                   <button
-                    class="btn btn-success btn-primary mb-2"
+                    class="btn btn-success btn-primary"
                     type="submit"
                     [translate]="'Connect'"></button>
                 </div>
@@ -89,8 +89,7 @@
                 </div>
               </fieldset>
             </form>
-            <br />
-            <div class="d-flex">
+            <div class="d-flex mt-4">
               <button
                 class="btn btn-grey flex-grow-1"
                 (click)="user.oauthGoogle()">

@@ -7,46 +7,45 @@
         <div class="column left-column flex-grow-1"></div>
         <div class="card">
           <div class="card-body">
-            <h1 class="text-center" id="newsTitle" [translate]="'News'"></h1>
+            <h1 class="text-center mb-4" id="newsTitle" [translate]="'News'"></h1>
 
             @if (getNews().length === 0) {
-              <div class="text-center fw-bold">
-                <br />
-                <span [translate]="'There is no news published for the moment'"></span>
-              </div>
+              <p class="text-center fw-bold px-2 px-sm-3 py-3 mb-0" [translate]="'There is no news published for the moment'"></p>
             }
 
             @if (getNews().length > 0) {
-              <table
-                class="table table-responsive"
-                aria-describedby="newsTitle">
-                <thead>
-                  <tr>
-                    <th scope="col" [translate]="'Title'"></th>
-                    <th scope="col" class="d-none d-sm-table-cell" [translate]="'Author'"></th>
-                    <th scope="col" [translate]="'Date'"></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  @for (n of getNews(); track n) {
+              <div class="table-responsive px-2 px-sm-3 pb-3">
+                <table
+                  class="table align-middle mb-0"
+                  aria-describedby="newsTitle">
+                  <thead>
                     <tr>
-                      <td>
-                        <a
-                          href="{{ n.link }}"
-                          target="_blank"
-                          rel="external nofollow noopener"
-                          >{{ n.title }}</a
-                        >
-                        <span class="fw-normal fst-italic d-block d-sm-none">
-                          {{ 'By { value }' | translate: { value: n.author } }}
-                        </span>
-                      </td>
-                      <td class="d-none d-sm-table-cell">{{ n.author }}</td>
-                      <td>{{ n.news_date * 1000 | date: 'dd/MM/yyyy' }}</td>
+                      <th scope="col" [translate]="'Title'"></th>
+                      <th scope="col" class="d-none d-sm-table-cell" [translate]="'Author'"></th>
+                      <th scope="col" [translate]="'Date'"></th>
                     </tr>
-                  }
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    @for (n of getNews(); track n) {
+                      <tr>
+                        <td>
+                          <a
+                            href="{{ n.link }}"
+                            target="_blank"
+                            rel="external nofollow noopener"
+                            >{{ n.title }}</a
+                          >
+                          <span class="fw-normal fst-italic d-block d-sm-none">
+                            {{ 'By { value }' | translate: { value: n.author } }}
+                          </span>
+                        </td>
+                        <td class="d-none d-sm-table-cell">{{ n.author }}</td>
+                        <td>{{ n.news_date * 1000 | date: 'dd/MM/yyyy' }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
             }
           </div>
         </div>

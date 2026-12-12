@@ -15,7 +15,7 @@ import {
   ReactiveFormsModule,
 } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { Title } from '@angular/platform-browser';
+import { Title, Meta } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import {
   TranslateDirective,
@@ -25,6 +25,7 @@ import {
 import { environment } from './../../environments/environment';
 import { UserComponent as User } from '../../services/user.service';
 import { CommonModule } from '@angular/common';
+import { ToolsComponent as Tools } from '../../services/tools.service';
 
 import { LocaleService } from '../../services/locale.service';
 import { EwIconSubComponent } from '../../services/ew-icon.service';
@@ -64,6 +65,7 @@ export class MainPublicComponent implements OnInit, OnDestroy {
   user = inject(User);
   private readonly router = inject(Router);
   private readonly titleService = inject(Title);
+  private readonly metaService = inject(Meta);
 
   public localevars = {
     facebook: '',
@@ -80,6 +82,7 @@ export class MainPublicComponent implements OnInit, OnDestroy {
 
   private subLang: Subscription;
   private subTitle: Subscription;
+  private subDesc: Subscription;
 
   loginForm: FormGroup;
   registerForm: FormGroup;
@@ -97,6 +100,7 @@ export class MainPublicComponent implements OnInit, OnDestroy {
     this.rerror = 0;
     this.subLang = new Subscription();
     this.subTitle = new Subscription();
+    this.subDesc = new Subscription();
   }
 
   ngOnInit() {
@@ -130,6 +134,11 @@ export class MainPublicComponent implements OnInit, OnDestroy {
         this.mainPublicComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);
       });
+    this.subDesc = Tools.setDescription(
+      this.translate,
+      this.metaService,
+      'Build your city in ancient Greece, worship the gods, raise an army and fight other players in Ellas War, an online strategy game played in your browser.'
+    );
 
     this.socket.on('register', (data: { error: number }) => {
       this.mainPublicComponentChangeDetectorRef.markForCheck();
@@ -141,6 +150,7 @@ export class MainPublicComponent implements OnInit, OnDestroy {
     this.socket.removeListener('register');
     this.subLang.unsubscribe();
     this.subTitle.unsubscribe();
+    this.subDesc.unsubscribe();
   }
 
   onSubmit(data: object) {
