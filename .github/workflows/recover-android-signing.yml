@@ -1,0 +1,45 @@
+# TEMPORARY: exports the Android signing secrets, encrypted with age to the
+# public key given as input. Delete this workflow, the run and its artifact
+# once the keystore is recovered.
+name: Recover Android signing secrets
+
+on:
+  workflow_dispatch:
+    inputs:
+      recipient:
+        description: 'age public key (age1...)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install age
+        run: sudo apt-get install -y -qq age
+
+      - name: Encrypt the secrets
+        env:
+          RECIPIENT: ${{ inputs.recipient }}
+          BUILD_KEY: ${{ secrets.ANDROID_BUILD_KEY }}
+          AAB_JSON: ${{ secrets.ANDROID_AAB_JSON }}
+          APK_JSON: ${{ secrets.ANDROID_APK_JSON }}
+        run: |
+          case "$RECIPIENT" in age1*) ;; *) echo "::error::Not an age public key"; exit 1;; esac
+          umask 077
+          dir=$(mktemp -d)
+          printf '%s' "$BUILD_KEY" | base64 -d > "$dir/ew.keystore"
+          printf '%s' "$AAB_JSON" > "$dir/build-aab.json"
+          printf '%s' "$APK_JSON" > "$dir/build-apk.json"
+          tar -C "$dir" -cz . | age -r "$RECIPIENT" -o android-signing.tar.gz.age
+          rm -rf "$dir"
+          ls -l android-signing.tar.gz.age
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android-signing
+          path: android-signing.tar.gz.age
+          retention-days: 1
