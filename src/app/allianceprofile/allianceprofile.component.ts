@@ -72,6 +72,10 @@ export class AllianceprofileComponent implements OnInit, OnDestroy {
   private subProfile2: Subscription;
   private subDesc: Subscription;
 
+  public defaultImg =
+    '../assets/styles/' +
+    Tools.getStyle(this.user.getProperty('style') as string) +
+    '/default-profile.webp';
   allianceProfile = signal<AllianceProfile>({
     alliance_id: 0,
     alliance_name: '',
@@ -95,10 +99,7 @@ export class AllianceprofileComponent implements OnInit, OnDestroy {
   constructor() {
     this.allianceProfile.update(profile => ({
       ...profile,
-      alliance_img:
-        '../assets/styles/' +
-        Tools.getStyle(this.user.getProperty('style') as string) +
-        '/default-profile.webp',
+      alliance_img: this.defaultImg,
     }));
 
     this.subProfile1 = new Subscription();
@@ -136,6 +137,13 @@ export class AllianceprofileComponent implements OnInit, OnDestroy {
           const profile = alli as AllianceProfile;
           if (profile.alliance_id) {
             this.allianceProfile.set(profile);
+
+            if (this.allianceProfile().alliance_img === '') {
+              this.allianceProfile.update(profile => ({
+                ...profile,
+                alliance_img: this.defaultImg,
+              }));
+            }
 
             this.subProfile1 = this.translate
               .get('Alliance profile')

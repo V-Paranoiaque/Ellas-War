@@ -80,6 +80,9 @@ export class ProfileComponent implements OnInit, OnDestroy {
 
   public onChange: EventEmitter<object> = new EventEmitter<object>();
 
+  public defaultImg = '../assets/styles/' +
+    Tools.getStyle(this.user.getProperty('style') as string) +
+    '/default-profile.webp';
   public id = 0;
   public profile = signal<Profile>({
     membre_id: 0,
@@ -95,10 +98,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
     location: '',
     inscription: 0,
     description: '',
-    membre_img:
-      '../assets/styles/' +
-      Tools.getStyle(this.user.getProperty('style') as string) +
-      '/default-profile.png',
+    membre_img: this.defaultImg
   });
   public reported = 0;
 
@@ -148,6 +148,13 @@ export class ProfileComponent implements OnInit, OnDestroy {
         const player = resPlayer as Profile;
         if (player.membre_id) {
           this.profile.set(player);
+
+          if (!this.profile().membre_img) {
+            this.profile.update(profile => ({
+              ...profile,
+              membre_img: this.defaultImg,
+            }));
+          }
 
           this.subTitle = this.translate
             .get('Player profile:')
