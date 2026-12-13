@@ -94,7 +94,7 @@ export class RankingseabattlesComponent implements OnInit, OnDestroy {
     });
 
     this.subTitle = this.translate
-      .get('Watch your enemies on the player rankings')
+      .get('Sea Battles Ranking')
       .subscribe((res: string) => {
         this.rankingseabattlesComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);

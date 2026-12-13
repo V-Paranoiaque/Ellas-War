@@ -1,10 +1,13 @@
 import {
   Component,
   EventEmitter,
+  inject,
   signal,
 } from '@angular/core';
+import { PlatformLocation } from '@angular/common';
 import { io, Socket } from 'socket.io-client';
 import { environment } from './../environments/environment';
+import { PlatformService } from './platform.service';
 
 @Component({
   selector: 'app-socket',
@@ -14,6 +17,9 @@ export class SocketComponent {
   public onChange: EventEmitter<object> = new EventEmitter<object>();
 
   socket: Socket | null = null;
+
+  private readonly location = inject(PlatformLocation);
+  private readonly platform = inject(PlatformService);
 
   private readonly serverSignal = signal('');
   private readonly urlSignal = signal('');
@@ -48,7 +54,9 @@ export class SocketComponent {
   }
 
   constructor() {
-    if (window.location.port && window.location.port !== '443') {
+    // PlatformLocation works in the browser and during server-side rendering
+    const port = this.location.port;
+    if (port && port !== '443') {
       this.local = true;
     } else {
       this.local = false;
@@ -74,9 +82,15 @@ export class SocketComponent {
       this.socket.close();
     }
 
+    this.url = url;
+
+    // No live connection while rendering on the server (SSR)
+    if (!this.platform.isBrowser()) {
+      return;
+    }
+
     const ws = url.replace('https', 'wss');
     this.socket = io(ws);
-    this.url = url;
 
     this.socket.on('connect', () => {
       this.loadUser();
@@ -84,7 +98,7 @@ export class SocketComponent {
   }
 
   emit(socketName: string, data: number | object | string | null = null) {
-    this.socket!.emit(socketName, data);
+    this.socket?.emit(socketName, data);
   }
 
   loadUser() {
@@ -98,7 +112,7 @@ export class SocketComponent {
       res: number[] & string[] & object[] & number & string & object
     ) => void
   ) {
-    this.socket!.on(socketName, data => {
+    this.socket?.on(socketName, data => {
       callback(
         data as number[] & string[] & object[] & number & string & object
       );
@@ -106,7 +120,7 @@ export class SocketComponent {
   }
 
   removeListener(socketName: string) {
-    this.socket!.removeListener(socketName);
+    this.socket?.removeListener(socketName);
   }
 
   /**
@@ -119,7 +133,7 @@ export class SocketComponent {
         this.server = 'dev';
         return environment.SERVER_DEV;
       } else {
-        const url = window.location.hostname;
+        const url = this.location.hostname;
         this.server = this.getUrlServer(url);
         return 'https://' + url;
       }

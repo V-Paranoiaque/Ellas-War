@@ -31,6 +31,7 @@ import { ToolsComponent as Tools } from '../../services/tools.service';
 import { IcIconComponent } from '../../services/ic-icon.service';
 import { MainLeftSubComponent } from '../main/main-left.sub-component';
 import { MainRightSubComponent } from '../main/main-right.sub-component';
+import { PlatformService } from '../../services/platform.service';
 
 import facebookIcon from '@iconify-icons/logos/facebook';
 import googleIcon from '@iconify-icons/logos/google-icon';
@@ -61,6 +62,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
   private readonly metaService = inject(Meta);
   private readonly formBuilder = inject(FormBuilder);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly platform = inject(PlatformService);
 
   registerForm: FormGroup;
   public rerror: number;
@@ -81,7 +83,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
   ngOnInit() {
     const userId =
       this.route.snapshot.paramMap.get('id') ??
-      localStorage.getItem('invite') ??
+      (this.platform.isBrowser() ? localStorage.getItem('invite') : null) ??
       0;
     const url =
       this.socket.url + '/api/playerProfile/' + userId.toString() + '.json';

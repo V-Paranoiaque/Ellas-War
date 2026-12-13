@@ -28,6 +28,7 @@ import { CommonModule } from '@angular/common';
 import { ToolsComponent as Tools } from '../../services/tools.service';
 
 import { LocaleService } from '../../services/locale.service';
+import { PlatformService } from '../../services/platform.service';
 import { EwIconSubComponent } from '../../services/ew-icon.service';
 import { IcIconComponent } from '../../services/ic-icon.service';
 import { MainLeftSubComponent } from '../main/main-left.sub-component';
@@ -66,6 +67,7 @@ export class MainPublicComponent implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly titleService = inject(Title);
   private readonly metaService = inject(Meta);
+  private readonly platform = inject(PlatformService);
 
   public localevars = {
     facebook: '',
@@ -104,7 +106,8 @@ export class MainPublicComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    const userId = localStorage.getItem('invite') ?? 0;
+    const userId =
+      (this.platform.isBrowser() ? localStorage.getItem('invite') : null) ?? 0;
 
     this.subLang = this.http
       .get('./assets/i18n/' + this.currentLocale() + '/localevars.json')

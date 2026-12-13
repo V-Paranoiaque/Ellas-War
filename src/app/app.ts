@@ -59,7 +59,9 @@ export class AppComponent implements OnInit, OnDestroy {
       this.cssBase + this.platform.getPlatformCss()
     );
 
-    this.oauthInit();
+    if (this.platform.isBrowser()) {
+      this.oauthInit();
+    }
 
     this.sub = this.socket.onChange.subscribe({
       next: (event: { action: string; username: string }) => {
@@ -98,7 +100,7 @@ export class AppComponent implements OnInit, OnDestroy {
     }
     this.translate.use(language);
 
-    if (!localStorage.getItem('token')) {
+    if (!this.platform.isBrowser() || !localStorage.getItem('token')) {
       this.user.setInit();
     }
 

@@ -15,7 +15,8 @@
           "options": {
             "outputPath": {
               "base": "web",
-              "browser": ""
+              "browser": "browser",
+              "server": "server"
             },
             "index": "src/index.html",
             "polyfills": [
@@ -46,13 +47,28 @@
               "@iconify/icons-vaadin",
               "@iconify/icons-whh"
             ],
-            "browser": "src/main.ts"
+            "browser": "src/main.ts",
+            "server": "src/server/main.server.ts",
+            "outputMode": "server",
+            "ssr": {
+              "entry": "src/server/server.ts"
+            },
+            "security": {
+              "allowedHosts": [
+                "www.ellaswar.com",
+                "ellaswar.co.uk",
+                "dev.ellaswar.com",
+                "next.ellaswar.com",
+                "localhost"
+              ]
+            }
           },
           "configurations": {
             "production": {
               "outputPath": {
                 "base": "web",
-                "browser": ""
+                "browser": "browser",
+                "server": "server"
               },
               "fileReplacements": [
                 {
@@ -72,13 +88,24 @@
                   "maximumError": "8kb"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": true
+              }
             },
             "mobile": {
               "outputPath": {
                 "base": "www",
                 "browser": ""
               },
+              "server": false,
+              "ssr": false,
+              "outputMode": "static",
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",

@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Capacitor } from '@capacitor/core';
 
 /**
@@ -23,7 +24,17 @@ declare global {
 
 @Injectable({ providedIn: 'root' })
 export class PlatformService {
+  private readonly platformId = inject(PLATFORM_ID);
+
+  /** False while the page is rendered on the server (SSR) */
+  isBrowser(): boolean {
+    return isPlatformBrowser(this.platformId);
+  }
+
   getPlatform(): AppPlatform {
+    if (!this.isBrowser()) {
+      return 'web';
+    }
     if (window.ewElectron) {
       return 'electron';
     }

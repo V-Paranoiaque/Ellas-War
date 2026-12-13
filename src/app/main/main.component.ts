@@ -16,6 +16,7 @@ import { Router } from '@angular/router';
 import { ModalDirective, ModalModule } from 'ngx-bootstrap/modal';
 import { environment } from './../../environments/environment';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { PlatformService } from '../../services/platform.service';
 
 import { BlockedComponent } from '../blocked/blocked.component';
 import { CityComponent } from '../city/city.component';
@@ -43,6 +44,7 @@ export class MainComponent implements OnInit, OnDestroy {
   user = inject(User);
   private readonly platformLocation = inject(PlatformLocation);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly platform = inject(PlatformService);
 
   @ViewChild('serverModal', { static: false }) serverModal!: ModalDirective;
   displayServerModal = signal(false);
@@ -65,6 +67,9 @@ export class MainComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    if (!this.platform.isBrowser()) {
+      return;
+    }
     const elements = document.getElementsByClassName('modal');
     while (elements.length > 0) {
       if (elements[0]) {
