@@ -1,0 +1,34 @@
+name: Workflow OpenDesktop
+
+on:
+  workflow_call:
+
+jobs:
+  opendesktop:
+    name: "Publish to OpenDesktop"
+    runs-on: ubuntu-latest
+
+    steps:
+      # Copies the packages attached to the published GitHub release to the
+      # OpenDesktop product page (also shown on store.kde.org / pling.com).
+      # The store has no upload API: the action signs in with the account
+      # username and password, so only run it on trusted events.
+      - name: Publish release files
+        uses: LabyStudio/opendesktop-publish@1189234f8ceb3e6413a5474e52d84a2496baf79d # v1.1.1
+        with:
+          product-id: ${{ vars.OPENDESKTOP_PRODUCT_ID }}
+          username: ${{ secrets.OPENDESKTOP_USERNAME }}
+          password: ${{ secrets.OPENDESKTOP_PASSWORD }}
+          release: auto
+          # Linux packages (AppImage, flatpak) come from the "Build all
+          # files" workflow, the Android apk from workflow-release-android.
+          # app-release.apk is named explicitly so the Alpine Linux .apk
+          # packages built by electron-builder are not uploaded.
+          release-assets: |
+            *.AppImage
+            *.flatpak
+            *.dmg  description="macOS"
+            app-release.apk  description="Android"
+          # Hide (archive) the files of the previous version once the new
+          # ones are uploaded
+          archive-previous: replaced
