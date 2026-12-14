@@ -19,6 +19,8 @@ int main(int argc, char *argv[])
     // Must match [X-Sailjail] in harbour-ellaswar.desktop (sandbox data dir)
     app->setOrganizationName(QStringLiteral("com.ellaswar"));
     app->setApplicationName(QStringLiteral("ellaswar"));
+    // Shown by the system, e.g. "Ellas War is not responding" (Harbour FAQ 9.3)
+    app->setApplicationDisplayName(QStringLiteral("Ellas War"));
 
     LocalServer server(SailfishApp::pathTo(QStringLiteral("www")).toLocalFile(),
                        SailfishApp::pathTo(QStringLiteral("bridge/bridge.js")).toLocalFile());

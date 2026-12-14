@@ -7,7 +7,8 @@ License:    AGPLv3+
 URL:        https://ellaswar.eu
 Source0:    %{name}-%{version}.tar.bz2
 
-Requires:   sailfishsilica-qt5 >= 0.10.9
+# Harbour FAQ 2.16: Requires must not be versioned
+Requires:   sailfishsilica-qt5
 Requires:   sailfish-components-webview-qt5
 # Imported by Sailfish.WebView's WebView.qml: without them "WebView unavailable"
 Requires:   sailfish-components-webview-qt5-popups
