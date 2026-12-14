@@ -14,7 +14,9 @@
 set -eu
 
 cd "$(dirname "$0")"
-RELEASE="${RELEASE:-5.1.0.11}"
+# Oldest supported Sailfish OS: 5.0 (Gecko ESR91, 4.5 has ESR78).
+# No 5.0.0.62 image exists, 5.0.0.43 packages run on every 5.x
+RELEASE="${RELEASE:-5.0.0.43}"
 ARCHS="${ARCHS:-aarch64 armv7hl i486}"
 DOCKER="${DOCKER:-docker}"
 

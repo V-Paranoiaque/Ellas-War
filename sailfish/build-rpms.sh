@@ -11,7 +11,8 @@ set -eu
 
 cd "$(dirname "$0")"
 SFDK="${SFDK:-$HOME/SailfishOS/bin/sfdk}"
-RELEASE="${RELEASE:-SailfishOS-5.1.0.11}"
+# Oldest supported Sailfish OS: 5.0 (Gecko ESR91, 4.5 has ESR78)
+RELEASE="${RELEASE:-SailfishOS-5.0.0.62}"
 
 if [ ! -f www/index.html ]; then
     echo "www/ is missing: run 'npm run sailfish:build' in the repository root first" >&2

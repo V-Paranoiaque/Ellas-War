@@ -32,6 +32,10 @@ harbour-ellaswar (C++)
   `src/polyfills/sailfish.ts` adds the missing APIs (`Object.hasOwn`).
   Angular 22 does not officially support Firefox 91: the build prints a
   warning about it, which is expected.
+- **Sailfish OS 5.0 or newer**: the packages are built with the 5.0 SDK
+  (5.0.0.62, 5.0.0.43 in the CI Docker image), so they install on every 5.x
+  device. Sailfish OS 4.5 has Gecko ESR78, which cannot run the build
+  (logical assignments `??=`, `.at()`...).
 
 ## Build
 
@@ -50,7 +54,8 @@ harbour-ellaswar (C++)
    Upload the 3 RPMs from `sailfish/RPMS/` to <https://harbour.jolla.com>.
    Both build scripts empty `sailfish/RPMS/` first, so it only holds the
    packages of the last build (move older ones elsewhere to keep them).
-   Other SDK target: `RELEASE=SailfishOS-x.y.z.w sailfish/build-rpms.sh`.
+   Other SDK target: `RELEASE=SailfishOS-x.y.z.w sailfish/build-rpms.sh`
+   (install it first: `sfdk tools install SailfishOS-x.y.z.w`).
 
    Do not run `sfdk build` by hand in `sailfish/`:
    - it builds in the source tree, so the next architecture reuses the
@@ -88,6 +93,8 @@ Builds www/ and the i486 package, starts the emulator, installs the app and
 starts it in its Sailjail sandbox, with its logs (and the page console,
 `EMBED_CONSOLE=1`) in the terminal. Ctrl+C stops the app.
 
+- The package is built for 5.0 and runs in the 5.1 emulator of the SDK.
+  Other emulator: `EMULATOR=SailfishOS-x.y.z.w npm run sailfish:run`.
 - First launch: tap **Accept** on the "Internet" permission prompt in the
   emulator window (remembered afterwards).
 - The emulator has no web browser, so links and Google login show

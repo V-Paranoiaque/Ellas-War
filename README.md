@@ -75,7 +75,7 @@ Android requires JDK 21 and the Android SDK 36, iOS requires Xcode.
 
 #### Sailfish OS
 
-The native app (Silica + Sailfish WebView, for the Harbour store) lives in `sailfish/`. Its build targets the older Gecko engine of the Sailfish WebView. See [sailfish/README.md](sailfish/README.md) for details.
+The native app (Silica + Sailfish WebView, for the Harbour store) lives in `sailfish/` and requires Sailfish OS 5.0 or newer. Its build targets the older Gecko engine of the Sailfish WebView. See [sailfish/README.md](sailfish/README.md) for details.
 
 | Action | Command |
 | ------------- | ------------- |

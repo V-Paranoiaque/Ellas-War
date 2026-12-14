@@ -3,7 +3,7 @@
 # its logs in this terminal (Ctrl+C stops the app).
 #
 # Usage: npm run sailfish:run   (builds www/ first)
-# Env:   SFDK, RELEASE, SSH_PORT, SSH_KEY (defaults below, from the SDK)
+# Env:   SFDK, RELEASE, EMULATOR, SSH_PORT, SSH_KEY (defaults below, from the SDK)
 #
 # The package is installed with pkcon over the emulator root SSH access:
 # "sfdk deploy --sdk" asks for a confirmation on the emulator screen at
@@ -12,7 +12,10 @@ set -eu
 
 cd "$(dirname "$0")"
 SFDK="${SFDK:-$HOME/SailfishOS/bin/sfdk}"
-RELEASE="${RELEASE:-5.1.0.11}"
+# Build target (same as build-rpms.sh) and emulator: the 5.1 emulator runs
+# packages built for 5.0
+RELEASE="${RELEASE:-5.0.0.62}"
+EMULATOR="${EMULATOR:-SailfishOS-5.1.0.11}"
 SSH_PORT="${SSH_PORT:-2223}"
 SSH_KEY="${SSH_KEY:-$HOME/SailfishOS/vmshare/ssh/private_keys/sdk}"
 APP=harbour-ellaswar
@@ -30,7 +33,7 @@ emulator() {
 }
 
 echo "=== Starting the emulator"
-"$SFDK" emulator start "SailfishOS-$RELEASE"
+"$SFDK" emulator start "$EMULATOR"
 tries=0
 until emulator -o BatchMode=yes root@127.0.0.1 true 2>/dev/null; do
     tries=$((tries + 1))
