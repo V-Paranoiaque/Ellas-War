@@ -1,0 +1,55 @@
+name: Workflow Sailfish OS
+
+on:
+  workflow_call:
+    inputs:
+      node:
+        required: true
+        type: string
+
+jobs:
+  #Sailfish OS (Harbour)
+  package-sailfish:
+    name: "Build Sailfish OS packages"
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node }}
+
+      - name: Cache node modules
+        uses: actions/cache@v6
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-build
+
+      - name: Install dependencies
+        run: |
+          sudo apt update -qq
+          sudo apt install -y -qq webp
+          npm install
+
+      # Own Angular build: the Sailfish WebView (Gecko ESR91) needs the
+      # "sailfish" configuration, not the mobile www/ of the prepare job
+      - name: Build the project
+        run: |
+          make images
+          npm run sailfish:build
+
+      # aarch64, armv7hl, i486 (see sailfish/README.md)
+      - name: Build packages
+        run: sailfish/docker-build.sh
+
+      # Harbour has no upload API: the RPMs are uploaded by hand
+      # from the release to https://harbour.jolla.com
+      - name: Upload rpm files to release
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GH_TOKEN }}
+          file: /home/runner/work/Ellas-War/Ellas-War/sailfish/RPMS/*.rpm
+          file_glob: true
+          tag: ${{ github.ref }}

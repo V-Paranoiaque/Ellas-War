@@ -21,6 +21,14 @@ jobs:
     with:
       node: 24
 
+  #Sailfish OS
+  package-sailfish:
+    uses: ./.github/workflows/workflow-release-sailfish.yml
+    secrets: inherit
+    needs: prepare
+    with:
+      node: 24
+
   #Upload ZIP
   zip:
     uses: ./.github/workflows/workflow-release-zip.yml

@@ -7,8 +7,9 @@ import { Capacitor } from '@capacitor/core';
  * - web: regular browser (ellaswar.com, dev server)
  * - android / ios: Capacitor native shell
  * - electron: desktop shell (see electron/main.cjs)
+ * - sailfish: Sailfish OS native shell (see sailfish/)
  */
-export type AppPlatform = 'web' | 'android' | 'ios' | 'electron';
+export type AppPlatform = 'web' | 'android' | 'ios' | 'electron' | 'sailfish';
 
 /** API exposed by electron/preload.cjs through contextBridge */
 export interface ElectronBridge {
@@ -16,9 +17,16 @@ export interface ElectronBridge {
   openExternal: (url: string) => Promise<void>;
 }
 
+/** API injected by the Sailfish OS local server (sailfish/bridge/bridge.js) */
+export interface SailfishBridge {
+  platform: 'sailfish';
+  openExternal: (url: string) => Promise<void>;
+}
+
 declare global {
   interface Window {
     ewElectron?: ElectronBridge;
+    ewSailfish?: SailfishBridge;
   }
 }
 
@@ -37,6 +45,9 @@ export class PlatformService {
     }
     if (window.ewElectron) {
       return 'electron';
+    }
+    if (window.ewSailfish) {
+      return 'sailfish';
     }
     const platform = Capacitor.getPlatform();
     if (platform === 'android' || platform === 'ios') {
@@ -60,8 +71,9 @@ export class PlatformService {
 
   /** Open an URL in the system browser */
   openExternal(url: string): void {
-    if (window.ewElectron) {
-      void window.ewElectron.openExternal(url);
+    const bridge = window.ewElectron ?? window.ewSailfish;
+    if (bridge) {
+      void bridge.openExternal(url);
     } else {
       window.open(url, '_blank', 'noopener');
     }

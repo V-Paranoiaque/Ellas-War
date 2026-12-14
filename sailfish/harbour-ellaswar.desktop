@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Ellas War
+Comment=Strategy game in Ancient Greece
+Icon=harbour-ellaswar
+Exec=harbour-ellaswar
+X-Nemo-Application-Type=silica-qt5
+
+[X-Sailjail]
+Permissions=Internet
+OrganizationName=com.ellaswar
+ApplicationName=ellaswar

@@ -7,6 +7,7 @@
   },
   "files": [
     "src/main.ts",
+    "src/polyfills/sailfish.ts",
     "src/server/main.server.ts",
     "src/server/server.ts"
   ],

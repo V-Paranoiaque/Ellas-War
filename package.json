@@ -32,7 +32,9 @@
     "android:open": "cap open android",
     "android:run": "cap run android",
     "ios:sync": "node scripts/sync-version.mjs && cap sync ios",
-    "ios:open": "cap open ios"
+    "ios:open": "cap open ios",
+    "sailfish:build": "BROWSERSLIST=\"Firefox >= 91\" ng build --configuration=sailfish && node scripts/sailfish-sync-version.mjs",
+    "sailfish:run": "npm run sailfish:build && sailfish/run-emulator.sh"
   },
   "dependencies": {
     "@angular/common": "^22.3.3",
