@@ -21,6 +21,12 @@ jobs:
     with:
       node: 24
 
+  #OpenDesktop
+  opendesktop:
+    uses: ./.github/workflows/workflow-release-opendesktop.yml
+    secrets: inherit
+    needs: package-android
+
   #Upload ZIP
   zip:
     uses: ./.github/workflows/workflow-release-zip.yml
