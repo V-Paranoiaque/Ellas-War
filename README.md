@@ -28,6 +28,7 @@ To scan the code and export the results to SonarQube, run `npm run sonar`.
 | All | `npm run build` | web & www |
 | Web | `npm run wbuild` | web |
 | Mobile & desktop | `npm run mbuild` | www |
+| Sailfish OS | `npm run sailfish:build` | sailfish/www |
 
 ### Supported platforms
 
@@ -38,13 +39,14 @@ To scan the code and export the results to SonarQube, run `npm run sonar`.
 | Flatpack | :white_check_mark: | Electron | :white_check_mark: | :x: |
 | iOS | :ballot_box_with_check: | Capacitor | :white_check_mark: | :x: |
 | MacOS | :ballot_box_with_check: | Electron | :white_check_mark: | :x: |
+| Sailfish OS | :ballot_box_with_check: | Qt WebView | :white_check_mark: | :x: |
 | Snap | :white_check_mark: | Electron | :white_check_mark: | :x: |
 | Web | :white_check_mark: | | :white_check_mark: | :white_check_mark: |
 | Windows | :white_check_mark: | Electron | :white_check_mark: | :x: |
 
 ### Native applications
 
-All native applications use the mobile build (`npm run mbuild`, output in `www/`).
+The Electron and Capacitor applications use the mobile build (`npm run mbuild`, output in `www/`). Sailfish OS has its own build (`npm run sailfish:build`).
 
 #### Desktop (Electron)
 
@@ -70,6 +72,18 @@ The native projects are `android/` and `ios/`. The app version comes from `packa
 | Open in Xcode | `npm run ios:open` |
 
 Android requires JDK 21 and the Android SDK 36, iOS requires Xcode.
+
+#### Sailfish OS
+
+The native app (Silica + Sailfish WebView, for the Harbour store) lives in `sailfish/` and requires Sailfish OS 5.0 or newer. Its build targets the older Gecko engine of the Sailfish WebView. See [sailfish/README.md](sailfish/README.md) for details.
+
+| Action | Command |
+| ------------- | ------------- |
+| Run in the emulator | `npm run sailfish:run` |
+| Package (aarch64, armv7hl, i486) | `npm run sailfish:build && sailfish/build-rpms.sh` |
+| Package without the SDK (Docker) | `npm run sailfish:build && sailfish/docker-build.sh` |
+
+Packages are written in `sailfish/RPMS/`. Requires the [Sailfish SDK](https://docs.sailfishos.org/Tools/Sailfish_SDK/) (or Docker for `docker-build.sh`).
 
 ### Stores
 - [Google Play Store](https://play.google.com/store/apps/details?id=com.ellaswar.ewnextmobile)

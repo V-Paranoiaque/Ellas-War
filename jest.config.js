@@ -7,6 +7,7 @@ module.exports = {
   roots: [
     "<rootDir>/src/app",
     "<rootDir>/src/environments",
+    "<rootDir>/src/polyfills",
     "<rootDir>/src/services",
   ],
   moduleFileExtensions: ["ts", "html", "js", "json"],
