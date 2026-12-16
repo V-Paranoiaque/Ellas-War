@@ -45,13 +45,19 @@ chmod a+w RPMS
         cp -r /workspace/bridge /workspace/icons /workspace/qml /workspace/rpm \
             /workspace/src /workspace/www /workspace/harbour-ellaswar.desktop \
             /workspace/harbour-ellaswar.pro "$src"
+        # rpmbuild runs in the scratchbox2 build sandbox, which only maps
+        # some folders ($HOME...) of the container: /rpms would be looked
+        # up in the read-only target. Build in $HOME, copy at the end.
+        out="$HOME/RPMS"
+        mkdir "$out"
         for arch in $ARCHS; do
             mkdir "$HOME/build-$arch"
             cd "$HOME/build-$arch"
             # --no-fix-version: Harbour only accepts digits and dots
             mb2 -t "SailfishOS-$RELEASE-$arch" --no-fix-version \
-                --output-dir /rpms build "$src"
+                --output-dir "$out" build "$src"
         done
+        cp "$out"/*.rpm /rpms/
     '
 
 ls -1 RPMS/*.rpm
