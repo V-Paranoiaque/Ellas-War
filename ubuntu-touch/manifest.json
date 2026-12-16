@@ -1,0 +1,15 @@
+{
+  "name": "ellaswar.ellaswar",
+  "description": "Strategy game in Ancient Greece",
+  "architecture": "@CLICK_ARCH@",
+  "title": "Ellas War",
+  "hooks": {
+    "ellaswar": {
+      "apparmor": "ellaswar.apparmor",
+      "desktop": "ellaswar.desktop"
+    }
+  },
+  "version": "2.2.0",
+  "maintainer": "Ellas War Team <contact@ellaswar.com>",
+  "framework": "ubuntu-touch-24.04-1.x"
+}
