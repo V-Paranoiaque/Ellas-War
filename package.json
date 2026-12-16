@@ -1,7 +1,7 @@
 {
   "name": "@v-paranoiaque/ew",
   "description": "Front-end of the Ellas War Game",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "homepage": "https://ellaswar.eu",
   "author": {
     "name": "Ellas War Team",
@@ -49,7 +49,7 @@
     "@capacitor/app": "^9.0.2",
     "@capacitor/core": "^9.2.0",
     "@capacitor/ios": "^9.2.0",
-    "@capgo/capacitor-social-login": "^9.0.2",
+    "@capgo/capacitor-social-login": "^9.0.3",
     "@ngx-translate/core": "^18.1.0",
     "@ngx-translate/http-loader": "^18.1.0",
     "angular-oauth2-oidc": "^22.0.2",
@@ -65,7 +65,7 @@
     "@angular-eslint/builder": "22.8.0",
     "@angular-eslint/schematics": "22.8.0",
     "@angular/build": "^22.3.1",
-    "@angular/cdk": "^22.3.3",
+    "@angular/cdk": "^22.3.4",
     "@angular/cli": "~22.3.1",
     "@angular/compiler-cli": "^22.3.3",
     "@capacitor/cli": "^9.2.0",
@@ -105,8 +105,8 @@
     "jest-environment-jsdom": "^30.5.2",
     "jest-junit": "^17.0.0",
     "jest-preset-angular": "^17.0.3",
-    "prettier": "^3.10.2",
-    "typescript-eslint": "^8.75.0"
+    "prettier": "^3.10.3",
+    "typescript-eslint": "^8.76.0"
   },
   "overrides": {
     "ws": "^8.23.2",
