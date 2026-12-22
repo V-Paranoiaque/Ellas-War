@@ -277,6 +277,11 @@
           <div class="text-center" [translate]="'Your army is empty'"></div>
           }
         </div>
+        } @else if (attackMode === 4) {
+        <!-- Result from an attack -->
+        <div class="card-body text-center">
+          <app-attacks-message [info]="attackInfo.content"></app-attacks-message>
+        </div>
         }
       </div>
     </div>

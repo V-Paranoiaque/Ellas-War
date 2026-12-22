@@ -19,6 +19,7 @@ import { MessageContent } from '../../services/message.class';
 
 import { LocaleService } from '../../services/locale.service';
 import { AttacksHistorySubComponent } from './attacks-history.sub-component';
+import { AttacksMessageSubComponent } from './attacks-message.sub-component';
 import { AttacksMenuSubComponent } from './attacks-menu.sub-component';
 import { AttacksUnitHelpPopupSubComponent } from './attacks-unit-help-popup.sub-component';
 import { IcIconComponent } from '../../services/ic-icon.service';
@@ -35,6 +36,7 @@ import swordIcon from '@iconify/icons-vaadin/sword';
   styleUrls: ['./attacks.component.css'],
   imports: [
     AttacksHistorySubComponent,
+    AttacksMessageSubComponent,
     AttacksMenuSubComponent,
     AttacksUnitHelpPopupSubComponent,
     CommonModule,
@@ -157,6 +159,7 @@ export class AttacksDiamondComponent implements OnInit, OnDestroy {
       this.attacksDiamondComponentChangeDetectorRef.markForCheck();
       this.attackMode = 4;
       this.attackInfo = new MessageContent({ content: datas });
+      this.socket.emit('diamondInfo');
     });
     this.socket.on(
       'attackPossible',
