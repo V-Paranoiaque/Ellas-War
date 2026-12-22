@@ -34,6 +34,14 @@ jobs:
     with:
       node: 24
 
+  #riscv64 Arch
+  package-riscv64:
+    uses: ./.github/workflows/workflow-release-linux-riscv64.yml
+    secrets: inherit
+    needs: prepare
+    with:
+      node: 24
+
   #Windows
   package-windows:
     uses: ./.github/workflows/workflow-release-windows.yml
