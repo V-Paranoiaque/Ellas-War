@@ -26,6 +26,8 @@ export class MainPrivateXpHelpPopupSubComponent {
 
     if (d > 400) {
       d = 400;
+    } else if (d < -400) {
+      d = -400;
     }
 
     const modif = 10 * (coef - this.r_elo(d));
