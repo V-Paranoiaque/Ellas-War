@@ -125,6 +125,7 @@ export class SponsorshipComponent implements OnInit, OnDestroy {
 
   selectPlayer(p: object) {
     this.qttGiftsRess = '';
+    this.giftsError = 0;
     this.currentPlayer = p as typeof this.currentPlayer;
   }
 
