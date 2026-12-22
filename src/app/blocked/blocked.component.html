@@ -35,3 +35,19 @@
     </div>
   </div>
 </main>
+
+<div class="modal fade" id="ResetAccount" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" [translate]="'Reset your account'"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-danger" [translate]="'Warning, in case of confirmation your account will be reset definitively. This action can not be undone.'"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" [translate]="'Close'"></button>
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal" (click)="reset()" [translate]="'Confirm'"></button>
+      </div>
+    </div>
+  </div>
+</div>
