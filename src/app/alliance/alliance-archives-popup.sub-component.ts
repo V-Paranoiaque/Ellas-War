@@ -8,6 +8,7 @@ import {
 import { SocketComponent as Socket } from '../../services/socketio.service';
 import { TranslateDirective, TranslateService } from '@ngx-translate/core';
 import { UserComponent as User } from '../../services/user.service';
+import { ToolsComponent as Tools } from '../../services/tools.service';
 import { CommonModule } from '@angular/common';
 
 import { AllianceArchivesTextSubComponent } from './alliance-archives-text.sub-component';
@@ -28,6 +29,8 @@ export class AllianceArchivesPopupSubComponent implements OnInit, OnDestroy {
   private readonly socket = inject(Socket);
   user = inject(User);
   translate = inject(TranslateService);
+
+  Tools = Tools;
 
   public archiveCurrent: number;
   public archivePages: number;
@@ -102,6 +105,11 @@ export class AllianceArchivesPopupSubComponent implements OnInit, OnDestroy {
 
   init() {
     this.socket.emit('archivePage');
+    this.socket.emit('archiveList', this.archiveCurrent);
+  }
+
+  setPage(page: number) {
+    this.archiveCurrent = page;
     this.socket.emit('archiveList', this.archiveCurrent);
   }
 }
