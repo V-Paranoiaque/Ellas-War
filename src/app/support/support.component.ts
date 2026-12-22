@@ -116,7 +116,7 @@ export class SupportComponent implements OnInit, OnDestroy {
 
     this.socket.on('contactListRefresh', () => {
       this.supportComponentChangeDetectorRef.markForCheck();
-      this.socket.emit('contactList');
+      this.socket.emit('contactList', this.contactC);
       this.loadSupport();
     });
 
