@@ -27,7 +27,6 @@ import { PlatformService } from '../services/platform.service';
   standalone: true,
   templateUrl: './app.html',
   imports: [RouterModule],
-  providers: [TranslateService],
 })
 export class AppComponent implements OnInit, OnDestroy {
   private readonly appComponentChangeDetectorRef = inject(ChangeDetectorRef);
@@ -67,7 +66,7 @@ export class AppComponent implements OnInit, OnDestroy {
       next: (event: { action: string; username: string }) => {
         this.appComponentChangeDetectorRef.markForCheck();
         if (event.action == 'appReload') {
-          this.ngOnDestroy();
+          // ngOnInit opens a new socket: the old one is closed with its listeners
           this.ngOnInit();
         }
       },
@@ -191,19 +190,15 @@ export class AppComponent implements OnInit, OnDestroy {
       this.appComponentChangeDetectorRef.markForCheck();
       window.self.close();
     });
-
-    this.socket.on('redirect', () => {
-      this.appComponentChangeDetectorRef.markForCheck();
-      void this.router.navigate(['/']);
-    });
   }
 
   ngOnDestroy() {
     this.socket.removeListener('ewAuth');
     this.socket.removeListener('user');
     this.socket.removeListener('ress');
+    this.socket.removeListener('userRefresh');
     this.socket.removeListener('config');
-    this.socket.removeListener('connectionFB');
+    this.socket.removeListener('connectionToken');
     this.socket.removeListener('oauth2Server');
     this.socket.removeListener('oauth2Close');
     this.socket.removeListener('redirect');

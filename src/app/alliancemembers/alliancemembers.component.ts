@@ -80,11 +80,17 @@ export class AlliancemembersComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    this.getMembers();
-    this.getProfile();
+    //Reload when only the id changes (same component reused)
+    this.route.paramMap
+      .pipe(takeUntilDestroyed(this.destroyRefMembers))
+      .subscribe(() => {
+        this.getMembers();
+        this.getProfile();
+      });
 
     this.socket.on('allianceMembersRefresh', () => {
       this.alliancemembersComponentChangeDetectorRef.markForCheck();
+      this.getMembers();
       this.getProfile();
     });
   }

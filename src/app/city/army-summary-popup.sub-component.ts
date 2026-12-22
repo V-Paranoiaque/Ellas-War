@@ -32,23 +32,13 @@ export class ArmySummaryPopupSubComponent implements OnInit, OnDestroy {
   translate = inject(TranslateService);
   readonly currentLocale = inject(LocaleService).currentLocale;
 
-  private army: {
-    code: string;
-    lvlmini: number;
-    consumption: object;
-    attack: number;
-    defense: number;
-    type: number;
-  }[] = [];
-  private buildings: {
-    code: string;
-    lvlmini: number;
-    production: object;
-    consumption: object;
-    type: number;
-    field: number;
-    defense: number;
-  }[] = [];
+  // Read live: the unit/building list depends on the player level
+  private get army() {
+    return this.user.getArmy();
+  }
+  private get buildings() {
+    return this.user.getBuildings();
+  }
 
   public defenseWallStrength: number;
   public wallDefense: number;
@@ -64,9 +54,6 @@ export class ArmySummaryPopupSubComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    this.army = this.user.getArmy();
-    this.buildings = this.user.getBuildings();
-
     this.socket.emit('defenseWallStrength');
     this.socket.emit('wallDefense');
 

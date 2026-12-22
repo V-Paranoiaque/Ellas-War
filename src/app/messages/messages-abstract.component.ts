@@ -98,7 +98,7 @@ export class MessagesAbstractComponent implements OnInit, OnDestroy {
       }
       this.msgPageNb = newMsgList.nb;
 
-      if (this.currentPage > newMsgList.nb) {
+      if (newMsgList.nb >= 1 && this.currentPage > newMsgList.nb) {
         this.currentPage = newMsgList.nb;
 
         //If the requested page was too high
@@ -123,9 +123,12 @@ export class MessagesAbstractComponent implements OnInit, OnDestroy {
 
     this.socket.on('msgRefresh', () => {
       this.messagesAbstractComponentChangeDetectorRef.markForCheck();
-      this.setPage(this.currentPage);
-      this.currentMsg.msg_read = 0;
-      this.messageLoad(this.currentMsg);
+      this.loadPage();
+      //Only reload an opened message: a draft must not be wiped
+      if (this.currentMsg.msg_id > 0) {
+        this.currentMsg.msg_read = 0;
+        this.messageLoad(this.currentMsg);
+      }
       this.socket.emit('msgCategoryList');
       this.socket.emit('msgPrivateNb');
     });
@@ -139,6 +142,7 @@ export class MessagesAbstractComponent implements OnInit, OnDestroy {
     this.socket.removeListener('msgPage');
     this.socket.removeListener('msgInfo');
     this.socket.removeListener('msgRefresh');
+    this.socket.removeListener('msgPrivateNb');
     this.subMsg.unsubscribe();
   }
 
@@ -269,11 +273,15 @@ export class MessagesAbstractComponent implements OnInit, OnDestroy {
     id += i;
     if (id >= 1 && id <= this.getMsgPageNb()) {
       this.currentPage = id;
-      this.socket.emit('msgPage', {
-        page: this.currentPage,
-        category: this.currentCategory,
-        unread: this.newMessageMode,
-      });
+      this.loadPage();
     }
+  }
+
+  loadPage() {
+    this.socket.emit('msgPage', {
+      page: this.currentPage,
+      category: this.currentCategory,
+      unread: this.newMessageMode,
+    });
   }
 }

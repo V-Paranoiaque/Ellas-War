@@ -348,6 +348,9 @@ export class AllianceComponent
 
   setAlliance(info: object) {
     this.allianceProfile = info as typeof this.allianceProfile;
+    if (this.allianceProfile.pact_id) {
+      this.socket.emit('alliancePactInfo', this.allianceProfile.pact_id);
+    }
   }
 
   setPlayer(user: object, type: number) {
