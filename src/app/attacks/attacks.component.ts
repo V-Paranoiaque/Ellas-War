@@ -376,6 +376,8 @@ export class AttacksComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.socket.removeListener('attack');
+    this.socket.removeListener('attackClosestMax');
+    this.socket.removeListener('attackClosestMin');
     this.socket.removeListener('attackList');
     this.socket.removeListener('attackSearchError');
     this.socket.removeListener('attackPossible');
