@@ -42,6 +42,7 @@ export class AppComponent implements OnInit, OnDestroy {
   title = 'Ellas War';
 
   public cssUrl: SafeResourceUrl;
+  private cssStyle: string;
   public cssPlatform: SafeResourceUrl;
   private readonly cssBase: string;
   private readonly sub: Subscription;
@@ -53,7 +54,8 @@ export class AppComponent implements OnInit, OnDestroy {
     translate.setFallbackLang(environment.language.default);
 
     this.cssBase = './assets/styles/';
-    this.cssUrl = this.setUrl(this.setStyle());
+    this.cssStyle = this.setStyle();
+    this.cssUrl = this.setUrl(this.cssStyle);
     this.cssPlatform = this.setUrl(
       this.cssBase + this.platform.getPlatformCss()
     );
@@ -116,10 +118,14 @@ export class AppComponent implements OnInit, OnDestroy {
         this.user.setUser(data);
 
         const newStyle = this.setStyle();
-        if (this.cssUrl != newStyle) {
-          this.cssUrl = this.setUrl(this.setStyle());
+        if (this.cssStyle !== newStyle) {
+          this.cssStyle = newStyle;
+          this.cssUrl = this.setUrl(newStyle);
         }
-        this.translate.use(this.user.getProperty('language') as string);
+        const language = this.user.getProperty('language') as string;
+        if (language) {
+          this.translate.use(language);
+        }
 
         if (oldStatus !== this.user.getPropertyNb('mstatus')) {
           //For component to reload after login
@@ -134,8 +140,9 @@ export class AppComponent implements OnInit, OnDestroy {
         this.user.setUser(data);
       }
       const newStyle = this.setStyle();
-      if (this.cssUrl != newStyle) {
-        this.cssUrl = this.setUrl(this.setStyle());
+      if (this.cssStyle !== newStyle) {
+        this.cssStyle = newStyle;
+        this.cssUrl = this.setUrl(newStyle);
       }
     });
     this.socket.on('userRefresh', () => {
@@ -159,10 +166,10 @@ export class AppComponent implements OnInit, OnDestroy {
     });
 
     //oauth
-    this.socket.on('connectionToken', (data: { token: string }) => {
+    this.socket.on('connectionToken', (data?: { token: string }) => {
       this.appComponentChangeDetectorRef.markForCheck();
       localStorage.removeItem('token');
-      if (data.token) {
+      if (data?.token) {
         const token = data.token;
         this.socket.emit('ewAuth', { token: token });
         localStorage.setItem('token', token);
