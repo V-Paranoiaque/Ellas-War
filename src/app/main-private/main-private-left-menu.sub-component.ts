@@ -48,7 +48,8 @@ export class MainPrivateLeftMenuSubComponent implements OnInit, OnDestroy {
         this.favicon.href = 'assets/favicon-notif.png';
 
         if (this.user.getPropertyNb('sound') == 1 && play == 1) {
-          this.audio.play();
+          //Autoplay can be refused before any user interaction
+          this.audio.play().catch(() => undefined);
         }
       } else {
         this.favicon.href = 'assets/favicon-normal.png';
