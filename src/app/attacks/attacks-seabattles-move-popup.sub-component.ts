@@ -70,9 +70,10 @@ export class AttacksSeabattlesMovePopupSubComponent
   swordIcon = swordIcon;
 
   Tools = Tools;
+  private sbGetCaseListener?: (data: unknown) => void;
 
   ngOnInit() {
-    this.socket.on('sbGetCase', (data: object) => {
+    this.sbGetCaseListener = this.socket.on('sbGetCase', (data: object) => {
       this.attacksSeabattlesMovePopupSubComponentChangeDetectorRef.markForCheck();
       this.unitSum = 0;
       this.currentCase = data as typeof this.currentCase;
@@ -111,7 +112,10 @@ export class AttacksSeabattlesMovePopupSubComponent
 
   ngOnDestroy() {
     this.socket.removeListener('sbAttack');
-    this.socket.removeListener('sbGetCase');
+    // The parent page also listens to sbGetCase: only remove our listener
+    if (this.sbGetCaseListener) {
+      this.socket.off('sbGetCase', this.sbGetCaseListener);
+    }
   }
   getUnitsCurrent(name: string) {
     return this.currentCase[name as keyof object];

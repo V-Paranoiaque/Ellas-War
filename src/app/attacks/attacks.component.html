@@ -58,7 +58,7 @@
             @if (attackSearchError === 1) {
             <div class="text-center fw-bold text-danger">
               <div [translate]="'No result for your search'"></div>
-              <a [routerLink]="['/attacks']" [translate]="'Back'"></a>
+              <a href="#" (click)="$event.preventDefault(); attackSearchText = ''; attackSearch()" [translate]="'Back'"></a>
             </div>
             } @else if (attackSearchError === 0) {
             <div>

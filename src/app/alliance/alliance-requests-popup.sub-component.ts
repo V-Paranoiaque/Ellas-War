@@ -119,7 +119,6 @@ export class AllianceRequestsPopupSubComponent
     this.socket.on('myAllianceAskRefresh', () => {
       this.allianceRequestsPopupSubComponentChangeDetectorRef.markForCheck();
       this.socket.emit('myAllianceAskList');
-      this.socket.emit('myAllianceAskAccept');
       this.socket.emit('myAllianceAskMy');
     });
   }
