@@ -163,7 +163,7 @@ export class TempleInfoPopupSubComponent implements OnInit, OnDestroy {
     for (const res in this.lightningCost) {
       if (
         this.lightningCost[res as keyof typeof this.lightningCost] *
-          parseInt(this.furyNb) >
+          parseInt(this.lightningNb) >
         this.user.getPropertyNb(res)
       ) {
         list.push(res);
@@ -188,7 +188,9 @@ export class TempleInfoPopupSubComponent implements OnInit, OnDestroy {
     this.temple.power = powerid;
     if (this.idToUser.length > 0) {
       const url =
-        this.socket.url + '/api/playerProfile/' + this.idToUser + '.json';
+        this.socket.url + '/api/playerProfile/' +
+        encodeURIComponent(this.idToUser) +
+        '.json';
 
       this.http
         .get(url)
