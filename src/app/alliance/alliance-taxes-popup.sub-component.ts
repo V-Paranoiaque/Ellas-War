@@ -42,6 +42,7 @@ export class AllianceTaxesPopupSubComponent implements OnInit, OnDestroy {
   };
 
   public myAllianceProfile!: { fee_min: number };
+  private profileLoaded = false;
 
   Object = Object;
   environment = environment;
@@ -55,7 +56,11 @@ export class AllianceTaxesPopupSubComponent implements OnInit, OnDestroy {
 
     this.socket.on('myAllianceProfile', (data: object) => {
       this.allianceTaxesPopupSubComponentChangeDetectorRef.markForCheck();
-      this.myAllianceProfile = data as typeof this.myAllianceProfile;
+      //Later pushes must not overwrite the value being edited
+      if (!this.profileLoaded) {
+        this.myAllianceProfile = data as typeof this.myAllianceProfile;
+        this.profileLoaded = true;
+      }
     });
   }
 
