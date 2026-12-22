@@ -83,7 +83,7 @@
                 <button
                   class="btn btn-primary"
                   [translate]="'Research'"
-                  (click)="adminPlayersResearch()"></button>
+                  (click)="setPage(1)"></button>
                 <br />
               </div>
               <div class="col-12">
@@ -126,7 +126,7 @@
                           {{
                             p.inscription * 1000
                               | date
-                                : 'EEEE dd MMMM YYYY, HH:mm'
+                                : 'EEEE dd MMMM yyyy, HH:mm'
                                 : ''
                                 : user.getConfig().locale
                           }}
@@ -134,7 +134,7 @@
                           {{
                             p.last_activity * 1000
                               | date
-                                : 'EEEE dd MMMM YYYY, HH:mm'
+                                : 'EEEE dd MMMM yyyy, HH:mm'
                                 : ''
                                 : user.getConfig().locale
                           }}

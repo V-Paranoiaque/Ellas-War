@@ -104,6 +104,7 @@ export class AdminPermissionsComponent implements OnInit, OnDestroy {
   }
 
   selectPlayer(p: object) {
-    this.selectedPlayer = p as typeof this.selectedPlayer;
+    //Copy: closing the modal without confirming must not change the list
+    this.selectedPlayer = { ...p } as typeof this.selectedPlayer;
   }
 }

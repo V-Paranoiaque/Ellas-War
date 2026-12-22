@@ -72,7 +72,9 @@ export class AdminEmailsComponent implements OnInit, OnDestroy {
 
   getPage(id: number, inc = 0) {
     id += inc;
-    this.socket.emit('adminEmailModification', id);
+    if (id >= 1 && id <= this.adminemailsMax) {
+      this.socket.emit('adminEmailModification', id);
+    }
   }
 
   pageLoad(event: Event) {

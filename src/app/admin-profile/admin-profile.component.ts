@@ -197,37 +197,12 @@ export class AdminProfileComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.user.checkPermissions([1]);
 
-    const userId = this.route.snapshot.paramMap.get('id') ?? '0';
-
-    this.profile.set({
-      membre_id: Number.parseInt(userId),
-      username: '',
-      membre_status: 0,
-      chat_allowed: 1,
-      alliance: 0,
-    });
-
-    this.socket.emit('adminProfile', this.profile().membre_id);
-    this.socket.emit('adminProfileConnections', {
-      id: this.profile().membre_id,
-      page: 1,
-    });
-    this.socket.emit('adminProfileIP', this.profile().membre_id);
-    this.socket.emit('adminProfileTrade', {
-      id: this.profile().membre_id,
-      page: 1,
-    });
-    this.socket.emit('adminProfileStoreroom', {
-      id: this.profile().membre_id,
-      page: 1,
-    });
-    this.socket.emit('adminProfileAttacks', {
-      id: this.profile().membre_id,
-      page: 1,
-    });
-    this.socket.emit('adminProfileNotes', { id: this.profile().membre_id });
-
-    this.getProfile();
+    //Reload when only the id changes (same component reused)
+    this.route.paramMap
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(params => {
+        this.load(params.get('id') ?? '0');
+      });
 
     this.socket.on('adminProfile', (data: { player: object }) => {
       this.adminProfileComponentChangeDetectorRef.markForCheck();
@@ -275,6 +250,38 @@ export class AdminProfileComponent implements OnInit, OnDestroy {
       this.adminProfileComponentChangeDetectorRef.markForCheck();
       this.profileNotes = data;
     });
+  }
+
+  load(userId: string) {
+    this.profile.set({
+      membre_id: Number.parseInt(userId),
+      username: '',
+      membre_status: 0,
+      chat_allowed: 1,
+      alliance: 0,
+    });
+
+    this.socket.emit('adminProfile', this.profile().membre_id);
+    this.socket.emit('adminProfileConnections', {
+      id: this.profile().membre_id,
+      page: 1,
+    });
+    this.socket.emit('adminProfileIP', this.profile().membre_id);
+    this.socket.emit('adminProfileTrade', {
+      id: this.profile().membre_id,
+      page: 1,
+    });
+    this.socket.emit('adminProfileStoreroom', {
+      id: this.profile().membre_id,
+      page: 1,
+    });
+    this.socket.emit('adminProfileAttacks', {
+      id: this.profile().membre_id,
+      page: 1,
+    });
+    this.socket.emit('adminProfileNotes', { id: this.profile().membre_id });
+
+    this.getProfile();
   }
 
   ngOnDestroy() {
