@@ -19,6 +19,7 @@ import { MessageContent } from '../../services/message.class';
 import { FormsModule } from '@angular/forms';
 
 import { LocaleService } from '../../services/locale.service';
+import { AttacksEyeSubComponent } from './attacks-eye.sub-component';
 import { AttacksHelpPopupSubComponent } from './attacks-help-popup.sub-component';
 import { AttacksHistorySubComponent } from './attacks-history.sub-component';
 import { AttacksMenuSubComponent } from './attacks-menu.sub-component';
@@ -34,7 +35,6 @@ import { MainRightSubComponent } from '../main/main-right.sub-component';
 
 import bleedingEye from '@iconify/icons-game-icons/bleeding-eye';
 import boltIcon from '@iconify/icons-fa6-solid/bolt';
-import dotCircle from '@iconify/icons-fa6-solid/circle-dot';
 import fireIcon from '@iconify/icons-fa6-solid/fire';
 import gemIcon from '@iconify/icons-fa6-regular/gem';
 import gooeyEyedSun from '@iconify/icons-game-icons/gooey-eyed-sun';
@@ -47,6 +47,7 @@ import swordIcon from '@iconify/icons-vaadin/sword';
   templateUrl: './attacks-war.component.html',
   styleUrls: ['./attacks.component.css'],
   imports: [
+    AttacksEyeSubComponent,
     AttacksHelpPopupSubComponent,
     AttacksHistorySubComponent,
     AttacksMenuSubComponent,
@@ -154,7 +155,6 @@ export class AttacksWarComponent implements OnInit, OnDestroy {
   //Icons
   bleedingEyes = bleedingEye;
   boltIcon = boltIcon;
-  dotCircle = dotCircle;
   fireIcon = fireIcon;
   gemIcon = gemIcon;
   gooeyEyedSun = gooeyEyedSun;
@@ -416,13 +416,6 @@ export class AttacksWarComponent implements OnInit, OnDestroy {
     }
 
     return result;
-  }
-  isProtected() {
-    if (this.spyInfo.unitiesNb > 0 || this.spyInfo.defenseNb > 0) {
-      return true;
-    }
-
-    return false;
   }
 
   launchAttack(id: number) {
