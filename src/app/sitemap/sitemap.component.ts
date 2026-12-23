@@ -40,7 +40,8 @@ interface SitemapSection {
   ],
 })
 export class SitemapComponent implements OnInit, OnDestroy {
-  private readonly sitemapComponentChangeDetectorRef = inject(ChangeDetectorRef);
+  private readonly sitemapComponentChangeDetectorRef =
+    inject(ChangeDetectorRef);
   private readonly titleService = inject(Title);
   private readonly metaService = inject(Meta);
   translate = inject(TranslateService);
@@ -56,8 +57,9 @@ export class SitemapComponent implements OnInit, OnDestroy {
         { route: '/news', label: 'News' },
         { route: '/discoverthegame', label: 'Discover the game' },
         { route: '/strategy-game', label: 'Set up your strategy' },
-        { route: '/free-game', label: 'A community-driven strategy game' },
+        { route: '/free-game', label: 'Free strategy game' },
         { route: '/fewwords', label: 'A few words about Ellas War' },
+        { route: '/guides', label: 'Guides' },
       ],
     },
     {

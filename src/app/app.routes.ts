@@ -117,6 +117,16 @@ export const routes: Routes = [
   { path: 'discoverthegame/:page', component: DiscoverthegameComponent },
   { path: 'fewwords', component: FewwordsComponent },
   { path: 'free-game', component: FreeGameComponent },
+  {
+    path: 'guides',
+    loadComponent: () =>
+      import('./guides/guides.component').then(m => m.GuidesComponent),
+  },
+  {
+    path: 'guides/:slug',
+    loadComponent: () =>
+      import('./guides/guides.component').then(m => m.GuidesComponent),
+  },
   { path: 'help', component: HelpComponent },
   { path: 'honor', component: HonorComponent },
   { path: 'honor/:id', component: HonorComponent },

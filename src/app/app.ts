@@ -21,6 +21,7 @@ import { registerLocaleData } from '@angular/common';
 import { Subscription } from 'rxjs';
 import localeFr from '@angular/common/locales/fr';
 import { PlatformService } from '../services/platform.service';
+import { SeoService } from '../services/seo.service';
 
 @Component({
   selector: 'app-root',
@@ -63,6 +64,8 @@ export class AppComponent implements OnInit, OnDestroy {
     if (this.platform.isBrowser()) {
       this.oauthInit();
     }
+
+    inject(SeoService).init();
 
     this.sub = this.socket.onChange.subscribe({
       next: (event: { action: string; username: string }) => {

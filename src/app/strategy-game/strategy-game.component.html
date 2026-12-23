@@ -10,30 +10,89 @@
             <h1 class="text-center mb-4" [translate]="'Set up your strategy'"></h1>
 
             <div class="px-2 px-sm-3 pb-3">
-              <p class="mb-4" [translate]="'Ellas War is an online strategy game. We will now quickly see the main strategic points of the game.'"></p>
+              <p class="mb-4" [translate]="'Ellas War is an online strategy game set in ancient Greece, and no two cities are run the same way. Your temples, your field, your army and your alliance are choices, and each one changes who you can beat and who can beat you. Here are the main strategic points of the game.'"></p>
 
               <h2 class="h3 text-center mb-2" [translate]="'Worship the gods'"></h2>
               <p
+                class="mb-2"
+                [innerHTML]="
+                  'As your city grows, you get to build temples. There are 11 temples in all and you can only build 4. Four times during your progression you choose a new one, and the list is different each time.'
+                    | translate
+                "></p>
+              <p
                 class="mb-4"
                 [innerHTML]="
-                  'Regularly you will have the opportunity to build a temple in your city. There are 11 temples available in all, unfortunately for you, you will only be able to build 4 temples.'
+                  'Each temple gives a unique advantage. Poseidon makes your cavalry units cheaper and builds a wall around your city. Zeus strikes enemy buildings with lightning and lets you hire his myrmidons. Hades increases the production of your mines and quarries and brings the souls of your men back to fight for you. From level 10 you can change a temple with favors, but it is expensive, so read our guide to the Greek gods and their temples before you choose.'
                     | translate
                 "></p>
 
               <h2 class="h3 text-center mb-2" [translate]="'Vary your field'"></h2>
               <p
+                class="mb-2"
+                [innerHTML]="
+                  'Your field is the room your buildings need, and it also decides who you fight. In a classic attack, you can attack cities that have between 50% and 200% of your field and a maximum of 5 levels of difference with you.'
+                    | translate
+                "></p>
+              <p
                 class="mb-4"
                 [innerHTML]="
-                  'Except in exceptional cases, your chances of attack or being attacked are determined by your field.'
+                  'So every piece of land you add changes the list of cities that can reach you. Vary your field while strengthening your defense and you will be able to adapt to your enemies. One more rule protects you: nobody can attack you more than two days in a row.'
                     | translate
                 "></p>
 
               <h2 class="h3 text-center mb-2" [translate]="'Choose your army'"></h2>
+              <p
+                class="mb-2"
+                [innerHTML]="
+                  'Each unit has unique characteristics. Units can be human or mythological, on foot or on horseback, melee or ranged: hoplites, archers and Spartans fight next to centaurs, cyclopes and griffins.'
+                    | translate
+                "></p>
+              <p
+                class="mb-4"
+                [innerHTML]="
+                  'Your soldiers consume resources, and units that lack housing or supplies do not fight. Build an army that your city can support, and use these differences to create your own strategies or to counter those of your opponents.'
+                    | translate
+                "></p>
 
+              <h2 class="h3 text-center mb-2" [translate]="'Set your attack and defense order'"></h2>
+              <p
+                class="mb-2"
+                [innerHTML]="
+                  'Before an attack, you choose which units go to battle and the order in which they enter the enemy city. Send your spies first to find the weak cities.'
+                    | translate
+                "></p>
+              <p
+                class="mb-4"
+                [innerHTML]="
+                  'Your defense works the same way: you choose the units that defend your city and the order in which they fight. Set it up as soon as you have troops, because it answers for you while you are offline. The difference between offensive and defensive strength is used to calculate building destruction and resource plunder, so a stronger defense means smaller losses, even in defeat.'
+                    | translate
+                "></p>
+
+              <h2 class="h3 text-center mb-2" [translate]="'Rely on your alliance'"></h2>
+              <p
+                class="mb-2"
+                [innerHTML]="
+                  'You cannot attack a player who is in the same alliance as you, so joining an alliance is also a way to protect your city. Alliances have their own chat and their own ranking.'
+                    | translate
+                "></p>
+              <p
+                class="mb-4"
+                [innerHTML]="
+                  'Diplomacy does the rest. A pact preserves the cities of both alliances from mutual attacks. A war does the opposite: the rule about attacking the same player two days in a row no longer applies. A war can be stopped by signing a pact.'
+                    | translate
+                "></p>
+
+              <h2 class="h3 text-center mb-2" [translate]="'Fight at sea'"></h2>
+              <p
+                class="mb-2"
+                [innerHTML]="
+                  'Sea battles are played apart from your city, with their own ships, such as biremes and triremes, and their own ranking. Every hour you earn coins for each square that you control, with a bonus for the middle one. The coins cannot be stolen, but they are reset between each sea battle.'
+                    | translate
+                "></p>
               <p
                 class="mb-0"
                 [innerHTML]="
-                  'Each unit has unique characteristics. They allow you to carry out your conquests or defend your city.'
+                  'Want to try these choices for yourself? Read our guide for beginners or create your city, it is free.'
                     | translate
                 "></p>
             </div>

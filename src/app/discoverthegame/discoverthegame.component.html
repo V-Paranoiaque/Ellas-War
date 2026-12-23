@@ -54,6 +54,12 @@
                         | translate
                     }}" />
             </div>
+            <h2 class="h4 mt-3 mb-2" [translate]="'The buildings that keep your Greek city alive'"></h2>
+            <p class="mb-3" [innerHTML]="'In Ellas War, buildings are the engine of your Greek city, and each one has a job. Mints produce drachmas, the currency of the game. Sawmills, wells, farms and iron mines provide wood, water, food and iron. Later, quarries bring the stone and marble you will need for your temples.' | translate"></p>
+            <p class="mb-3" [translate]="'Everything you do costs or consumes resources: drachmas, food, water, wood, iron, stone, marble, grapes, wine and gold. Water is used by your buildings and your army, wood is needed to build and food feeds your men.'"></p>
+            <h2 class="h4 mt-3 mb-2" [translate]="'Housing, barracks and towers'"></h2>
+            <p class="mb-3" [innerHTML]="'Some buildings produce nothing and are just as useful. Huts house your army: a unit without housing cannot fight. The barracks trains your army, and you upgrade it to engage better units. Towers protect your city: unlike units they consume no resources, but they cannot attack. They are the first piece of your defensive strategy.' | translate"></p>
+            <p class="mb-0" [innerHTML]="'Not sure what to build first? In this free browser game, the level quests tell you what to construct next and why. For a step-by-step start, read our guides, or create your city and build your first mints.' | translate"></p>
           </div>
           }
           @case ('treasure') {
@@ -85,6 +91,12 @@
                       'Hide your drachmas in your treasure' | translate
                     }}" />
             </div>
+            <h2 class="h4 mt-3 mb-2" [translate]="'Why shelter your drachmas in the treasure'"></h2>
+            <p class="mb-3" [translate]="'Drachmas are the currency of Ellas War, a strategy game in ancient Greece where other players can attack you. The drachmas left in your Greek city can be looted when you lose a battle. Those you put in the treasure are sheltered. One of the first quests asks you to put 20,000 drachmas in it, and it is a habit worth keeping.'"></p>
+            <h2 class="h4 mt-3 mb-2" [translate]="'Limits and fees of the treasure'"></h2>
+            <p class="mb-3" [innerHTML]="'The rules change as your city grows. Up to level 5, the treasure is limited in size. From level 6, the limit disappears, but you pay a fee to take your drachmas back. So store what you do not plan to spend soon, and keep the rest at hand for your constructions and your army.' | translate"></p>
+            <p class="mb-3" [innerHTML]="'Two things make the treasure easier to use. With the temple of Hermes, it stores 50% more drachmas until level 6, and its fees are reduced by 20% from level 6. And the quest chest, which you open after completing at least one quest per day for 7 days, contains among other rewards 6 hours of withdrawal without taxes.' | translate"></p>
+            <p class="mb-0" [innerHTML]="'Need more drachmas to shelter? Build mints, or sell at the agora the resources you do not need.' | translate"></p>
           </div>
           }
           @case ('temples') {
@@ -121,6 +133,12 @@
                         | translate
                     }}" />
             </div>
+            <h2 class="h4 mt-3 mb-2" [translate]="'11 Greek gods, 4 temples in your city'"></h2>
+            <p class="mb-3" [translate]="'Eleven Greek gods can have a temple in your city, but you can only build four. You choose a new temple four times during your progression: at level 2 between Hermes, Apollo and Demeter, at level 6 between Ares and Athena, at level 8 between Artemis, Dionysus and Hephaestus, and at level 10 between Zeus, Hades and Poseidon.'"></p>
+            <h2 class="h4 mt-3 mb-2" [translate]="'What the Greek gods bring to your city and your army'"></h2>
+            <p class="mb-3" [innerHTML]="'Some temples raise your base production: +30% food and grapes with Demeter, +30% wood with Artemis, +30% wine with Dionysus, +30% drachmas with Hephaestus. Others shape your army: Ares gives it +15% offensive power, Athena gives +15% defensive power to your troops and defensive buildings, and with Poseidon your cavalry costs and consumes 50% less.' | translate"></p>
+            <p class="mb-3" [innerHTML]="'Several gods also let you engage units you cannot get otherwise: the Spartans of Ares, the Amazons of Artemis, the Centaurs of Dionysus, the Myrmidons of Zeus or the Cyclopes of Poseidon. And some temples hold divine powers that only wake up once your city has its four temples.' | translate"></p>
+            <p class="mb-0" [innerHTML]="'From level 10 you can replace a temple through the favors system, but the game warns you that it is expensive. Better to choose well the first time: our guides present each god in detail.' | translate"></p>
           </div>
           }
           @case ('recruitment') {
@@ -154,6 +172,12 @@
                         | translate
                     }}" />
             </div>
+            <h2 class="h4 mt-3 mb-2" [translate]="'Engage the units of your army'"></h2>
+            <p class="mb-3" [innerHTML]="'The recruitment page is where you engage the units that will fight for your Greek city. Each unit has unique characteristics: it can be human or mythological, on foot or on horseback, and fight in melee or from a distance. Choosing which ones to engage is the first step of your strategy.' | translate"></p>
+            <h2 class="h4 mt-3 mb-2" [translate]="'Housing, barracks and temples'"></h2>
+            <p class="mb-3" [innerHTML]="'Before you recruit, build huts: units must be housed in adapted housing. An army also consumes resources, and a unit that lacks housing or the resources it consumes cannot fight.' | translate"></p>
+            <p class="mb-3" [innerHTML]="'To engage new units, you need to train them: build a barracks, then upgrade it to recruit archers, cavalry and better units. Other units come from the Greek gods. The temple of Ares lets you engage Spartans, Artemis lends you her Amazons and Poseidon lets you hire Cyclopes.' | translate"></p>
+            <p class="mb-0" [innerHTML]="'Do not forget spies. They collect information about your enemies before you send your troops to battle, but beware: they can get caught and even denounce you. Once your units are engaged, review your army and prepare your offensive strategy.' | translate"></p>
           </div>
           }
           @case ('army') {
@@ -187,6 +211,12 @@
                       'Build a varied army and make your strategy' | translate
                     }}" />
             </div>
+            <h2 class="h4 mt-3 mb-2" [translate]="'A varied army for your Greek city'"></h2>
+            <p class="mb-3" [translate]="'The army page lists the units you have engaged. Each unit has unique characteristics, used to carry out your conquests or to defend your city, so a varied army gives you more ways to build your own strategy. You can also liberate the units you no longer need.'"></p>
+            <h2 class="h4 mt-3 mb-2" [translate]="'Feed and house your troops'"></h2>
+            <p class="mb-3" [innerHTML]="'An army has to be maintained. Your units consume resources and must be housed. When you prepare an attack, the units that lack housing or the resources they consume are shown in red, and they do not fight. Check your huts and your production before a battle.' | translate"></p>
+            <p class="mb-3" [innerHTML]="'The Greek gods weigh on your army too. The weather, which is the will of the gods, can modify the attack and the defense of your troops. And your temples count: Ares increases your offensive power by 15%, Athena reduces the cost and the consumption of your infantry by 20%, and Poseidon those of your cavalry by 50%.' | translate"></p>
+            <p class="mb-0" [innerHTML]="'Then decide how your army fights. You place your units in up to 9 offensive waves for your offensive strategy and 9 defensive waves for your defensive strategy. To engage new units, go to the recruitment page.' | translate"></p>
           </div>
           }
           @case ('attack') {
@@ -220,6 +250,12 @@
                         | translate
                     }}" />
             </div>
+            <h2 class="h4 mt-3 mb-2" [translate]="'Prepare your offensive waves'"></h2>
+            <p class="mb-3" [innerHTML]="'To attack another Greek city, you place the units of your army in offensive waves. You can have a maximum of 9 of them, and you drag and drop units on a wave to add them. The order decides which units enter the enemy city first. You need units in your attack wave to start an attack, and towers cannot be added to offensive waves.' | translate"></p>
+            <h2 class="h4 mt-3 mb-2" [translate]="'Which cities can you attack?'"></h2>
+            <p class="mb-3" [translate]="'Ellas War is an online strategy game played against real players, and classic attacks follow a few rules. You can attack cities that have between 50% and 200% of your field, with a maximum of 5 levels of difference with you, unless both players have a very large field. You cannot attack the same player more than two days in a row, nor a member of your alliance, nor a player your alliance has a pact with.'"></p>
+            <p class="mb-3" [innerHTML]="'Spy before you strike: the game itself advises you to use spies to find the weak cities. The difference between offensive and defensive strength is used to calculate building destruction and resource plunder. What you loot can then be sold at the agora.' | translate"></p>
+            <p class="mb-0" [innerHTML]="'Among the Greek gods, Ares is the one who helps attackers: his temple gives +15% offensive power to your army. And do not leave without setting your defensive strategy: it answers for you when your own city is attacked.' | translate"></p>
           </div>
           }
           @case ('defense') {
@@ -253,6 +289,12 @@
                         | translate
                     }}" />
             </div>
+            <h2 class="h4 mt-3 mb-2" [translate]="'Set up your defensive waves'"></h2>
+            <p class="mb-3" [innerHTML]="'Your defensive strategy answers for you when another player attacks your Greek city, even while you are offline. As for an attack, you place the units of your army in waves, 9 at most, and you choose the order in which they go to battle. Towers are part of your defense and cannot be removed from the defensive waves.' | translate"></p>
+            <h2 class="h4 mt-3 mb-2" [translate]="'Towers, walls and Greek gods'"></h2>
+            <p class="mb-3" [innerHTML]="'Towers have one advantage over units: they consume no resources. In return, they cannot attack. The Greek gods can strengthen your defense as well. The temple of Athena gives +15% defensive power to your troops and your defensive buildings, the Automatons of Hephaestus defend the gates of your city, and Poseidon can build a wall whose defense increases with your field.' | translate"></p>
+            <p class="mb-3" [translate]="'Defense counts even when you lose a battle, because the difference between offensive and defensive strength is used to calculate building destruction and resource plunder. Your field matters too: in classic attacks, a city can only attack you if you have between 50% and 200% of its field.'"></p>
+            <p class="mb-0" [innerHTML]="'Finally, protect what can be looted: put your drachmas in your treasure. To see how the units behind your walls are chosen, go back to the army page.' | translate"></p>
           </div>
           }
           @case ('trade') {
@@ -286,6 +328,12 @@
                         | translate
                     }}" />
             </div>
+            <h2 class="h4 mt-3 mb-2" [translate]="'The agora, marketplace of the Greek cities'"></h2>
+            <p class="mb-3" [translate]="'The agora is the marketplace between players. When your Greek city or your army lacks a resource, you do not have to wait for your production: you buy it from another player with your drachmas. The quests say it themselves: if you lack resources, have a look at the agora.'"></p>
+            <p class="mb-3" [translate]="'Resources are sold in batches, and each batch has its rate. You pick the batch that suits you and buy it. The agora also shows, for each resource, the minimum and maximum rates. A batch stays on the agora for 7 days, so the offers keep changing.'"></p>
+            <h2 class="h4 mt-3 mb-2" [translate]="'Buy what your strategy needs'"></h2>
+            <p class="mb-3" [innerHTML]="'Buying fills the gaps of your production: water for your buildings and your army, wood to build, food for your men, stone and marble for your temples. It also lets you feed a bigger army than your city could supply on its own.' | translate"></p>
+            <p class="mb-0" [innerHTML]="'The agora works both ways: you can also sell the resources you produce or loot. Ellas War is a free browser game, so create your city and make your first purchase.' | translate"></p>
           </div>
           }
           @case ('sell') {
@@ -319,6 +367,12 @@
                         | translate
                     }}" />
             </div>
+            <h2 class="h4 mt-3 mb-2" [translate]="'Turn your surplus into drachmas'"></h2>
+            <p class="mb-3" [innerHTML]="'Selling at the agora is a simple way to earn drachmas for your Greek city. You put up for sale, in batches, the resources you do not need: those that come from your production and those you looted during your attacks. Other players then buy your batches.' | translate"></p>
+            <h2 class="h4 mt-3 mb-2" [translate]="'The rules of the sale'"></h2>
+            <p class="mb-3" [translate]="'A batch stays on the agora for 7 days. Unsold resources then come back to you with a penalty. The number of batches you can sell is limited, and so is the size of each batch. Keep in mind that resources on the agora can be stolen.'"></p>
+            <p class="mb-3" [innerHTML]="'You can also redeem your batches yourself: you then get 80% of them back. Among the Greek gods, Hermes is the one who protects merchants: with his temple, you get 97.5% instead of 80%.' | translate"></p>
+            <p class="mb-0" [innerHTML]="'Trading is a strategy of its own in this strategy game in ancient Greece: produce, loot, sell the surplus, then put the drachmas you earn in your treasure so that they cannot be looted.' | translate"></p>
           </div>
           }
           @default {
@@ -352,6 +406,12 @@
                         | translate
                     }}" />
             </div>
+            <h2 class="h4 mt-3 mb-2" [translate]="'A free strategy game in ancient Greece'"></h2>
+            <p class="mb-3" [innerHTML]="'Ellas War is a free browser game, online since 2007 and run by a team of volunteers. You lead a Greek city in a multiplayer strategy game in ancient Greece: you produce resources, raise an army, honour the Greek gods and face other players online. You play in your browser or with the apps.' | translate"></p>
+            <h2 class="h4 mt-3 mb-2" [translate]="'Discover the game screen by screen'"></h2>
+            <p class="mb-3" [innerHTML]="'Each page of this tour shows one screen of the game. Start with the constructions that produce your resources, then see how the treasure shelters your drachmas and what the temples of the gods bring to your city.' | translate"></p>
+            <p class="mb-3" [innerHTML]="'Then comes war: the recruitment of your units, the management of your army, then your offensive strategy and your defensive strategy. The tour ends at the agora, the marketplace where players buy and sell resources.' | translate"></p>
+            <p class="mb-0" [innerHTML]="'Want to go further? Read our guides, or create your city: it is free.' | translate"></p>
           </div>
           }
           }

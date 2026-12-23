@@ -1,0 +1,101 @@
+<app-main-left></app-main-left>
+
+<main class="mt-1 mb-4">
+  <div class="container">
+    <div class="row">
+      <div class="d-flex column-block">
+        <div class="column left-column flex-grow-1"></div>
+        <div class="card">
+          @if (guide && content) {
+          <article class="card-body px-2 px-sm-3 pb-3">
+            <h1 class="text-center mb-2">{{ content.heading }}</h1>
+            <p class="text-center text-body-secondary small mb-4">
+              {{ 'Updated on' | translate }} <time [attr.datetime]="guide.updated">{{ guide.updated }}</time>
+            </p>
+
+            @for (paragraph of content.intro; track $index) {
+            <p [innerHTML]="paragraph"></p>
+            }
+
+            <div class="text-center my-4">
+              <img src="{{ 'assets/i18n/' + lang + '/screenshot/web/' + guide.screenshot + '.webp' }}"
+                class="img-fluid img-thumbnail mx-auto d-none d-md-block" width="960" height="540"
+                alt="{{ content.heading }}" />
+              <img src="{{ 'assets/i18n/' + lang + '/screenshot/mobile/' + guide.screenshot + '.webp' }}"
+                class="img-fluid img-thumbnail mx-auto d-block d-md-none" loading="lazy"
+                alt="{{ content.heading }}" />
+            </div>
+
+            @for (section of content.sections; track $index) {
+            <section class="mb-4">
+              <h2 class="h4 mb-2">{{ section.heading }}</h2>
+              @for (paragraph of section.paragraphs; track $index) {
+              <p [innerHTML]="paragraph"></p>
+              }
+              @if (section.items) {
+              <ul>
+                @for (item of section.items; track $index) {
+                <li [innerHTML]="item"></li>
+                }
+              </ul>
+              }
+              @if (section.facts) {
+              <dl class="row small mb-0">
+                @for (fact of section.facts; track $index) {
+                <dt class="col-sm-4">{{ fact.label }}</dt>
+                <dd class="col-sm-8" [innerHTML]="fact.value"></dd>
+                }
+              </dl>
+              }
+            </section>
+            }
+
+            <p class="text-center mt-4 mb-4">
+              <a class="btn btn-primary" [routerLink]="['/register']" [translate]="'Register'"></a>
+            </p>
+
+            <h2 class="h5 mb-2" [translate]="'Other guides'"></h2>
+            <ul class="mb-0">
+              @for (other of guides; track other.id) {
+              @if (other.id !== guide.id) {
+              <li>
+                <a [routerLink]="['/guides', other.content[lang].slug]">{{ other.content[lang].heading }}</a>
+              </li>
+              }
+              }
+            </ul>
+          </article>
+          } @else if (notFound) {
+          <div class="card-body text-center">
+            <p class="mb-3" [translate]="'Page not Found'"></p>
+            <a class="btn btn-primary" [routerLink]="['/guides']" [translate]="'Guides'"></a>
+          </div>
+          } @else {
+          <div class="card-body px-2 px-sm-3 pb-3">
+            <h1 class="text-center mb-2" [translate]="'Guides'"></h1>
+            <p class="text-center mb-4"
+              [translate]="'Guides for Ellas War, the free strategy game in ancient Greece: first steps, Greek gods and temples, and strategy tips.'">
+            </p>
+
+            <div class="row g-3">
+              @for (item of guides; track item.id) {
+              <section class="col-12 col-md-6">
+                <div class="h-100 border rounded p-3">
+                  <h2 class="h5">
+                    <a [routerLink]="['/guides', item.content[lang].slug]">{{ item.content[lang].heading }}</a>
+                  </h2>
+                  <p class="mb-0">{{ item.content[lang].summary }}</p>
+                </div>
+              </section>
+              }
+            </div>
+          </div>
+          }
+        </div>
+        <div class="column right-column flex-grow-1"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<app-main-right></app-main-right>
