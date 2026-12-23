@@ -69,7 +69,7 @@ export class GuidesComponent implements OnInit, OnDestroy {
       if (this.guide && this.content) {
         this.showGuide(this.guide, this.content);
       } else if (this.notFound) {
-        this.seo.setNoIndex();
+        this.seo.setNotFound();
       } else {
         this.showList();
       }

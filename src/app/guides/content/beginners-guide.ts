@@ -2,22 +2,22 @@ import { Guide } from '../guide.model';
 
 export const beginnersGuide: Guide = {
   id: 'beginners-guide',
-  updated: '2026-12-22',
+  updated: '2026-12-23',
   screenshot: 'buildings',
   content: {
     en: {
       slug: 'beginners-guide',
       title: "Ellas War beginner's guide: your first steps in the game",
       description:
-        'New to Ellas War? This guide covers your first week: city, resources, treasure, quests, temples, your first army, the agora, alliances and pause.',
+        'New to Ellas War, the free browser strategy game set in Ancient Greece? Your first week: city, resources, quests, temples, army and alliances.',
       heading: "Ellas War beginner's guide: your first steps",
       intro: [
-        'Ellas War is a free multiplayer strategy game set in Ancient Greece, online since 2007 and run by a volunteer team. You play in your browser or with the apps. The old wiki is gone, so this page gathers what a new player needs for the first week, using the rules as the game itself states them.',
+        `Ellas War is a <a href="/guides/ancient-greece-strategy-game">free browser strategy game set in Ancient Greece</a>, multiplayer, online since 2007 and run by a volunteer team. You play in your browser or with the apps. The old wiki is gone, so this beginner's guide gathers what a new player needs for the first week, using the rules as the game itself states them.`,
         `The game does not walk you through an interactive tutorial. It gives you <strong>level quests</strong> and help icons, and expects you to read. Follow the order below and you will not get lost.`,
       ],
       sections: [
         {
-          heading: 'Create your account and choose a server',
+          heading: 'How to start: create your account and choose a server',
           paragraphs: [
             `Registration on the <a href="/register">sign-up page</a> asks for a server, a username of at least 6 characters, an email address and a password of at least 8 characters. You can also log in with Google.`,
             'The server list offers French, English and "Development (International)". Each server is its own world with its own players, and each one lives on its own site, so pick the language you want to play and chat in.',
@@ -25,9 +25,9 @@ export const beginnersGuide: Guide = {
           ],
         },
         {
-          heading: 'Your city and its resources',
+          heading: 'Your Greek city and its resources',
           paragraphs: [
-            'You start at level 0 with a small Greek city. The City page shows it at a glance and gives quick access to the main actions. Everything you do costs or consumes resources: drachmas, food, water, wood, iron, stone, marble, grapes, wine and gold.',
+            'You start at level 0 with a small Greek city. The City page shows it at a glance and gives quick access to the main actions. Your city runs on twelve resources, among them drachmas, food, water, wood, iron, stone, marble, grapes, wine and gold, and everything you do costs or consumes some of them.',
             'Drachmas are the currency. The first quests explain the rest one resource at a time: water is used by your buildings and your army, wood is needed to build, food feeds your men, and stone and marble will be needed later for temples.',
             'The weather also plays a part. It can change your production, your consumption and the attack and defence of your army, so have a look at it now and then.',
           ],
@@ -68,7 +68,7 @@ export const beginnersGuide: Guide = {
           ],
         },
         {
-          heading: 'The field decides who can attack you',
+          heading: 'Who can attack you? The field and level rules',
           paragraphs: [
             'Ellas War has no timed protection shield for new players. What protects you is the attack range, and it is worth understanding early. The attack help lists these rules for classic attacks:',
           ],
@@ -96,9 +96,9 @@ export const beginnersGuide: Guide = {
           ],
         },
         {
-          heading: 'Choose your temples: 4 out of 11',
+          heading: 'Choose your Greek gods: 4 temples out of 11',
           paragraphs: [
-            `There are 11 <a href="/discoverthegame/temples">temples</a> and you can only build 4. Four times during your progression you choose a new one, and the list is different each time. For example, the second choice is between Athena and Ares, and the third between Artemis, Dionysus and Hephaestus.`,
+            `There are 11 <a href="/discoverthegame/temples">temples</a> and you can only build 4. Four times during your progression, at levels 2, 6, 8 and 10, you choose a new one, and the list of Greek gods is different each time. For example, the second choice, at level 6, is between Athena and Ares, and the third, at level 8, between Artemis, Dionysus and Hephaestus.`,
             `Each temple gives a unique advantage, so the four you pick define your city. From level 10 you can change a temple with favors, but the game warns that it is expensive. Read our <a href="/guides/greek-gods-temples">guide to the Greek gods and temples</a> before you commit.`,
           ],
         },
@@ -124,9 +124,9 @@ export const beginnersGuide: Guide = {
           ],
         },
         {
-          heading: 'Favors, honestly',
+          heading: 'Is Ellas War really free? Favors, honestly',
           paragraphs: [
-            `Ellas War is free to play, and the team is made of volunteers. Servers and domain names are paid for by <strong>favors</strong>, which are bought with real money through PayPal. Favors give in-game bonuses: for example more attacks, leaving pause earlier or changing your username after level 0.`,
+            `Ellas War is free to play, with no subscription, and the team is made of volunteers. Servers and domain names are paid for by <strong>favors</strong>, which are bought with real money through PayPal. Favors give in-game bonuses: for example more attacks, leaving pause earlier or changing your username after level 0.`,
             `You are never required to buy any. Favors can be exchanged between players, and they can also be earned through sponsorship or the games held on the Facebook page. The <a href="/free-game">page about how the game is funded</a> explains the system. The website and apps are open source; the game server is not.`,
           ],
         },
@@ -134,7 +134,7 @@ export const beginnersGuide: Guide = {
           heading: 'Where to get help',
           paragraphs: [
             `Stuck? The <a href="/help">help page</a> lets you contact the staff directly. The <a href="/community">community page</a> links to the Discord server and the Facebook page, where players answer questions.`,
-            `For a broader view of the game, read <a href="/discoverthegame">Discover the game</a> and the <a href="/strategy-game">strategy overview</a>, or browse the other <a href="/guides">guides</a>.`,
+            `For a broader view, read our presentation of this <a href="/guides/ancient-greece-strategy-game">Ancient Greece strategy game</a>, the <a href="/discoverthegame">Discover the game</a> pages and the <a href="/strategy-game">strategy overview</a>, or browse the other <a href="/guides">guides</a>.`,
           ],
         },
         {
@@ -145,21 +145,21 @@ export const beginnersGuide: Guide = {
         },
       ],
       summary:
-        'A practical first-week guide to Ellas War: city, resources, treasure, quests, temples, your first army, the agora, alliances and pause mode.',
+        'A practical first-week guide to Ellas War, the free browser strategy game: city, resources, treasure, quests, temples, first army, agora, alliances and pause.',
     },
     fr: {
       slug: 'guide-du-debutant',
-      title: 'Guide du débutant Ellas War : vos premiers pas dans le jeu',
+      title: 'Guide du débutant Ellàs War : vos premiers pas dans le jeu',
       description:
-        'Vous débutez sur Ellas War ? Cité, ressources, trésor, quêtes, temples, première armée, agora, alliance et pause : le guide de votre première semaine.',
-      heading: 'Guide du débutant Ellas War : vos premiers pas',
+        'Vous débutez sur Ellàs War, jeu de stratégie gratuit sur navigateur en Grèce antique ? Cité, quêtes, temples, armée, alliance : votre première semaine.',
+      heading: 'Guide du débutant Ellàs War : vos premiers pas',
       intro: [
-        "Ellas War est un jeu de stratégie multijoueur gratuit dans la Grèce antique, en ligne depuis 2007 et animé par une équipe bénévole. Il se joue dans votre navigateur ou avec les applications. L'ancien wiki n'existe plus : cette page réunit ce qu'il faut savoir pour votre première semaine, en reprenant les règles telles que le jeu les énonce.",
+        `Ellàs War est un <a href="/guides/jeu-strategie-grece-antique">jeu de stratégie gratuit sur navigateur dans la Grèce antique</a>, multijoueur, en ligne depuis 2007 et animé par une équipe bénévole. Il se joue dans votre navigateur ou avec les applications. L'ancien wiki n'existe plus : ce guide du débutant réunit ce qu'il faut savoir pour votre première semaine, en reprenant les règles telles que le jeu les énonce.`,
         "Le jeu ne vous prend pas par la main avec un tutoriel interactif. Il vous donne des <strong>quêtes de niveau</strong> et des icônes d'aide, et compte sur vous pour lire. Suivez l'ordre ci-dessous et vous ne serez pas perdu.",
       ],
       sections: [
         {
-          heading: 'Créer votre compte et choisir un serveur',
+          heading: 'Comment débuter : créer votre compte et choisir un serveur',
           paragraphs: [
             `L'inscription sur la <a href="/register">page d'inscription</a> demande un serveur, un nom d'au moins 6 caractères, une adresse e-mail et un mot de passe d'au moins 8 caractères. Vous pouvez aussi vous connecter avec Google.`,
             'La liste propose les serveurs Français, Anglais et « Développement (International) ». Chaque serveur est un monde à part, avec ses propres joueurs et son propre site : choisissez la langue dans laquelle vous voulez jouer et discuter.',
@@ -167,9 +167,9 @@ export const beginnersGuide: Guide = {
           ],
         },
         {
-          heading: 'Votre cité et ses ressources',
+          heading: 'Votre cité grecque et ses ressources',
           paragraphs: [
-            "Vous commencez au niveau 0 avec une petite cité grecque. La page Cité vous la montre d'un coup d'œil et donne accès aux principales actions. Tout ce que vous faites coûte ou consomme des ressources : drachmes, nourriture, eau, bois, fer, pierre, marbre, raisin, vin et or.",
+            "Vous commencez au niveau 0 avec une petite cité grecque. La page Cité vous la montre d'un coup d'œil et donne accès aux principales actions. Votre cité vit de douze ressources, parmi lesquelles les drachmes, la nourriture, l'eau, le bois, le fer, la pierre, le marbre, le raisin, le vin et l'or, et tout ce que vous faites en coûte ou en consomme.",
             "Les drachmes servent de monnaie. Les premières quêtes expliquent le reste, une ressource à la fois : l'eau est utilisée par vos bâtiments et votre armée, le bois sert à construire, la nourriture fait vivre vos hommes, et la pierre et le marbre serviront plus tard à bâtir vos temples.",
             "La météo compte aussi. Elle peut modifier vos productions, vos consommations ainsi que l'attaque et la défense de votre armée : jetez-y un œil de temps en temps.",
           ],
@@ -210,9 +210,10 @@ export const beginnersGuide: Guide = {
           ],
         },
         {
-          heading: 'Le terrain détermine qui peut vous attaquer',
+          heading:
+            'Qui peut vous attaquer ? Les règles du terrain et des niveaux',
           paragraphs: [
-            "Ellas War n'a pas de bouclier de protection temporaire pour les nouveaux joueurs. Ce qui vous protège, ce sont les règles d'attaque, et mieux vaut les comprendre tôt. L'aide de la page Attaques donne ces règles pour les attaques classiques :",
+            "Ellàs War n'a pas de bouclier de protection temporaire pour les nouveaux joueurs. Ce qui vous protège, ce sont les règles d'attaque, et mieux vaut les comprendre tôt. L'aide de la page Attaques donne ces règles pour les attaques classiques :",
           ],
           items: [
             'Vous ne pouvez attaquer que les joueurs qui ont entre 50 % et 200 % de votre <strong>terrain</strong>. La même règle vaut pour ceux qui vous regardent.',
@@ -238,9 +239,9 @@ export const beginnersGuide: Guide = {
           ],
         },
         {
-          heading: 'Choisir vos temples : 4 sur 11',
+          heading: 'Choisir vos dieux grecs : 4 temples sur 11',
           paragraphs: [
-            `Il existe 11 <a href="/discoverthegame/temples">temples</a> et vous ne pouvez en construire que 4. Quatre fois durant votre progression, vous en choisissez un nouveau, et la liste est différente à chaque choix. Par exemple, le second choix se fait entre Athéna et Arès, le troisième entre Artémis, Dionysos et Héphaïstos.`,
+            `Il existe 11 <a href="/discoverthegame/temples">temples</a> et vous ne pouvez en construire que 4. Quatre fois durant votre progression, aux niveaux 2, 6, 8 et 10, vous en choisissez un nouveau, et la liste des dieux grecs est différente à chaque fois. Par exemple, le deuxième choix, au niveau 6, se fait entre Athéna et Arès, et le troisième, au niveau 8, entre Artémis, Dionysos et Héphaïstos.`,
             `Chaque temple donne un avantage qui lui est unique : vos quatre choix définissent votre cité. À partir du niveau 10, vous pouvez changer un temple grâce aux faveurs, mais le jeu prévient que cela coûte très cher. Lisez notre <a href="/guides/dieux-grecs-temples">guide des dieux grecs et des temples</a> avant de vous décider.`,
           ],
         },
@@ -266,9 +267,10 @@ export const beginnersGuide: Guide = {
           ],
         },
         {
-          heading: 'Les faveurs, en toute franchise',
+          heading:
+            'Ellàs War est-il vraiment gratuit ? Les faveurs, en toute franchise',
           paragraphs: [
-            "Ellas War est gratuit et son équipe est bénévole. Les serveurs et les noms de domaine sont financés par les <strong>faveurs</strong>, qui s'achètent avec de l'argent réel via PayPal. Les faveurs donnent des bonus dans le jeu : par exemple lancer plus d'attaques, sortir de pause plus tôt ou changer de nom après le niveau 0.",
+            "Ellàs War est gratuit, sans abonnement, et son équipe est bénévole. Les serveurs et les noms de domaine sont financés par les <strong>faveurs</strong>, qui s'achètent avec de l'argent réel via PayPal. Les faveurs donnent des bonus dans le jeu : par exemple lancer plus d'attaques, sortir de pause plus tôt ou changer de nom après le niveau 0.",
             `Rien ne vous oblige à en acheter. Les faveurs peuvent être échangées entre joueurs, et vous pouvez aussi en obtenir grâce au parrainage ou aux jeux organisés sur la page Facebook. La <a href="/free-game">page sur le financement du jeu</a> détaille le système. Le site web et les applications sont open source ; le serveur du jeu ne l'est pas.`,
           ],
         },
@@ -276,7 +278,7 @@ export const beginnersGuide: Guide = {
           heading: "Où trouver de l'aide",
           paragraphs: [
             `Vous êtes bloqué ? La <a href="/help">page d'aide</a> permet de contacter directement le staff. La <a href="/community">page Communauté</a> mène au serveur Discord et à la page Facebook, où les joueurs répondent aux questions.`,
-            `Pour une vue plus large du jeu, lisez <a href="/discoverthegame">Découvrir le jeu</a> et la <a href="/strategy-game">présentation de la stratégie</a>, ou parcourez les autres <a href="/guides">guides</a>.`,
+            `Pour une vue plus large, lisez notre présentation de ce <a href="/guides/jeu-strategie-grece-antique">jeu de stratégie en Grèce antique</a>, les pages <a href="/discoverthegame">Découvrir le jeu</a> et la <a href="/strategy-game">présentation de la stratégie</a>, ou parcourez les autres <a href="/guides">guides</a>.`,
           ],
         },
         {
@@ -287,7 +289,7 @@ export const beginnersGuide: Guide = {
         },
       ],
       summary:
-        'Un guide pratique pour votre première semaine sur Ellas War : cité, ressources, trésor, quêtes, temples, première armée, agora, alliance et pause.',
+        'Un guide pratique pour votre première semaine sur Ellàs War, jeu de stratégie gratuit sur navigateur : cité, ressources, trésor, quêtes, temples, première armée, agora, alliance et pause.',
     },
   },
 };

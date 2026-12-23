@@ -1,8 +1,4 @@
-import {
-  Component,
-  OnInit,
-  inject,
-} from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { SocketComponent as Socket } from '../../services/socketio.service';
 import { SeoService } from '../../services/seo.service';
@@ -22,8 +18,8 @@ export class Page404Component implements OnInit {
   private readonly seo = inject(SeoService);
 
   ngOnInit() {
-    // Unknown URLs answer 200: keep them out of search results
-    this.seo.setNoIndex();
+    // Unknown URLs: keep them out of search results
+    this.seo.setNotFound();
 
     if (this.router.url != '/404-test') {
       this.socket.emit('404', this.router.url);

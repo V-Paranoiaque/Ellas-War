@@ -14,6 +14,7 @@ import {
 } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { ToolsComponent as Tools } from '../../services/tools.service';
+import { SeoService } from '../../services/seo.service';
 
 import arrowLeft from '@iconify/icons-fa6-solid/arrow-left';
 import arrowRight from '@iconify/icons-fa6-solid/arrow-right';
@@ -42,6 +43,7 @@ export class DiscoverthegameComponent implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly titleService = inject(Title);
   private readonly metaService = inject(Meta);
+  private readonly seo = inject(SeoService);
   translate = inject(TranslateService);
 
   public page: string;
@@ -85,8 +87,14 @@ export class DiscoverthegameComponent implements OnInit, OnDestroy {
       this.discoverthegameComponentChangeDetectorRef.markForCheck();
       this.page = params.get('page') ?? '';
 
+      // Unknown pages show the main page: same canonical, no duplicate
+      if (!Object.hasOwn(this.descriptions, this.page)) {
+        this.seo.setAlternates('/discoverthegame', '/discoverthegame');
+      }
+
       switch (this.page) {
         case '':
+        default:
           this.sub = this.translate
             .get('Discover Ellas War, a strategy game in ancient Greece')
             .subscribe((res: string) => {
@@ -177,6 +185,8 @@ export class DiscoverthegameComponent implements OnInit, OnDestroy {
           break;
 
         case 'games':
+          // Removed from the game: keep it out of search results
+          this.seo.setNoIndex();
           this.sub = this.translate
             .get('The games')
             .subscribe((res: string) => {
@@ -185,6 +195,8 @@ export class DiscoverthegameComponent implements OnInit, OnDestroy {
             });
           break;
         case 'treeofthegods':
+          // Removed from the game: keep it out of search results
+          this.seo.setNoIndex();
           this.sub = this.translate
             .get('The tree of the gods')
             .subscribe((res: string) => {

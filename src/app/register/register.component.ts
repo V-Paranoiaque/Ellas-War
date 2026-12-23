@@ -101,9 +101,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
       });
 
     this.subTitle = this.translate
-      .get(
-        'Register on Ellas War, an ancient Greece free online multiplayer wargame'
-      )
+      .get('Register on Ellas War, free strategy game in ancient Greece')
       .subscribe((res: string) => {
         this.registerComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);

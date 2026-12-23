@@ -1,4 +1,4 @@
-import { DOCUMENT, Injectable, inject } from '@angular/core';
+import { DOCUMENT, Injectable, RESPONSE_INIT, inject } from '@angular/core';
 import { PlatformLocation } from '@angular/common';
 import { Meta } from '@angular/platform-browser';
 import { ResolveEnd, Router } from '@angular/router';
@@ -19,6 +19,8 @@ export class SeoService {
   private readonly router = inject(Router);
   private readonly translate = inject(TranslateService);
   private readonly location = inject(PlatformLocation);
+  /** HTTP response of the server rendering, null in the browser */
+  private readonly response = inject(RESPONSE_INIT, { optional: true });
 
   /** Pages with the same path and content on both domains */
   private readonly sharedPages =
@@ -109,6 +111,14 @@ export class SeoService {
   setNoIndex() {
     this.removeLinks();
     this.meta.updateTag({ name: 'robots', content: 'noindex' });
+  }
+
+  /** Page that doesn't exist: answer 404 to search engines */
+  setNotFound() {
+    this.setNoIndex();
+    if (this.response) {
+      this.response.status = 404;
+    }
   }
 
   /** Preview image: one of the screenshots in assets/i18n/{lang}/screenshot/web */

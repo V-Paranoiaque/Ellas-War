@@ -2,34 +2,48 @@ import { Guide } from '../guide.model';
 
 export const greekGodsTemplesGuide: Guide = {
   id: 'greek-gods-temples',
-  updated: '2026-12-22',
+  updated: '2026-12-23',
   screenshot: 'temples',
   content: {
     en: {
       slug: 'greek-gods-temples',
       title: 'Greek gods and temples in Ellas War: the 11 temples guide',
       description:
-        'Meet the 11 Greek gods of Ellas War, a free online strategy game: what each temple gives your city, the units it unlocks and how to pick your four.',
+        'Looking for a Greek gods game? In Ellas War, 11 gods offer a temple and your city builds 4: bonuses, units, divine powers and how to choose yours.',
       heading: 'Greek gods and temples in Ellas War',
       summary:
-        'Eleven gods, four temples per city. Who each god is in Greek mythology, what their temple brings in the game and how to choose yours.',
+        'Eleven Greek gods, four temples per city. Who each god is in Greek mythology, what their temple brings in the game and how to choose yours.',
       intro: [
-        'In Ellas War, a free online strategy game set in Ancient Greece, the Greek gods are not decoration. Eleven of them can have a temple in your city, and each temple gives an advantage no other one offers: a production bonus, a unit you cannot recruit otherwise, or a divine power to unleash on a rival.',
+        'Ellas War is a free <a href="/guides/ancient-greece-strategy-game">strategy game set in Ancient Greece</a>, and it is very much a Greek gods game: the gods are not decoration. Eleven of them can have a temple in your city, and each temple gives an advantage no other one offers: a production bonus, a unit you cannot recruit otherwise, or a divine power to unleash on a rival.',
         'The catch is that you can only build <strong>four temples out of eleven</strong>. This guide introduces each god, first as the Greeks knew them, then as you will meet them in the game, so that you can choose the four that fit <a href="/strategy-game">your strategy</a>.',
       ],
       sections: [
         {
-          heading: 'How temples work',
+          heading: 'How do temples work in Ellas War?',
           paragraphs: [
             'Four times during your progression you are offered a new temple, and the list of gods is different each time. The first choice comes at level 2, the second at level 6, the third at level 8 and the last at level 10. At each step you pick one god among those on offer and leave the others behind.',
-            'Some temples also hold divine powers that only wake up once your city has its four temples. To use a power, you visit the temple concerned.',
-            'A choice is not quite final. From level 10 you can replace a temple through the <a href="/free-game">favors system</a>, but the game warns you that it is expensive, and you have to wait 60 days before changing a temple of the same tier again. Better to choose well the first time.',
+            'Some temples also hold divine powers that only wake up once your city has its four temples. To use a power, you visit the temple concerned. The <a href="/discoverthegame/temples">temples page</a> shows what the screen looks like.',
           ],
           facts: [
-            { label: 'First temple (level 2)', value: 'Hermes, Apollo or Demeter' },
+            {
+              label: 'First temple (level 2)',
+              value: 'Hermes, Apollo or Demeter',
+            },
             { label: 'Second temple (level 6)', value: 'Ares or Athena' },
-            { label: 'Third temple (level 8)', value: 'Artemis, Dionysus or Hephaestus' },
-            { label: 'Fourth temple (level 10)', value: 'Zeus, Hades or Poseidon' },
+            {
+              label: 'Third temple (level 8)',
+              value: 'Artemis, Dionysus or Hephaestus',
+            },
+            {
+              label: 'Fourth temple (level 10)',
+              value: 'Zeus, Hades or Poseidon',
+            },
+          ],
+        },
+        {
+          heading: 'Can you change a temple?',
+          paragraphs: [
+            'A choice is not quite final. From level 10 you can replace a temple through the <a href="/free-game">favors system</a>, but the game warns you that it is expensive, and you have to wait 60 days before changing a temple of the same tier again. Better to choose well the first time.',
           ],
         },
         {
@@ -110,7 +124,26 @@ export const greekGodsTemplesGuide: Guide = {
           ],
         },
         {
-          heading: 'How to choose your four temples',
+          heading: 'Which units do the Greek gods unlock?',
+          paragraphs: [
+            'Several gods let you engage units you cannot get any other way. Here they are at a glance; the <a href="/discoverthegame/recruitment">recruitment page</a> shows where you engage them.',
+          ],
+          facts: [
+            { label: 'Demeter', value: 'Furies, sent against enemy farms' },
+            { label: 'Ares', value: 'Spartans' },
+            { label: 'Artemis', value: 'Amazons' },
+            {
+              label: 'Dionysus',
+              value: 'Centaurs, and 500 satyrs with the Wine appeal',
+            },
+            { label: 'Hephaestus', value: 'Automatons' },
+            { label: 'Zeus', value: 'Myrmidons' },
+            { label: 'Hades', value: 'Tormented souls' },
+            { label: 'Poseidon', value: 'Cyclopes' },
+          ],
+        },
+        {
+          heading: 'Which temples should you choose?',
           paragraphs: [
             'There is no best set of temples, only sets that suit a way of playing. A few questions help:',
           ],
@@ -125,8 +158,8 @@ export const greekGodsTemplesGuide: Guide = {
         {
           heading: 'Build your first temple',
           paragraphs: [
-            'Your first temple arrives early, at level 2, so you will meet the gods quickly. If you are new, the <a href="/guides/beginners-guide">beginner’s guide</a> walks you through the first steps, and the <a href="/discoverthegame/temples">temples page</a> shows what the screen looks like.',
-            'Ellas War is free and has been played in a browser since 2007. <a href="/register">Create your city</a> and decide which gods will watch over it.',
+            'Your first temple arrives early, at level 2, so you will meet the gods quickly. If you are new, the <a href="/guides/beginners-guide">beginner’s guide</a> walks you through the first steps, and the <a href="/discoverthegame">Discover the game</a> pages show the rest of your city.',
+            'Ellas War is a free browser strategy game, online since 2007, with no subscription. <a href="/register">Create your city</a> and decide which Greek gods will watch over it.',
           ],
         },
       ],
@@ -135,27 +168,41 @@ export const greekGodsTemplesGuide: Guide = {
       slug: 'dieux-grecs-temples',
       title: 'Les dieux grecs et leurs temples dans Ellàs War : le guide',
       description:
-        'Découvrez les 11 dieux grecs d’Ellàs War, jeu de stratégie en ligne gratuit : ce qu’apporte chaque temple, les unités débloquées et comment choisir.',
+        'Vous cherchez un jeu sur les dieux grecs ? Dans Ellàs War, 11 dieux proposent un temple et votre cité en bâtit 4 : bonus, unités, pouvoirs divins.',
       heading: 'Les dieux grecs et leurs temples dans Ellàs War',
       summary:
-        'Onze dieux, quatre temples par cité. Qui est chaque dieu dans la mythologie grecque, ce que son temple apporte en jeu et comment faire votre choix.',
+        'Onze dieux grecs, quatre temples par cité. Qui est chaque dieu dans la mythologie grecque, ce que son temple apporte en jeu et comment faire votre choix.',
       intro: [
-        'Dans Ellàs War, jeu de stratégie en ligne gratuit qui se déroule en Grèce antique, les dieux grecs ne font pas partie du décor. Onze d’entre eux peuvent avoir un temple dans votre cité, et chaque temple donne un avantage qui lui est unique : un bonus de production, une unité impossible à engager autrement ou un pouvoir divin à lâcher sur un rival.',
+        'Ellàs War est un <a href="/guides/jeu-strategie-grece-antique">jeu de stratégie en Grèce antique</a>, gratuit, et c’est pleinement un jeu sur les dieux grecs : ils ne font pas partie du décor. Onze d’entre eux peuvent avoir un temple dans votre cité, et chaque temple donne un avantage qui lui est unique : un bonus de production, une unité impossible à engager autrement ou un pouvoir divin à lâcher sur un rival.',
         'Seulement voilà : vous ne pourrez construire que <strong>quatre temples sur onze</strong>. Ce guide présente chaque dieu, d’abord tel que les Grecs le racontaient, puis tel que vous le croiserez en jeu, pour vous aider à retenir les quatre qui servent <a href="/strategy-game">votre stratégie</a>.',
       ],
       sections: [
         {
-          heading: 'Comment fonctionnent les temples',
+          heading: 'Comment fonctionnent les temples dans Ellàs War ?',
           paragraphs: [
             'Quatre fois au cours de votre progression, le jeu vous propose un nouveau temple, et la liste des dieux change à chaque fois. Le premier choix arrive au niveau 2, le deuxième au niveau 6, le troisième au niveau 8 et le dernier au niveau 10. À chaque étape, vous retenez un dieu parmi ceux proposés et vous renoncez aux autres.',
-            'Certains temples renferment aussi des pouvoirs divins qui ne s’éveillent qu’une fois vos quatre temples construits. Pour utiliser un pouvoir, il suffit de vous rendre dans le temple concerné.',
-            'Un choix n’est pas tout à fait définitif. À partir du niveau 10, vous pouvez remplacer un temple grâce au <a href="/free-game">système de faveurs</a>, mais le jeu vous prévient : cela coûte très cher, et il faut attendre 60 jours avant de modifier à nouveau un temple du même palier. Mieux vaut bien choisir du premier coup.',
+            'Certains temples renferment aussi des pouvoirs divins qui ne s’éveillent qu’une fois vos quatre temples construits. Pour utiliser un pouvoir, il suffit de vous rendre dans le temple concerné. La <a href="/discoverthegame/temples">page des temples</a> vous montre l’écran en images.',
           ],
           facts: [
-            { label: 'Premier temple (niveau 2)', value: 'Hermès, Apollon ou Déméter' },
+            {
+              label: 'Premier temple (niveau 2)',
+              value: 'Hermès, Apollon ou Déméter',
+            },
             { label: 'Deuxième temple (niveau 6)', value: 'Arès ou Athéna' },
-            { label: 'Troisième temple (niveau 8)', value: 'Artémis, Dionysos ou Héphaïstos' },
-            { label: 'Quatrième temple (niveau 10)', value: 'Zeus, Hadès ou Poséidon' },
+            {
+              label: 'Troisième temple (niveau 8)',
+              value: 'Artémis, Dionysos ou Héphaïstos',
+            },
+            {
+              label: 'Quatrième temple (niveau 10)',
+              value: 'Zeus, Hadès ou Poséidon',
+            },
+          ],
+        },
+        {
+          heading: 'Peut-on changer de temple ?',
+          paragraphs: [
+            'Un choix n’est pas tout à fait définitif. À partir du niveau 10, vous pouvez remplacer un temple grâce au <a href="/free-game">système de faveurs</a>, mais le jeu vous prévient : cela coûte très cher, et il faut attendre 60 jours avant de modifier à nouveau un temple du même palier. Mieux vaut bien choisir du premier coup.',
           ],
         },
         {
@@ -236,7 +283,29 @@ export const greekGodsTemplesGuide: Guide = {
           ],
         },
         {
-          heading: 'Comment choisir vos quatre temples',
+          heading: 'Quelles unités les dieux grecs débloquent-ils ?',
+          paragraphs: [
+            'Plusieurs dieux vous permettent d’engager des unités impossibles à obtenir autrement. Les voici d’un coup d’œil ; la <a href="/discoverthegame/recruitment">page Recrutement</a> montre où les engager.',
+          ],
+          facts: [
+            {
+              label: 'Déméter',
+              value: 'Furies, lancées contre les fermes ennemies',
+            },
+            { label: 'Arès', value: 'Spartiates' },
+            { label: 'Artémis', value: 'Amazones' },
+            {
+              label: 'Dionysos',
+              value: 'Centaures, et 500 satyres avec l’Appel du vin',
+            },
+            { label: 'Héphaïstos', value: 'Automates' },
+            { label: 'Zeus', value: 'Myrmidons' },
+            { label: 'Hadès', value: 'Âmes tourmentées' },
+            { label: 'Poséidon', value: 'Cyclopes' },
+          ],
+        },
+        {
+          heading: 'Quels temples choisir ?',
           paragraphs: [
             'Il n’existe pas de meilleure combinaison, seulement des combinaisons adaptées à une façon de jouer. Quelques questions pour vous décider :',
           ],
@@ -251,8 +320,8 @@ export const greekGodsTemplesGuide: Guide = {
         {
           heading: 'Construisez votre premier temple',
           paragraphs: [
-            'Le premier temple arrive tôt, dès le niveau 2 : vous ferez vite connaissance avec les dieux. Si vous débutez, le <a href="/guides/guide-du-debutant">guide du débutant</a> vous accompagne dans vos premiers pas, et la <a href="/discoverthegame/temples">page des temples</a> vous montre l’écran en images.',
-            'Ellàs War est gratuit et se joue dans un navigateur depuis 2007. <a href="/register">Créez votre cité</a> et décidez quels dieux veilleront sur elle.',
+            'Le premier temple arrive tôt, dès le niveau 2 : vous ferez vite connaissance avec les dieux. Si vous débutez, le <a href="/guides/guide-du-debutant">guide du débutant</a> vous accompagne dans vos premiers pas, et les pages <a href="/discoverthegame">Découvrir le jeu</a> vous montrent le reste de votre cité.',
+            'Ellàs War est un jeu de stratégie gratuit sur navigateur, en ligne depuis 2007 et sans abonnement. <a href="/register">Créez votre cité</a> et décidez quels dieux grecs veilleront sur elle.',
           ],
         },
       ],

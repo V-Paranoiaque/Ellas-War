@@ -1,5 +1,11 @@
 import { TestBed } from '@angular/core/testing';
-import { DOCUMENT, NO_ERRORS_SCHEMA } from '@angular/core';
+import {
+  DOCUMENT,
+  Injector,
+  NO_ERRORS_SCHEMA,
+  RESPONSE_INIT,
+  runInInjectionContext,
+} from '@angular/core';
 import { appConfig } from '../app/app.config.spec';
 import { SeoService } from './seo.service';
 
@@ -52,6 +58,19 @@ describe('SeoService', () => {
 
     seo.update('/help');
     expect(robots()).toBeNull();
+  });
+
+  it('answers 404 to search engines for pages that do not exist', () => {
+    const response: ResponseInit = { status: 200 };
+    const injector = Injector.create({
+      providers: [{ provide: RESPONSE_INIT, useValue: response }],
+      parent: TestBed.inject(Injector),
+    });
+    const serverSeo = runInInjectionContext(injector, () => new SeoService());
+
+    serverSeo.setNotFound();
+    expect(response.status).toEqual(404);
+    expect(robots()?.getAttribute('content')).toEqual('noindex');
   });
 
   it('accepts a different path in each language', () => {
