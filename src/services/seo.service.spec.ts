@@ -51,6 +51,15 @@ describe('SeoService', () => {
     expect(href('link[hreflang]')).toBeUndefined();
   });
 
+  it('uses one address for the variants of a ranking page', () => {
+    const canonical = 'https://ellaswar.co.uk/rankingplayers/';
+
+    seo.update('/rankingplayers');
+    expect(href('link[rel="canonical"]')).toEqual(canonical + '1');
+    seo.update('/rankingplayers/2/xp');
+    expect(href('link[rel="canonical"]')).toEqual(canonical + '2');
+  });
+
   it('keeps empty pages out of search results', () => {
     seo.update('/profile/12');
     expect(robots()?.getAttribute('content')).toEqual('noindex');

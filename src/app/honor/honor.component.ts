@@ -10,13 +10,14 @@ import {
 } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { SocketComponent as Socket } from '../../services/socketio.service';
-import { Title } from '@angular/platform-browser';
+import { Title, Meta } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import {
   TranslateDirective,
   TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
+import { ToolsComponent as Tools } from '../../services/tools.service';
 import { UserComponent as User } from '../../services/user.service';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -71,6 +72,7 @@ export class HonorComponent implements OnInit, OnDestroy {
   translate = inject(TranslateService);
   readonly currentLocale = inject(LocaleService).currentLocale;
   private readonly titleService = inject(Title);
+  private readonly metaService = inject(Meta);
   private readonly destroyRef = inject(DestroyRef);
 
   public id = 0;
@@ -78,6 +80,7 @@ export class HonorComponent implements OnInit, OnDestroy {
   public levels: number[];
 
   private subTitle: Subscription;
+  private subDesc: Subscription;
 
   crown = crown;
   questionCircle = questionCircle;
@@ -85,9 +88,15 @@ export class HonorComponent implements OnInit, OnDestroy {
   constructor() {
     this.levels = Array(10) as typeof this.levels;
     this.subTitle = new Subscription();
+    this.subDesc = new Subscription();
   }
 
   ngOnInit() {
+    this.subDesc = Tools.setDescription(
+      this.translate,
+      this.metaService,
+      'Honor ranking of Ellas War: the players who earned the most honor in battle, level by level, in this free strategy game in ancient Greece.'
+    );
     this.route.paramMap.subscribe(params => {
       this.honorComponentChangeDetectorRef.markForCheck();
       let id = parseInt(params.get('id') ?? '0');
@@ -107,6 +116,7 @@ export class HonorComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.socket.removeListener('rankingHonorRefresh');
     this.subTitle.unsubscribe();
+    this.subDesc.unsubscribe();
   }
 
   load(level: number) {

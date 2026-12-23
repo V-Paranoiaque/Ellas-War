@@ -18,12 +18,12 @@
             }
 
             <div class="text-center my-4">
-              <img src="{{ 'assets/i18n/' + lang + '/screenshot/web/' + guide.screenshot + '.webp' }}"
-                class="img-fluid img-thumbnail mx-auto d-none d-md-block" width="960" height="540"
-                alt="{{ content.heading }}" />
-              <img src="{{ 'assets/i18n/' + lang + '/screenshot/mobile/' + guide.screenshot + '.webp' }}"
-                class="img-fluid img-thumbnail mx-auto d-block d-md-none" loading="lazy"
-                alt="{{ content.heading }}" />
+              <picture>
+                <source media="(max-width: 767.98px)" width="1080" height="1920"
+                  srcset="{{ 'assets/i18n/' + lang + '/screenshot/mobile/' + guide.screenshot + '.webp' }}" />
+                <img src="{{ 'assets/i18n/' + lang + '/screenshot/web/' + guide.screenshot + '.webp' }}"
+                  class="img-fluid img-thumbnail" width="960" height="540" alt="{{ content.heading }}" />
+              </picture>
             </div>
 
             @for (section of content.sections; track $index) {

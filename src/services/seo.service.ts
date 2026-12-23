@@ -29,6 +29,10 @@ export class SeoService {
   private readonly emptyPages =
     /^\/(profile|allianceprofile|alliancemembers)\//;
 
+  /** Rankings: /rankingplayers, /rankingplayers/2, /rankingplayers/2/xp... */
+  private readonly rankingPages =
+    /^\/(rankingplayers|rankingalliances|rankingseabattles)(?:\/(\d+))?(?:\/\w+)?$/;
+
   init() {
     // The mobile and desktop apps are not indexed
     if (environment.mobile !== 0) {
@@ -62,6 +66,12 @@ export class SeoService {
 
   update(path: string) {
     const language = this.getLanguage();
+    const ranking = this.rankingPages.exec(path);
+
+    if (ranking) {
+      // First page and sorted lists: one address for the same content
+      path = `/${ranking[1]}/${ranking[2] ?? '1'}`;
+    }
 
     this.doc.documentElement.lang = language;
     this.doc.head.querySelector('script[type="application/ld+json"]')?.remove();

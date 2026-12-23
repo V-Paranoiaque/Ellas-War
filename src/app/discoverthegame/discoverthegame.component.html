@@ -25,11 +25,11 @@
           <!-- Description pages -->
           @case ('constructions') {
           <div class="card-body px-2 px-sm-3 pb-3">
-            <h1 class="pb-2 mb-2 text-center d-flex justify-content-center align-items-center">
+            <h1 class="h3 pb-2 mb-2 text-center d-flex justify-content-center align-items-center">
               <a [routerLink]="['/discoverthegame']" title="{{ 'City' | translate }}">
                 <app-ic-icon [icon]="arrowLeft"></app-ic-icon>
               </a>
-              <span class="mx-3 flex-grow-1" [translate]="'Constructions'"></span>
+              <span class="mx-3 flex-grow-1" [translate]="'Construct buildings to make up your Greek city'"></span>
               <a [routerLink]="['/discoverthegame/treasure']" title="{{ 'Treasure' | translate }}">
                 <app-ic-icon [icon]="arrowRight"></app-ic-icon>
               </a>
@@ -37,22 +37,15 @@
             <app-discoverthegame-menu name="constructions"></app-discoverthegame-menu>
             <div class="fw-bold text-center mb-3" [translate]="'The different buildings that make up the city.'"></div>
             <div class="text-center">
-              <img src="{{
-                      'assets/i18n/' +
-                      translate.getCurrentLang() +
-                      '/screenshot/web/buildings.webp'}}
-                    " class="img-fluid img-thumbnail mx-auto d-none d-md-block" alt="{{
+              <picture>
+                <source media="(max-width: 767.98px)" width="1080" height="1920"
+                  srcset="{{ 'assets/i18n/' + translate.getCurrentLang() + '/screenshot/mobile/buildings.webp' }}" />
+                <img src="{{ 'assets/i18n/' + translate.getCurrentLang() + '/screenshot/web/buildings.webp' }}"
+                  class="img-fluid img-thumbnail" width="1920" height="1080" alt="{{
                       'Construct buildings to make up your Greek city'
                         | translate
                     }}" />
-              <img src="{{
-                      'assets/i18n/' +
-                      translate.getCurrentLang() +
-                      '/screenshot/mobile/buildings.webp'}}
-                    " class="img-fluid img-thumbnail mx-auto d-block d-md-none" alt="{{
-                      'Construct buildings to make up your Greek city'
-                        | translate
-                    }}" />
+              </picture>
             </div>
             <h2 class="h4 mt-3 mb-2" [translate]="'The buildings that keep your Greek city alive'"></h2>
             <p class="mb-3" [innerHTML]="'In Ellas War, buildings are the engine of your Greek city, and each one has a job. Mints produce drachmas, the currency of the game. Sawmills, wells, farms and iron mines provide wood, water, food and iron. Later, quarries bring the stone and marble you will need for your temples.' | translate"></p>
@@ -64,11 +57,11 @@
           }
           @case ('treasure') {
           <div class="card-body px-2 px-sm-3 pb-3">
-            <h1 class="pb-2 mb-2 text-center d-flex justify-content-center align-items-center">
+            <h1 class="h3 pb-2 mb-2 text-center d-flex justify-content-center align-items-center">
               <a [routerLink]="['/discoverthegame/constructions']" title="{{ 'Constructions' | translate }}">
                 <app-ic-icon [icon]="arrowLeft"></app-ic-icon>
               </a>
-              <span class="mx-3 flex-grow-1" [translate]="'Treasure'"></span>
+              <span class="mx-3 flex-grow-1" [translate]="'Hide your drachmas in your treasure'"></span>
               <a [routerLink]="['/discoverthegame/temples']" title="{{ 'Temples' | translate }}">
                 <app-ic-icon [icon]="arrowRight"></app-ic-icon>
               </a>
@@ -76,20 +69,14 @@
             <app-discoverthegame-menu name="treasure"></app-discoverthegame-menu>
             <div class="fw-bold text-center mb-3" [translate]="'The treasure will allow you to shelter your wealth, however this service is not without constraints. To level 5 it will be limited from level 6 you will not limit but you will pay a fee for you to retrieve your drachmas.'"></div>
             <div class="text-center">
-              <img src="{{
-                      'assets/i18n/' +
-                      translate.getCurrentLang() +
-                      '/screenshot/web/treasure.webp'}}
-                    " class="img-fluid img-thumbnail mx-auto d-none d-md-block" alt="{{
+              <picture>
+                <source media="(max-width: 767.98px)" width="1080" height="1920"
+                  srcset="{{ 'assets/i18n/' + translate.getCurrentLang() + '/screenshot/mobile/treasure.webp' }}" />
+                <img src="{{ 'assets/i18n/' + translate.getCurrentLang() + '/screenshot/web/treasure.webp' }}"
+                  class="img-fluid img-thumbnail" width="1920" height="1080" alt="{{
                       'Hide your drachmas in your treasure' | translate
                     }}" />
-              <img src="{{
-                      'assets/i18n/' +
-                      translate.getCurrentLang() +
-                      '/screenshot/mobile/treasure.webp'}}
-                    " class="img-fluid img-thumbnail mx-auto d-block d-md-none" alt="{{
-                      'Hide your drachmas in your treasure' | translate
-                    }}" />
+              </picture>
             </div>
             <h2 class="h4 mt-3 mb-2" [translate]="'Why shelter your drachmas in the treasure'"></h2>
             <p class="mb-3" [translate]="'Drachmas are the currency of Ellas War, a strategy game in ancient Greece where other players can attack you. The drachmas left in your Greek city can be looted when you lose a battle. Those you put in the treasure are sheltered. One of the first quests asks you to put 20,000 drachmas in it, and it is a habit worth keeping.'"></p>
@@ -101,11 +88,11 @@
           }
           @case ('temples') {
           <div class="card-body px-2 px-sm-3 pb-3">
-            <h1 class="pb-2 mb-2 text-center d-flex justify-content-center align-items-center">
+            <h1 class="h3 pb-2 mb-2 text-center d-flex justify-content-center align-items-center">
               <a [routerLink]="['/discoverthegame/treasure']" title="{{ 'Treasure' | translate }}">
                 <app-ic-icon [icon]="arrowLeft"></app-ic-icon>
               </a>
-              <span class="mx-3 flex-grow-1" [translate]="'Temples'"></span>
+              <span class="mx-3 flex-grow-1" [translate]="'Build temples and enjoy the powers of the Greek gods'"></span>
               <a [routerLink]="['/discoverthegame/recruitment']" title="{{ 'Recruitment' | translate }}">
                 <app-ic-icon [icon]="arrowRight"></app-ic-icon>
               </a>
@@ -116,22 +103,15 @@
                       | translate
                   "></div>
             <div class="text-center">
-              <img src="{{
-                      'assets/i18n/' +
-                      translate.getCurrentLang() +
-                      '/screenshot/web/temples.webp'}}
-                    " class="img-fluid img-thumbnail mx-auto d-none d-md-block" alt="{{
+              <picture>
+                <source media="(max-width: 767.98px)" width="1080" height="1920"
+                  srcset="{{ 'assets/i18n/' + translate.getCurrentLang() + '/screenshot/mobile/temples.webp' }}" />
+                <img src="{{ 'assets/i18n/' + translate.getCurrentLang() + '/screenshot/web/temples.webp' }}"
+                  class="img-fluid img-thumbnail" width="1920" height="1080" alt="{{
                       'Build temples and enjoy the powers of the Gods'
                         | translate
                     }}" />
-              <img src="{{
-                      'assets/i18n/' +
-                      translate.getCurrentLang() +
-                      '/screenshot/mobile/temples.webp'}}
-                    " class="img-fluid img-thumbnail mx-auto d-block d-md-none" alt="{{
-                      'Build temples and enjoy the powers of the Gods'
-                        | translate
-                    }}" />
+              </picture>
             </div>
             <h2 class="h4 mt-3 mb-2" [translate]="'11 Greek gods, 4 temples in your city'"></h2>
             <p class="mb-3" [translate]="'Eleven Greek gods can have a temple in your city, but you can only build four. You choose a new temple four times during your progression: at level 2 between Hermes, Apollo and Demeter, at level 6 between Ares and Athena, at level 8 between Artemis, Dionysus and Hephaestus, and at level 10 between Zeus, Hades and Poseidon.'"></p>
@@ -143,11 +123,11 @@
           }
           @case ('recruitment') {
           <div class="card-body px-2 px-sm-3 pb-3">
-            <h1 class="pb-2 mb-2 text-center d-flex justify-content-center align-items-center">
+            <h1 class="h3 pb-2 mb-2 text-center d-flex justify-content-center align-items-center">
               <a [routerLink]="['/discoverthegame/temples']" title="{{ 'Temples' | translate }}">
                 <app-ic-icon [icon]="arrowLeft"></app-ic-icon>
               </a>
-              <span class="mx-3 flex-grow-1" [translate]="'Recruitment'"></span>
+              <span class="mx-3 flex-grow-1" [translate]="'Recruit an army to defend your Greek city from invaders'"></span>
               <a [routerLink]="['/discoverthegame/army']" title="{{ 'Army' | translate }}">
                 <app-ic-icon [icon]="arrowRight"></app-ic-icon>
               </a>
@@ -155,22 +135,15 @@
             <app-discoverthegame-menu name="recruitment"></app-discoverthegame-menu>
             <div class="fw-bold text-center mb-3" [translate]="'The hoplites constitute the heavy infantry of the ancient Greek cities, made up of citizens who could not support a horse but who had the means to equip themselves with armor and provide for their families when They were in campaign.'"></div>
             <div class="text-center">
-              <img src="{{
-                      'assets/i18n/' +
-                      translate.getCurrentLang() +
-                      '/screenshot/web/recruitment.webp'}}
-                    " class="img-fluid img-thumbnail mx-auto d-none d-md-block" alt="{{
+              <picture>
+                <source media="(max-width: 767.98px)" width="1080" height="1920"
+                  srcset="{{ 'assets/i18n/' + translate.getCurrentLang() + '/screenshot/mobile/recruitment.webp' }}" />
+                <img src="{{ 'assets/i18n/' + translate.getCurrentLang() + '/screenshot/web/recruitment.webp' }}"
+                  class="img-fluid img-thumbnail" width="1920" height="1080" alt="{{
                       'Recruit your army to defend your city from invaders'
                         | translate
                     }}" />
-              <img src="{{
-                      'assets/i18n/' +
-                      translate.getCurrentLang() +
-                      '/screenshot/mobile/recruitment.webp'}}
-                    " class="img-fluid img-thumbnail mx-auto d-block d-md-none" alt="{{
-                      'Recruit your army to defend your city from invaders'
-                        | translate
-                    }}" />
+              </picture>
             </div>
             <h2 class="h4 mt-3 mb-2" [translate]="'Engage the units of your army'"></h2>
             <p class="mb-3" [innerHTML]="'The recruitment page is where you engage the units that will fight for your Greek city. Each unit has unique characteristics: it can be human or mythological, on foot or on horseback, and fight in melee or from a distance. Choosing which ones to engage is the first step of your strategy.' | translate"></p>
@@ -182,11 +155,11 @@
           }
           @case ('army') {
           <div class="card-body px-2 px-sm-3 pb-3">
-            <h1 class="pb-2 mb-2 text-center d-flex justify-content-center align-items-center">
+            <h1 class="h3 pb-2 mb-2 text-center d-flex justify-content-center align-items-center">
               <a [routerLink]="['/discoverthegame/recruitment']" title="{{ 'Recruitment' | translate }}">
                 <app-ic-icon [icon]="arrowLeft"></app-ic-icon>
               </a>
-              <span class="mx-3 flex-grow-1" [translate]="'Army'"></span>
+              <span class="mx-3 flex-grow-1" [translate]="'Build a varied army and make your strategy'"></span>
               <a [routerLink]="['/discoverthegame/attack']" title="{{ 'Offensive strategy' | translate }}">
                 <app-ic-icon [icon]="arrowRight"></app-ic-icon>
               </a>
@@ -196,20 +169,14 @@
                     'Your army will do its utmost to defend' | translate
                   "></div>
             <div class="text-center">
-              <img src="{{
-                      'assets/i18n/' +
-                      translate.getCurrentLang() +
-                      '/screenshot/web/army.webp'}}
-                    " class="img-fluid img-thumbnail mx-auto d-none d-md-block" alt="{{
+              <picture>
+                <source media="(max-width: 767.98px)" width="1080" height="1920"
+                  srcset="{{ 'assets/i18n/' + translate.getCurrentLang() + '/screenshot/mobile/army.webp' }}" />
+                <img src="{{ 'assets/i18n/' + translate.getCurrentLang() + '/screenshot/web/army.webp' }}"
+                  class="img-fluid img-thumbnail" width="1920" height="1080" alt="{{
                       'Build a varied army and make your strategy' | translate
                     }}" />
-              <img src="{{
-                      'assets/i18n/' +
-                      translate.getCurrentLang() +
-                      '/screenshot/mobile/army.webp'}}
-                    " class="img-fluid img-thumbnail mx-auto d-block d-md-none" alt="{{
-                      'Build a varied army and make your strategy' | translate
-                    }}" />
+              </picture>
             </div>
             <h2 class="h4 mt-3 mb-2" [translate]="'A varied army for your Greek city'"></h2>
             <p class="mb-3" [translate]="'The army page lists the units you have engaged. Each unit has unique characteristics, used to carry out your conquests or to defend your city, so a varied army gives you more ways to build your own strategy. You can also liberate the units you no longer need.'"></p>
@@ -221,11 +188,11 @@
           }
           @case ('attack') {
           <div class="card-body px-2 px-sm-3 pb-3">
-            <h1 class="pb-2 mb-2 text-center d-flex justify-content-center align-items-center">
+            <h1 class="h3 pb-2 mb-2 text-center d-flex justify-content-center align-items-center">
               <a [routerLink]="['/discoverthegame/army']" title="{{ 'Army' | translate }}">
                 <app-ic-icon [icon]="arrowLeft"></app-ic-icon>
               </a>
-              <span class="mx-3 flex-grow-1" [translate]="'Offensive strategy'"></span>
+              <span class="mx-3 flex-grow-1" [translate]="'Develop your offensive strategy for attacking other cities'"></span>
               <a [routerLink]="['/discoverthegame/defense']" title="{{ 'Defensive strategy' | translate }}">
                 <app-ic-icon [icon]="arrowRight"></app-ic-icon>
               </a>
@@ -233,22 +200,15 @@
             <app-discoverthegame-menu name="attack"></app-discoverthegame-menu>
             <div class="fw-bold text-center mb-3" [translate]="'Choose the units that will go to battle and the order in which they will enter the enemy cities.'"></div>
             <div class="text-center">
-              <img src="{{
-                      'assets/i18n/' +
-                      translate.getCurrentLang() +
-                      '/screenshot/web/attack.webp'}}
-                    " class="img-fluid img-thumbnail mx-auto d-none d-md-block" alt="{{
+              <picture>
+                <source media="(max-width: 767.98px)" width="1080" height="1920"
+                  srcset="{{ 'assets/i18n/' + translate.getCurrentLang() + '/screenshot/mobile/attack.webp' }}" />
+                <img src="{{ 'assets/i18n/' + translate.getCurrentLang() + '/screenshot/web/attack.webp' }}"
+                  class="img-fluid img-thumbnail" width="1920" height="1080" alt="{{
                       'Choose the units that will go to battle and the order in which they will enter the enemy cities.'
                         | translate
                     }}" />
-              <img src="{{
-                      'assets/i18n/' +
-                      translate.getCurrentLang() +
-                      '/screenshot/mobile/attack.webp'}}
-                    " class="img-fluid img-thumbnail mx-auto d-block d-md-none" alt="{{
-                      'Choose the units that will go to battle and the order in which they will enter the enemy cities.'
-                        | translate
-                    }}" />
+              </picture>
             </div>
             <h2 class="h4 mt-3 mb-2" [translate]="'Prepare your offensive waves'"></h2>
             <p class="mb-3" [innerHTML]="'To attack another Greek city, you place the units of your army in offensive waves. You can have a maximum of 9 of them, and you drag and drop units on a wave to add them. The order decides which units enter the enemy city first. You need units in your attack wave to start an attack, and towers cannot be added to offensive waves.' | translate"></p>
@@ -260,11 +220,11 @@
           }
           @case ('defense') {
           <div class="card-body px-2 px-sm-3 pb-3">
-            <h1 class="pb-2 mb-2 text-center d-flex justify-content-center align-items-center">
+            <h1 class="h3 pb-2 mb-2 text-center d-flex justify-content-center align-items-center">
               <a [routerLink]="['/discoverthegame/attack']" title="{{ 'Offensive strategy' | translate }}">
                 <app-ic-icon [icon]="arrowLeft"></app-ic-icon>
               </a>
-              <span class="mx-3 flex-grow-1" [translate]="'Defensive strategy'"></span>
+              <span class="mx-3 flex-grow-1" [translate]="'Defend your city with your army and your towers'"></span>
               <a [routerLink]="['/discoverthegame/trade']" title="{{ 'Agora' | translate }}">
                 <app-ic-icon [icon]="arrowRight"></app-ic-icon>
               </a>
@@ -272,22 +232,15 @@
             <app-discoverthegame-menu name="defense"></app-discoverthegame-menu>
             <div class="fw-bold text-center mb-3" [translate]="'Choose the units that will defend your city and the order in which they will go to battle.'"></div>
             <div class="text-center">
-              <img src="{{
-                      'assets/i18n/' +
-                      translate.getCurrentLang() +
-                      '/screenshot/web/defense.webp'}}
-                    " class="img-fluid img-thumbnail mx-auto d-none d-md-block" alt="{{
+              <picture>
+                <source media="(max-width: 767.98px)" width="1080" height="1920"
+                  srcset="{{ 'assets/i18n/' + translate.getCurrentLang() + '/screenshot/mobile/defense.webp' }}" />
+                <img src="{{ 'assets/i18n/' + translate.getCurrentLang() + '/screenshot/web/defense.webp' }}"
+                  class="img-fluid img-thumbnail" width="1920" height="1080" alt="{{
                       'Choose the units that will defend your city and the order in which they will go to battle.'
                         | translate
                     }}" />
-              <img src="{{
-                      'assets/i18n/' +
-                      translate.getCurrentLang() +
-                      '/screenshot/mobile/defense.webp'}}
-                    " class="img-fluid img-thumbnail mx-auto d-block d-md-none" alt="{{
-                      'Choose the units that will defend your city and the order in which they will go to battle.'
-                        | translate
-                    }}" />
+              </picture>
             </div>
             <h2 class="h4 mt-3 mb-2" [translate]="'Set up your defensive waves'"></h2>
             <p class="mb-3" [innerHTML]="'Your defensive strategy answers for you when another player attacks your Greek city, even while you are offline. As for an attack, you place the units of your army in waves, 9 at most, and you choose the order in which they go to battle. Towers are part of your defense and cannot be removed from the defensive waves.' | translate"></p>
@@ -299,11 +252,11 @@
           }
           @case ('trade') {
           <div class="card-body px-2 px-sm-3 pb-3">
-            <h1 class="pb-2 mb-2 text-center d-flex justify-content-center align-items-center">
+            <h1 class="h3 pb-2 mb-2 text-center d-flex justify-content-center align-items-center">
               <a [routerLink]="['/discoverthegame/defense']" title="{{ 'Defensive strategy' | translate }}">
                 <app-ic-icon [icon]="arrowLeft"></app-ic-icon>
               </a>
-              <span class="mx-3 flex-grow-1" [translate]="'Agora'"></span>
+              <span class="mx-3 flex-grow-1" [translate]="'Agora: buy the resources your Greek city needs'"></span>
               <a [routerLink]="['/discoverthegame']" title="{{ 'City' | translate }}">
                 <app-ic-icon [icon]="arrowRight"></app-ic-icon>
               </a>
@@ -311,22 +264,15 @@
             <app-discoverthegame-menu name="agora"></app-discoverthegame-menu>
             <div class="fw-bold text-center mb-3" [translate]="'Buy the resources you need for your city or army.'"></div>
             <div class="text-center">
-              <img src="{{
-                      'assets/i18n/' +
-                      translate.getCurrentLang() +
-                      '/screenshot/web/agora.webp'}}
-                    " class="img-fluid img-thumbnail mx-auto d-none d-md-block" alt="{{
+              <picture>
+                <source media="(max-width: 767.98px)" width="1080" height="1920"
+                  srcset="{{ 'assets/i18n/' + translate.getCurrentLang() + '/screenshot/mobile/agora.webp' }}" />
+                <img src="{{ 'assets/i18n/' + translate.getCurrentLang() + '/screenshot/web/agora.webp' }}"
+                  class="img-fluid img-thumbnail" width="1920" height="1080" alt="{{
                       'Buy the resources you need for your city or army.'
                         | translate
                     }}" />
-              <img src="{{
-                      'assets/i18n/' +
-                      translate.getCurrentLang() +
-                      '/screenshot/mobile/agora.webp'}}
-                    " class="img-fluid img-thumbnail mx-auto d-block d-md-none" alt="{{
-                      'Buy the resources you need for your city or army.'
-                        | translate
-                    }}" />
+              </picture>
             </div>
             <h2 class="h4 mt-3 mb-2" [translate]="'The agora, marketplace of the Greek cities'"></h2>
             <p class="mb-3" [translate]="'The agora is the marketplace between players. When your Greek city or your army lacks a resource, you do not have to wait for your production: you buy it from another player with your drachmas. The quests say it themselves: if you lack resources, have a look at the agora.'"></p>
@@ -338,11 +284,11 @@
           }
           @case ('sell') {
           <div class="card-body px-2 px-sm-3 pb-3">
-            <h1 class="pb-2 mb-2 text-center d-flex justify-content-center align-items-center">
+            <h1 class="h3 pb-2 mb-2 text-center d-flex justify-content-center align-items-center">
               <a [routerLink]="['/discoverthegame/trade']" title="{{ 'Agora' | translate }}">
                 <app-ic-icon [icon]="arrowLeft"></app-ic-icon>
               </a>
-              <span class="mx-3 flex-grow-1" [translate]="'Sell resources'"></span>
+              <span class="mx-3 flex-grow-1" [translate]="'Agora: sell the resources you do not need'"></span>
               <a [routerLink]="['/discoverthegame']" title="{{ 'City' | translate }}">
                 <app-ic-icon [icon]="arrowRight"></app-ic-icon>
               </a>
@@ -350,22 +296,15 @@
             <app-discoverthegame-menu name="sell"></app-discoverthegame-menu>
             <div class="fw-bold text-center mb-3" [translate]="'Sell the resources looted during your attacks or from your production.'"></div>
             <div class="text-center">
-              <img src="{{
-                      'assets/i18n/' +
-                      translate.getCurrentLang() +
-                      '/screenshot/web/agora.webp'}}
-                    " class="img-fluid img-thumbnail mx-auto d-none d-md-block" alt="{{
+              <picture>
+                <source media="(max-width: 767.98px)" width="1080" height="1920"
+                  srcset="{{ 'assets/i18n/' + translate.getCurrentLang() + '/screenshot/mobile/agora.webp' }}" />
+                <img src="{{ 'assets/i18n/' + translate.getCurrentLang() + '/screenshot/web/agora.webp' }}"
+                  class="img-fluid img-thumbnail" width="1920" height="1080" alt="{{
                       'Sell the resources looted during your attacks or from your production.'
                         | translate
                     }}" />
-              <img src="{{
-                      'assets/i18n/' +
-                      translate.getCurrentLang() +
-                      '/screenshot/mobile/agora.webp'}}
-                    " class="img-fluid img-thumbnail mx-auto d-block d-md-none" alt="{{
-                      'Sell the resources looted during your attacks or from your production.'
-                        | translate
-                    }}" />
+              </picture>
             </div>
             <h2 class="h4 mt-3 mb-2" [translate]="'Turn your surplus into drachmas'"></h2>
             <p class="mb-3" [innerHTML]="'Selling at the agora is a simple way to earn drachmas for your Greek city. You put up for sale, in batches, the resources you do not need: those that come from your production and those you looted during your attacks. Other players then buy your batches.' | translate"></p>
@@ -377,11 +316,11 @@
           }
           @default {
           <div class="card-body px-2 px-sm-3 pb-3">
-            <h1 class="pb-2 mb-2 text-center d-flex justify-content-center align-items-center">
+            <h1 class="h3 pb-2 mb-2 text-center d-flex justify-content-center align-items-center">
               <a [routerLink]="['/discoverthegame/trade']" title="{{ 'Agora' | translate }}">
                 <app-ic-icon [icon]="arrowLeft"></app-ic-icon>
               </a>
-              <span class="mx-3 flex-grow-1" [translate]="'City'"></span>
+              <span class="mx-3 flex-grow-1" [translate]="'Discover Ellas War, a strategy game in ancient Greece'"></span>
               <a [routerLink]="['/discoverthegame/constructions']" title="{{ 'Constructions' | translate }}">
                 <app-ic-icon [icon]="arrowRight"></app-ic-icon>
               </a>
@@ -389,22 +328,15 @@
             <app-discoverthegame-menu name="home"></app-discoverthegame-menu>
             <div class="fw-bold text-center mb-3" [translate]="'Visualize your city and quickly access the different actions.'"></div>
             <div class="text-center">
-              <img src="{{
-                      'assets/i18n/' +
-                      translate.getCurrentLang() +
-                      '/screenshot/web/city.webp'}}
-                    " class="img-fluid img-thumbnail mx-auto d-none d-md-block" alt="{{
+              <picture>
+                <source media="(max-width: 767.98px)" width="1080" height="1920"
+                  srcset="{{ 'assets/i18n/' + translate.getCurrentLang() + '/screenshot/mobile/city.webp' }}" />
+                <img src="{{ 'assets/i18n/' + translate.getCurrentLang() + '/screenshot/web/city.webp' }}"
+                  class="img-fluid img-thumbnail" width="1920" height="1080" alt="{{
                       'Discover Ellas War and explore the Ancient Greece'
                         | translate
                     }}" />
-              <img src="{{
-                      'assets/i18n/' +
-                      translate.getCurrentLang() +
-                      '/screenshot/mobile/city.webp'}}
-                    " class="img-fluid img-thumbnail mx-auto d-block d-md-none" alt="{{
-                      'Discover Ellas War and explore the Ancient Greece'
-                        | translate
-                    }}" />
+              </picture>
             </div>
             <h2 class="h4 mt-3 mb-2" [translate]="'A free strategy game in ancient Greece'"></h2>
             <p class="mb-3" [innerHTML]="'Ellas War is a free browser game, online since 2007 and run by a team of volunteers. You lead a Greek city in a multiplayer strategy game in ancient Greece: you produce resources, raise an army, honour the Greek gods and face other players online. You play in your browser or with the apps.' | translate"></p>

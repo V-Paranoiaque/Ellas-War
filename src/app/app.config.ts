@@ -1,4 +1,4 @@
-import { BrowserModule } from '@angular/platform-browser';
+import { BrowserModule, Title } from '@angular/platform-browser';
 import { provideZoneChangeDetection, importProvidersFrom, inject } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { AppRoutingModule, routes } from './app.routes';
@@ -26,6 +26,7 @@ import { ClipboardModule } from 'ngx-clipboard';
 import { SocketComponent as Socket } from '../services/socketio.service';
 import { ToolsComponent as Tools } from '../services/tools.service';
 import { UserComponent as User } from '../services/user.service';
+import { SeoTitle } from '../services/seo-title.service';
 
 export const appConfig = {
   bootstrap: [],
@@ -48,6 +49,7 @@ export const appConfig = {
     Tools,
     UrlHelperService,
     User,
+    { provide: Title, useExisting: SeoTitle },
     provideHttpClient(withInterceptorsFromDi()),
     provideOAuthClient(),
     provideTranslateService({
