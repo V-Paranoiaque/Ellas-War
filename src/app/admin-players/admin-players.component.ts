@@ -107,7 +107,9 @@ export class AdminPlayersComponent implements OnInit, OnDestroy {
   }
 
   setPage(page: number) {
-    this.adminPage = page;
-    this.adminPlayersResearch();
+    if (page === 1 || (page >= 1 && page <= this.adminPlayersList.max)) {
+      this.adminPage = page;
+      this.adminPlayersResearch();
+    }
   }
 }

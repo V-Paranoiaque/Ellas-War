@@ -43,7 +43,9 @@ export class AdminActionsComponent implements OnInit, OnDestroy {
     wine: { quantity: 0, price: 0 },
     gold: { quantity: 0, price: 0 },
   };
-  public adminStoreroom = { ...this.adminAgora };
+  public adminStoreroom = JSON.parse(
+    JSON.stringify(this.adminAgora)
+  ) as typeof this.adminAgora;
 
   constructor() {
     this.adminActions = '';

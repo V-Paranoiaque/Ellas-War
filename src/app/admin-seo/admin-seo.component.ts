@@ -100,7 +100,8 @@ export class AdminSeoComponent implements OnInit, OnDestroy {
     seo_store: number;
     seo_active: number;
   }) {
-    this.currentSite = site;
+    //Copy: cancelling the modal must not change the list
+    this.currentSite = { ...site };
   }
 
   seoNew() {

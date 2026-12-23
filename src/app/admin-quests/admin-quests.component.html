@@ -90,10 +90,10 @@
 
           <strong [translate]="'Difficulty'"></strong><strong [translate]="':'"></strong>
           <select class="form-select" [(ngModel)]="questInfo.difficulty">
-            <option [translate]="'1'" value="1"></option>
-            <option [translate]="'2'" value="2"></option>
-            <option [translate]="'3'" value="3"></option>
-            <option [translate]="'4'" value="4"></option>
+            <option [translate]="'1'" [ngValue]="1"></option>
+            <option [translate]="'2'" [ngValue]="2"></option>
+            <option [translate]="'3'" [ngValue]="3"></option>
+            <option [translate]="'4'" [ngValue]="4"></option>
           </select>
 
           <strong [translate]="'Minimum level'"></strong><strong [translate]="':'"></strong>

@@ -87,24 +87,15 @@ export class AttacksStatsSubComponent implements OnInit, OnDestroy {
       this.attackStats = data as typeof this.attackStats;
       const time = Math.round(new Date().getTime() / 1000);
 
-      if (this.attackStats.normal.time > time) {
-        this.countdown.normal.tt = this.attackStats.normal.time - time;
-      } else {
-        this.countdown.normal.tt = 0;
-      }
-      if (this.attackStats.war.time > time) {
-        this.countdown.war.tt = this.attackStats.war.time - time;
-      }
-      if (this.attackStats.bonus.time > time) {
-        this.countdown.bonus.tt = this.attackStats.bonus.time - time;
-      }
-      if (this.attackStats.receive_normal.time > time) {
-        this.countdown.receive_normal.tt =
-          this.attackStats.receive_normal.time - time;
-      }
-      if (this.attackStats.receive_war.time > time) {
-        this.countdown.receive_war.tt =
-          this.attackStats.receive_war.time - time;
+      for (const key of Object.keys(this.countdown)) {
+        const name = key as keyof typeof this.countdown;
+        const tt = Math.max(0, this.attackStats[name].time - time);
+        this.countdown[name] = {
+          hour: Math.floor(tt / 3600),
+          min: Math.floor((tt % 3600) / 60),
+          sec: tt % 60,
+          tt: tt,
+        };
       }
     });
 

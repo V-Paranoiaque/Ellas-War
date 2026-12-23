@@ -38,7 +38,7 @@ export class SanctuaryMessageSubComponent {
           if (!listUnits.get(j)) {
             listUnits.set(j, 0);
           }
-          listUnits.set(j, listUnits.get(j)! + this.info.unitSend[i][j]);
+          listUnits.set(j, listUnits.get(j)! + Number(this.info.unitSend[i][j]));
         }
       }
     }
@@ -65,7 +65,7 @@ export class SanctuaryMessageSubComponent {
           if (!listUnits.get(j)) {
             listUnits.set(j, 0);
           }
-          listUnits.set(j, listUnits.get(j)! + this.info.unitAttackLost[i][j]);
+          listUnits.set(j, listUnits.get(j)! + Number(this.info.unitAttackLost[i][j]));
         }
       }
     }
@@ -92,7 +92,7 @@ export class SanctuaryMessageSubComponent {
           if (!listUnits.get(j)) {
             listUnits.set(j, 0);
           }
-          listUnits.set(j, listUnits.get(j)! + this.info.unitDefenseLost[i][j]);
+          listUnits.set(j, listUnits.get(j)! + Number(this.info.unitDefenseLost[i][j]));
         }
       }
     }
@@ -118,7 +118,7 @@ export class SanctuaryMessageSubComponent {
         if (!listUnits.get(j)) {
           listUnits.set(j, 0);
         }
-        listUnits.set(j, listUnits.get(j)! + this.info.sanctuary_lost[i][j]);
+        listUnits.set(j, listUnits.get(j)! + Number(this.info.sanctuary_lost[i][j]));
       }
     }
     for (const [i, nb] of listUnits) {

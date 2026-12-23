@@ -81,7 +81,7 @@ export class AdminStoreroomComponent implements OnInit, OnDestroy {
     this.player1 = '';
     this.player2 = '';
     this.resource = '';
-    this.sort = '';
+    this.sort = 'purchaseDate';
   }
 
   ngOnInit() {
@@ -117,17 +117,12 @@ export class AdminStoreroomComponent implements OnInit, OnDestroy {
   }
 
   adminStoreroomChange(page: string | number) {
-    this.currentPage = parseInt(page as string);
-    this.socket.emit('adminStoreroomList', {
-      minRate: this.minRate,
-      maxRate: this.maxRate,
-      beginning: this.beginning,
-      resource: this.resource,
-      player1: this.player1,
-      player2: this.player2,
-      sort: this.sort,
-      page: this.currentPage,
-    });
+    const id = parseInt(page as string);
+    if (id >= 1 && id <= this.msgPageNb) {
+      this.currentPage = id;
+      //Same filters conversion as the first page
+      this.adminStoreroomList(0);
+    }
   }
 
   adminStoreroomList(reset: number) {

@@ -33,4 +33,14 @@ describe('TempleInfoPopupSubComponent', () => {
     fixture.detectChanges();
     expect(app).toBeTruthy();
   });
+
+  it('computes missing lightning resources from the lightning quantity', () => {
+    const fixture = TestBed.createComponent(TempleInfoPopupSubComponent);
+    const app = fixture.componentInstance;
+    app.lightningCost = { food: 1, wine: 0, gold: 0 };
+    app.furyNb = '';
+    app.lightningNb = '5';
+
+    expect(app.lightningCostMissing()).toEqual(['food']);
+  });
 });

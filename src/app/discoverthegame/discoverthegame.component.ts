@@ -14,6 +14,7 @@ import {
 } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { ToolsComponent as Tools } from '../../services/tools.service';
+import { SeoService } from '../../services/seo.service';
 
 import arrowLeft from '@iconify/icons-fa6-solid/arrow-left';
 import arrowRight from '@iconify/icons-fa6-solid/arrow-right';
@@ -42,6 +43,7 @@ export class DiscoverthegameComponent implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly titleService = inject(Title);
   private readonly metaService = inject(Meta);
+  private readonly seo = inject(SeoService);
   translate = inject(TranslateService);
 
   public page: string;
@@ -50,7 +52,7 @@ export class DiscoverthegameComponent implements OnInit, OnDestroy {
   private subDesc: Subscription;
 
   private readonly descriptions: Record<string, string> = {
-    '': 'Discover Ellas War through screenshots: visualize your Greek city and quickly access its buildings, army, temples, trade and other actions.',
+    '': 'Discover Ellas War, a free browser strategy game in ancient Greece: build your Greek city, raise an army, honour the Greek gods and trade at the agora.',
     constructions:
       'Construct the buildings that make up your Greek city in Ellas War and develop the production of the resources needed by your people and army.',
     treasure:
@@ -85,10 +87,16 @@ export class DiscoverthegameComponent implements OnInit, OnDestroy {
       this.discoverthegameComponentChangeDetectorRef.markForCheck();
       this.page = params.get('page') ?? '';
 
+      // Unknown pages show the main page: same canonical, no duplicate
+      if (!Object.hasOwn(this.descriptions, this.page)) {
+        this.seo.setAlternates('/discoverthegame', '/discoverthegame');
+      }
+
       switch (this.page) {
         case '':
+        default:
           this.sub = this.translate
-            .get('Discover Ellas War and explore the Ancient Greece')
+            .get('Discover Ellas War, a strategy game in ancient Greece')
             .subscribe((res: string) => {
               this.discoverthegameComponentChangeDetectorRef.markForCheck();
               this.titleService.setTitle(res);
@@ -115,7 +123,7 @@ export class DiscoverthegameComponent implements OnInit, OnDestroy {
 
         case 'temples':
           this.sub = this.translate
-            .get('Build temples and enjoy the powers of the Gods')
+            .get('Build temples and enjoy the powers of the Greek gods')
             .subscribe((res: string) => {
               this.discoverthegameComponentChangeDetectorRef.markForCheck();
               this.titleService.setTitle(res);
@@ -124,7 +132,7 @@ export class DiscoverthegameComponent implements OnInit, OnDestroy {
 
         case 'recruitment':
           this.sub = this.translate
-            .get('Recruit your army to defend your city from invaders')
+            .get('Recruit an army to defend your Greek city from invaders')
             .subscribe((res: string) => {
               this.discoverthegameComponentChangeDetectorRef.markForCheck();
               this.titleService.setTitle(res);
@@ -160,7 +168,7 @@ export class DiscoverthegameComponent implements OnInit, OnDestroy {
 
         case 'trade':
           this.sub = this.translate
-            .get('Buy the resources you need')
+            .get('Agora: buy the resources your Greek city needs')
             .subscribe((res: string) => {
               this.discoverthegameComponentChangeDetectorRef.markForCheck();
               this.titleService.setTitle(res);
@@ -169,7 +177,7 @@ export class DiscoverthegameComponent implements OnInit, OnDestroy {
 
         case 'sell':
           this.sub = this.translate
-            .get('Sell resources you do not need')
+            .get('Agora: sell the resources you do not need')
             .subscribe((res: string) => {
               this.discoverthegameComponentChangeDetectorRef.markForCheck();
               this.titleService.setTitle(res);
@@ -177,6 +185,8 @@ export class DiscoverthegameComponent implements OnInit, OnDestroy {
           break;
 
         case 'games':
+          // Removed from the game: keep it out of search results
+          this.seo.setNoIndex();
           this.sub = this.translate
             .get('The games')
             .subscribe((res: string) => {
@@ -185,6 +195,8 @@ export class DiscoverthegameComponent implements OnInit, OnDestroy {
             });
           break;
         case 'treeofthegods':
+          // Removed from the game: keep it out of search results
+          this.seo.setNoIndex();
           this.sub = this.translate
             .get('The tree of the gods')
             .subscribe((res: string) => {

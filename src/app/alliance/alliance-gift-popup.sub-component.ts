@@ -2,8 +2,10 @@ import {
   ChangeDetectorRef,
   Component,
   Input,
+  OnChanges,
   OnInit,
   OnDestroy,
+  SimpleChanges,
   inject,
 } from '@angular/core';
 import { SocketComponent as Socket } from '../../services/socketio.service';
@@ -23,7 +25,7 @@ import { LocaleService } from '../../services/locale.service';
   templateUrl: './alliance-gift-popup.sub-component.html',
   imports: [CommonModule, FormsModule, TranslateDirective, TranslatePipe],
 })
-export class AllianceGiftPopupSubComponent implements OnInit, OnDestroy {
+export class AllianceGiftPopupSubComponent implements OnChanges, OnInit, OnDestroy {
   private readonly allianceGiftPopupSubComponentChangeDetectorRef = inject(ChangeDetectorRef);
   private readonly socket = inject(Socket);
   user = inject(User);
@@ -44,6 +46,13 @@ export class AllianceGiftPopupSubComponent implements OnInit, OnDestroy {
     this.giftsError = 0;
     this.giftRemain = 0;
     this.qttGiftsRess = '';
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    //New member selected: forget the previous result
+    if (changes['info']) {
+      this.giftsError = 0;
+    }
   }
 
   ngOnInit() {

@@ -41,7 +41,14 @@ protocol.registerSchemesAsPrivileged([
 /** Map an app:// URL to a file of www/, falling back to index.html */
 function resolveFile(requestUrl) {
   const { pathname } = new URL(requestUrl);
-  const file = path.normalize(path.join(WWW_DIR, decodeURIComponent(pathname)));
+  let decoded;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    // Malformed escape such as %E0: answer 404
+    return null;
+  }
+  const file = path.normalize(path.join(WWW_DIR, decoded));
 
   // Never serve anything outside www/
   if (file !== WWW_DIR && !file.startsWith(WWW_DIR + path.sep)) {

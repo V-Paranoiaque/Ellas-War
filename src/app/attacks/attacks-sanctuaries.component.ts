@@ -171,19 +171,7 @@ export class AttacksSanctuariesComponent implements OnInit, OnDestroy {
     this.socket.on('realWaveAttackSum', data => {
       this.attacksSanctuariesComponentChangeDetectorRef.markForCheck();
       this.realWaveAttackSum = data;
-      const newTab = [];
-      let j = 0;
-      for (const i in this.realWaveAttackSum) {
-        if (
-          this.realWaveAttackSum[i as keyof typeof this.realWaveAttackSum] > 0
-        ) {
-          newTab.push(j);
-          j++;
-        }
-      }
-      if (this.sanctuariesWaveTab.length !== newTab.length) {
-        this.sanctuariesWaveTab = newTab;
-      }
+      this.refreshWaveTab();
     });
     this.socket.on('sanctuariesList', data => {
       this.attacksSanctuariesComponentChangeDetectorRef.markForCheck();
@@ -245,10 +233,20 @@ export class AttacksSanctuariesComponent implements OnInit, OnDestroy {
     this.socket.on('waveAttackSum', data => {
       this.attacksSanctuariesComponentChangeDetectorRef.markForCheck();
       this.waveAttackSum = data;
+      this.refreshWaveTab();
     });
   }
 
+  // One row per unit of getArmy(), which the template indexes
+  refreshWaveTab() {
+    const size = this.getArmy().length;
+    if (this.sanctuariesWaveTab.length !== size) {
+      this.sanctuariesWaveTab = Array.from({ length: size }, (_, i) => i);
+    }
+  }
+
   ngOnDestroy() {
+    this.socket.removeListener('profile');
     this.socket.removeListener('realWaveAttackSum');
     this.socket.removeListener('sanctuariesList');
     this.socket.removeListener('sanctuariesAttack');

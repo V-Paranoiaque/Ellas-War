@@ -59,6 +59,6 @@ export class AdminWarsComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    this.socket.removeListener('adminList404');
+    this.socket.removeListener('adminWarList');
   }
 }

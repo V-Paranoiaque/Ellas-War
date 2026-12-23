@@ -104,15 +104,15 @@ export class AdminNewsComponent implements OnInit, OnDestroy {
     );
     this.socket.on('adminNewsNew', () => {
       this.adminNewsComponentChangeDetectorRef.markForCheck();
-      this.socket.emit('adminNewsList');
+      this.socket.emit('adminNewsList', this.adminNewsPage);
     });
     this.socket.on('adminNewsModify', () => {
       this.adminNewsComponentChangeDetectorRef.markForCheck();
-      this.socket.emit('adminNewsList');
+      this.socket.emit('adminNewsList', this.adminNewsPage);
     });
     this.socket.on('adminNewsDelete', () => {
       this.adminNewsComponentChangeDetectorRef.markForCheck();
-      this.socket.emit('adminNewsList');
+      this.socket.emit('adminNewsList', this.adminNewsPage);
     });
   }
 
@@ -169,6 +169,6 @@ export class AdminNewsComponent implements OnInit, OnDestroy {
       page = this.adminNewsMax;
     }
 
-    void this.router.navigate(['/admin/support/' + page.toString()]);
+    void this.router.navigate(['/admin/news/' + page.toString()]);
   }
 }

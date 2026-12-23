@@ -115,9 +115,9 @@ export class UserComponent {
               cost: 0,
             },
           },
+          max_actions: 0,
+          coins_start: 0,
         },
-        max_actions: 0,
-        coins_start: 0,
       },
     };
     this.newMsg = 0;

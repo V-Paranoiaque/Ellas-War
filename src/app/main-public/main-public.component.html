@@ -68,7 +68,7 @@
       <div class="d-flex" role="main" attr.aria-label="{{ 'Main content of the page' | translate }}">
         <div class="column left-column flex-grow-1"></div>
         <div class="card pt-4">
-          <h1 class="visually-hidden" [translate]="'Ellas War, online strategy game in ancient Greece'"></h1>
+          <h1 class="h5 text-center px-3 mb-3" [translate]="'Ellas War, online strategy game in ancient Greece'"></h1>
           <div class="card-body d-flex p-0">
             <h2 class="btn flex-grow-1" [ngClass]="{
                 'btn-success': menu === 0,
@@ -209,6 +209,21 @@
         <div class="d-flex column-block">
           <div class="column left-column flex-grow-1"></div>
           <div class="card">
+            <div class="card-body p-3 pb-1">
+              <h2 class="h5 mb-3" [translate]="'A free strategy game in ancient Greece'"></h2>
+              <p class="text-justify" [innerHTML]="
+                  'Ellas War is a free strategy game set in ancient Greece, online since 2007 and run by volunteers. You play in your browser, with nothing to install, or with the Android, Windows and Linux apps.'
+                    | translate
+                "></p>
+              <p class="text-justify" [innerHTML]="
+                  'You start with a small Greek city. Construct your buildings, gather your resources and fill your treasure. Worship the gods: there are 11 temples and your city only has room for 4 of them. Raise an army of hoplites, archers and mythological creatures, then decide who to attack and how to defend your city.'
+                    | translate
+                "></p>
+              <p class="text-justify mb-0" [innerHTML]="
+                  'You do not play alone. Join an alliance, sign pacts, go to war and take part in sea battles. Read our guides to prepare your first days, or see how the game stays free.'
+                    | translate
+                "></p>
+            </div>
             <div class="card-body p-3">
               <div class="mb-4 text-justify" [innerHTML]="
                   'Explore Ancient Greece on Ellas-War. Start the development of'

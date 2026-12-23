@@ -69,7 +69,7 @@ export class AdminQuestsComponent implements OnInit, OnDestroy {
   }[];
   public questInfo = {
     id: 0,
-    difficulty: 0,
+    difficulty: 1,
     goal: '',
     level: 0,
     levelmax: 0,
@@ -158,7 +158,7 @@ export class AdminQuestsComponent implements OnInit, OnDestroy {
   resetQuest() {
     this.questInfo = {
       id: 0,
-      difficulty: 0,
+      difficulty: 1,
       goal: '',
       level: 0,
       levelmax: 0,

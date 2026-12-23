@@ -51,10 +51,10 @@ export class SanctuaryStrengthUpdatePopupSubComponent {
   }
 
   canUpdate() {
+    if (this.info.sanctuaries_power >= 125) {
+      return false;
+    }
     if (Object.keys(this.info.price).length > 0) {
-      if (this.info.sanctuaries_power >= 125) {
-        return false;
-      }
 
       for (const resource of Object.keys(this.info.price)) {
         if (

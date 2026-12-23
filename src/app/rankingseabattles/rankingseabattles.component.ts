@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { SocketComponent as Socket } from '../../services/socketio.service';
-import { Title } from '@angular/platform-browser';
+import { Title, Meta } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import {
   TranslateDirective,
@@ -64,6 +64,7 @@ export class RankingseabattlesComponent implements OnInit, OnDestroy {
   translate = inject(TranslateService);
   readonly currentLocale = inject(LocaleService).currentLocale;
   private readonly titleService = inject(Title);
+  private readonly metaService = inject(Meta);
   private readonly destroyRef = inject(DestroyRef);
 
   public rankingList = signal<RankingSBLine[]>([]);
@@ -71,6 +72,7 @@ export class RankingseabattlesComponent implements OnInit, OnDestroy {
   public rankingPage = signal(1);
 
   private subTitle: Subscription;
+  private subDesc: Subscription;
 
   parseInt = Number.parseInt;
   Tools = Tools;
@@ -79,9 +81,15 @@ export class RankingseabattlesComponent implements OnInit, OnDestroy {
 
   constructor() {
     this.subTitle = new Subscription();
+    this.subDesc = new Subscription();
   }
 
   ngOnInit() {
+    this.subDesc = Tools.setDescription(
+      this.translate,
+      this.metaService,
+      'Sea battles ranking of Ellas War: the points and victories of the players who fight at sea in this free strategy game in ancient Greece.'
+    );
     this.route.paramMap.subscribe(params => {
       this.rankingseabattlesComponentChangeDetectorRef.markForCheck();
       const page = params.get('id');
@@ -103,6 +111,7 @@ export class RankingseabattlesComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.subTitle.unsubscribe();
+    this.subDesc.unsubscribe();
   }
 
   getPage() {

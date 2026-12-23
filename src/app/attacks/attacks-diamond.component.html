@@ -1,4 +1,5 @@
 <app-attacks-unit-help-popup></app-attacks-unit-help-popup>
+<app-attacks-spy-resources-help-popup></app-attacks-spy-resources-help-popup>
 
 <app-main-left></app-main-left>
 
@@ -98,7 +99,8 @@
             </div>
             }
             @if (user.getPropertyNb('id') === diamondInfo.last_id) {
-            <div class="text-center text-danger fw-bold" [translate]="'You won the diamond last week, you can\'t participate until next week'"></div>
+            <div class="text-center text-danger fw-bold"
+              [translate]="'You won the diamond last week, you can\'t participate until next week'"></div>
             }
             <div class="row">
               <div class="col-sm-6 col-12">
@@ -224,8 +226,12 @@
               </div>
             </div>
             <div class="text-center bold">
-              <div [translate]="'Each week, the player and the alliance that have kept the diamond the longest win 2,500,000 Drachmas. If 4 to 7 players got it, the reward goes to 5\'000\'000, and to 10\'000\'000 if 8 or more got it.'"></div>
-              <div [translate]="'The player with the diamond can receive an unlimited number of attacks as long as they keep it.'"></div>
+              <div
+                [translate]="'Each week, the player and the alliance that have kept the diamond the longest win 2,500,000 Drachmas. If 4 to 7 players got it, the reward goes to 5\'000\'000, and to 10\'000\'000 if 8 or more got it.'">
+              </div>
+              <div
+                [translate]="'The player with the diamond can receive an unlimited number of attacks as long as they keep it.'">
+              </div>
             </div>
           </div>
         </div>
@@ -233,6 +239,11 @@
       <div class="col-xl-6 mt-1">
         @if (attackMode === 0) {
         <app-attacks-history></app-attacks-history>
+        } @else if (attackMode === 1 || attackMode === 2) {
+        <!-- Observe/Spy -->
+        <app-attacks-eye [targetProfile]="targetProfile" [spyInfo]="spyInfo" [attackPossible]="attackPossible"
+          [attackPossibleError]="attackPossibleError" [showPowers]="false" (spy)="spy($event)"
+          (observe)="observe($event)" (prepareAttack)="prepareAttack($event)"></app-attacks-eye>
         } @else if (attackMode === 3) {
         <!-- Prepare to attack -->
         <div class="card-body" id="attackPrepareBlock">
@@ -276,6 +287,11 @@
           @if (getArmy().length === 0) {
           <div class="text-center" [translate]="'Your army is empty'"></div>
           }
+        </div>
+        } @else if (attackMode === 4) {
+        <!-- Result from an attack -->
+        <div class="card-body text-center">
+          <app-attacks-message [info]="attackInfo.content"></app-attacks-message>
         </div>
         }
       </div>

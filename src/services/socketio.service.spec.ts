@@ -1,3 +1,4 @@
+import { TestBed } from '@angular/core/testing';
 import { SocketComponent } from './socketio.service';
 import { environment } from './../environments/environment';
 
@@ -26,5 +27,18 @@ describe('SocketComponent', () => {
     expect(
       SocketComponent.detectBrowserLanguage(['es', 'en', 'en-US'])
     ).toEqual('en');
+  });
+
+  it('off removes only the given listener', () => {
+    TestBed.configureTestingModule({ providers: [SocketComponent] });
+    const socket = TestBed.inject(SocketComponent);
+    socket.setupSocketConnection(environment.SERVER_DEV);
+    const first = socket.on('event', () => undefined);
+    socket.on('event', () => undefined);
+
+    socket.off('event', first);
+
+    expect(socket.socket?.listeners('event').length).toEqual(1);
+    socket.socket?.close();
   });
 });

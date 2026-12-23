@@ -405,11 +405,8 @@ export class StrategiesComponent implements OnInit, OnDestroy {
 
     this.socket.emit('buildPossible', name);
 
-    for (const res in this.buildingInfo.cost) {
-      this.buildingInfo.destruct.set(
-        res,
-        this.buildingInfo.cost.get(res) * 0.6
-      );
+    for (const [res, nb] of Object.entries(this.buildingInfo.cost)) {
+      this.buildingInfo.destruct.set(res, parseFloat(nb as string) * 0.6);
     }
   }
 

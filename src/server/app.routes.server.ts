@@ -20,6 +20,8 @@ const serverRendered = [
   'discoverthegame/:page',
   'fewwords',
   'free-game',
+  'guides',
+  'guides/:slug',
   'help',
   'honor',
   'honor/:id',

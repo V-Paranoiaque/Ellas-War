@@ -55,7 +55,8 @@
           <input
             type="checkbox"
             name="active"
-            [(ngModel)]="currentSite.seo_active"
+            [ngModel]="currentSite.seo_active === 1"
+            (ngModelChange)="currentSite.seo_active = $event ? 1 : 0"
             checked="checked"
             id="active"
             class="form-check-input" />
@@ -65,7 +66,8 @@
           <input
             type="checkbox"
             name="store"
-            [(ngModel)]="currentSite.seo_store"
+            [ngModel]="currentSite.seo_store === 1"
+            (ngModelChange)="currentSite.seo_store = $event ? 1 : 0"
             checked="checked"
             id="store"
             class="form-check-input" />

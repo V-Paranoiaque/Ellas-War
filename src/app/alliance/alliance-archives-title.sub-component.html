@@ -50,7 +50,7 @@
           <span>
             {{
               'Your alliance canceled a pact request with the alliance { value }'
-                | translate: { value: title.ask_name }
+                | translate: { value: title.dst_name }
             }}
           </span>
         }
@@ -60,8 +60,8 @@
         ) {
           <span>
             {{
-              'The alliance { value } has refused a pact with your alliance'
-                | translate: { value: title.dst_name }
+              'The alliance { value } has canceled a pact with your alliance'
+                | translate: { value: title.ask_name }
             }}
           </span>
         }
@@ -71,7 +71,7 @@
         ) {
           <span>
             {{
-              'The alliance { value } has canceled a pact with your alliance'
+              'The alliance { value } has refused a pact with your alliance'
                 | translate: { value: title.dst_name }
             }}
           </span>

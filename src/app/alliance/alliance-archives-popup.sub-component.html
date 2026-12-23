@@ -25,6 +25,18 @@
             <br />
           </div>
         }
+        @if (archivePages > 1) {
+          <nav class="text-center">
+            <ul class="pagination justify-content-center flex-wrap">
+              @for (page of Tools.range(1, archivePages); track page) {
+                <li class="page-item" [class.active]="page === archiveCurrent">
+                  <a class="page-link" role="button" tabindex="0"
+                    (click)="setPage(page)" (keyup.enter)="setPage(page)">{{ page }}</a>
+                </li>
+              }
+            </ul>
+          </nav>
+        }
       </div>
       <div class="modal-footer">
         <button

@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { SocketComponent as Socket } from '../../services/socketio.service';
-import { Title } from '@angular/platform-browser';
+import { Title, Meta } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import {
   TranslateDirective,
@@ -71,6 +71,7 @@ export class RankingplayersComponent implements OnInit, OnDestroy {
   translate = inject(TranslateService);
   readonly currentLocale = inject(LocaleService).currentLocale;
   private readonly titleService = inject(Title);
+  private readonly metaService = inject(Meta);
   private readonly destroyRef = inject(DestroyRef);
 
   public rankingList = signal<RankingLine[]>([]);
@@ -79,6 +80,7 @@ export class RankingplayersComponent implements OnInit, OnDestroy {
   public rankingPage = signal(1);
 
   private subTitle: Subscription;
+  private subDesc: Subscription;
 
   parseInt = Number.parseInt;
   Tools = Tools;
@@ -88,9 +90,15 @@ export class RankingplayersComponent implements OnInit, OnDestroy {
 
   constructor() {
     this.subTitle = new Subscription();
+    this.subDesc = new Subscription();
   }
 
   ngOnInit() {
+    this.subDesc = Tools.setDescription(
+      this.translate,
+      this.metaService,
+      'Player ranking of Ellas War, the free strategy game in ancient Greece: compare the level, experience, field and victories of the players.'
+    );
     this.route.paramMap.subscribe(params => {
       this.rankingplayersComponentChangeDetectorRef.markForCheck();
       const page = params.get('id');
@@ -116,6 +124,7 @@ export class RankingplayersComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.subTitle.unsubscribe();
+    this.subDesc.unsubscribe();
   }
 
   getPage() {

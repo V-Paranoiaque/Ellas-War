@@ -18,8 +18,11 @@ import { ToolsComponent as Tools } from '../../services/tools.service';
 import { MessageContent } from '../../services/message.class';
 
 import { LocaleService } from '../../services/locale.service';
+import { AttacksEyeSubComponent } from './attacks-eye.sub-component';
 import { AttacksHistorySubComponent } from './attacks-history.sub-component';
+import { AttacksMessageSubComponent } from './attacks-message.sub-component';
 import { AttacksMenuSubComponent } from './attacks-menu.sub-component';
+import { AttacksSpyResourcesHelpPopupSubComponent } from './attacks-spy-resources-help-popup.sub-component';
 import { AttacksUnitHelpPopupSubComponent } from './attacks-unit-help-popup.sub-component';
 import { IcIconComponent } from '../../services/ic-icon.service';
 import { MainLeftSubComponent } from '../main/main-left.sub-component';
@@ -34,8 +37,11 @@ import swordIcon from '@iconify/icons-vaadin/sword';
   templateUrl: './attacks-diamond.component.html',
   styleUrls: ['./attacks.component.css'],
   imports: [
+    AttacksEyeSubComponent,
     AttacksHistorySubComponent,
+    AttacksMessageSubComponent,
     AttacksMenuSubComponent,
+    AttacksSpyResourcesHelpPopupSubComponent,
     AttacksUnitHelpPopupSubComponent,
     CommonModule,
     IcIconComponent,
@@ -88,6 +94,27 @@ export class AttacksDiamondComponent implements OnInit, OnDestroy {
     minutes: number;
     seconds: number;
   }[];
+  public spyInfo: {
+    error: number;
+    poseidon_wall: number;
+    defense_wall: number;
+    defenseType: number;
+    unitiesNb: number;
+    defenseNb: number;
+    buildings: string[];
+    unities: string[];
+    ress: {
+      food: number;
+      water: number;
+      wood: number;
+      iron: number;
+      stone: number;
+      marble: number;
+      grapes: number;
+      wine: number;
+      gold: number;
+    };
+  };
   public targetProfile: {
     membre_id: number;
     username: string;
@@ -127,6 +154,27 @@ export class AttacksDiamondComponent implements OnInit, OnDestroy {
     };
     this.diamondRankingPlayers = [];
     this.diamondRankingAlliance = [];
+    this.spyInfo = {
+      error: 0,
+      poseidon_wall: 0,
+      defense_wall: 0,
+      defenseType: 0,
+      unitiesNb: 0,
+      defenseNb: 0,
+      buildings: [],
+      unities: [],
+      ress: {
+        food: 0,
+        water: 0,
+        wood: 0,
+        iron: 0,
+        stone: 0,
+        marble: 0,
+        grapes: 0,
+        wine: 0,
+        gold: 0,
+      },
+    };
     this.targetProfile = {
       membre_id: 0,
       username: '',
@@ -157,6 +205,7 @@ export class AttacksDiamondComponent implements OnInit, OnDestroy {
       this.attacksDiamondComponentChangeDetectorRef.markForCheck();
       this.attackMode = 4;
       this.attackInfo = new MessageContent({ content: datas });
+      this.socket.emit('diamondInfo');
     });
     this.socket.on(
       'attackPossible',
@@ -183,6 +232,10 @@ export class AttacksDiamondComponent implements OnInit, OnDestroy {
       this.attacksDiamondComponentChangeDetectorRef.markForCheck();
       this.diamondRankingAlliance = info;
     });
+    this.socket.on('eye', data => {
+      this.attacksDiamondComponentChangeDetectorRef.markForCheck();
+      this.setSpy(data);
+    });
     this.socket.on('profile', data => {
       this.attacksDiamondComponentChangeDetectorRef.markForCheck();
       this.targetProfile = data;
@@ -199,6 +252,10 @@ export class AttacksDiamondComponent implements OnInit, OnDestroy {
       this.attacksDiamondComponentChangeDetectorRef.markForCheck();
       this.realWaveAttackSum = data;
     });
+    this.socket.on('spyInfo', data => {
+      this.attacksDiamondComponentChangeDetectorRef.markForCheck();
+      this.setSpy(data);
+    });
     this.socket.on('waveAttackSum', data => {
       this.attacksDiamondComponentChangeDetectorRef.markForCheck();
       this.waveAttackSum = data;
@@ -211,8 +268,10 @@ export class AttacksDiamondComponent implements OnInit, OnDestroy {
     this.socket.removeListener('diamondInfo');
     this.socket.removeListener('diamondRankingPlayers');
     this.socket.removeListener('diamondRankingAlliance');
+    this.socket.removeListener('eye');
     this.socket.removeListener('profile');
     this.socket.removeListener('realWaveAttackSum');
+    this.socket.removeListener('spyInfo');
     this.socket.removeListener('waveAttackSum');
   }
 
@@ -275,17 +334,23 @@ export class AttacksDiamondComponent implements OnInit, OnDestroy {
     this.attackMode = 1;
 
     this.socket.emit('profile', id);
-    this.socket.emit('furyPossible', id);
-    this.socket.emit('lightningPossible', id);
     this.socket.emit('attackPossible', id);
     this.socket.emit('eye', id);
+  }
+
+  setSpy(data: object) {
+    this.attackMode = 1;
+    this.spyInfo = data as typeof this.spyInfo;
+
+    setTimeout(() => {
+      this.attacksDiamondComponentChangeDetectorRef.markForCheck();
+      this.scroller.scrollToAnchor('attackEyeBlock');
+    }, 100);
   }
   spy(id: number) {
     this.attackMode = 2;
 
     this.socket.emit('profile', id);
-    this.socket.emit('furyPossible', id);
-    this.socket.emit('lightningPossible', id);
     this.socket.emit('attackPossible', id);
     this.socket.emit('spyInfo', id);
   }

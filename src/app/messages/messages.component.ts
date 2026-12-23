@@ -124,10 +124,7 @@ export class MessagesComponent
 
     if (id >= 1) {
       this.currentPage = id;
-      this.socket.emit('msgPage', {
-        page: this.currentPage,
-        category: this.currentCategory,
-      });
+      this.loadPage();
     }
   }
 

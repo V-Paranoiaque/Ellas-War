@@ -129,7 +129,7 @@ export class StoreroomComponent implements OnInit, OnDestroy {
     this.socket.on('storeroomMyListReload', () => {
       this.storeroomComponentChangeDetectorRef.markForCheck();
       this.socket.emit('storeroomMyList');
-      this.socket.emit('storeroomMin', 1);
+      this.socket.emit('storeroomMin', this.storeroomRess);
       this.storeroomHistory();
     });
     this.socket.on('storeroomMin', data => {

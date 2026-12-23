@@ -141,7 +141,7 @@ export class DiplomacyComponent implements OnInit, OnDestroy {
     });
     this.socket.on('alliancePactAsk', () => {
       this.diplomacyComponentChangeDetectorRef.markForCheck();
-      this.socket.emit('alliancePactList');
+      this.socket.emit('allianceList', this.order);
     });
     this.socket.on('allianceRankingRefresh', () => {
       this.diplomacyComponentChangeDetectorRef.markForCheck();
