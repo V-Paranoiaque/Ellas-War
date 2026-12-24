@@ -18,3 +18,6 @@
 * Fix multiple oage refresh
 * Fix spying from the diamond page
 * Improve SEO
+
+# 2.2.3
+* Search feature in the player ranking
