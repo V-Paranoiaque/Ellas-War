@@ -14,7 +14,7 @@ apt-get install -y -qq ca-certificates curl python3 python3-yaml snapd squashfs-
 
 # Unpacks the latest/stable riscv64 revision of a snap in /snap/<name>/current
 install_snap() {
-    url=$(curl -fsS -H 'Snap-Device-Series: 16' \
+    url=$(curl -fsS --retry 3 -H 'Snap-Device-Series: 16' \
         "https://api.snapcraft.io/v2/snaps/info/$1?fields=download" |
         python3 -c '
 import json, sys
@@ -24,7 +24,7 @@ for c in json.load(sys.stdin)["channel-map"]:
         print(c["download"]["url"])
         break
 ')
-    curl -fsSL -o "/tmp/$1.snap" "$url"
+    curl -fsSL --retry 3 -o "/tmp/$1.snap" "$url"
     mkdir -p "/snap/$1"
     unsquashfs -q -n -d "/snap/$1/current" "/tmp/$1.snap"
     rm "/tmp/$1.snap"

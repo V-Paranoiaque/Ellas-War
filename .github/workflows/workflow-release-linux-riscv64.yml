@@ -39,32 +39,15 @@ jobs:
 
       # The snap is built in a riscv64 container (scripts/snap-riscv64)
       - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
+        uses: docker/setup-qemu-action@v4
         with:
           platforms: riscv64
 
       - name: Install dependencies
         run: npm install
 
-      # Electron has no riscv64 release: use the riscv-forks builds of the
-      # installed Electron version
-      - name: Download Electron riscv64
-        run: |
-          VERSION=$(node -p "require('electron/package.json').version")
-          curl -fsSL -o "$RUNNER_TEMP/electron-riscv64.zip" \
-            "https://github.com/riscv-forks/electron-riscv-releases/releases/download/v$VERSION/electron-v$VERSION-linux-riscv64.zip"
-
-      # electron-builder has no riscv64 arch: the x64 build packs the riscv64
-      # Electron, and snapcraft (scripts/snap-riscv64/snapcraft) builds the
-      # snap on riscv64, so the store gets a riscv64 snap (the file name would
-      # say amd64, hence artifactName)
       - name: Build packages
-        run: |
-          export PATH="$PWD/scripts/snap-riscv64:$PATH"
-          npm run electron:build -- --linux snap --x64 --publish always \
-            -c.electronDist="$RUNNER_TEMP/electron-riscv64.zip" \
-            -c.snapcraft.artifactName='${name}-${version}-riscv64.${ext}'
+        run: scripts/snap-riscv64/build.sh --publish always
         env:
-          EW_SNAP_BASE: core24
           GH_TOKEN: '${{ secrets.GH_TOKEN }}'
           SNAPCRAFT_STORE_CREDENTIALS: '${{ secrets.SNAPCRAFT_TOKEN }}'

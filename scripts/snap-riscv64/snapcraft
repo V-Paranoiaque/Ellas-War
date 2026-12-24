@@ -5,7 +5,7 @@
 # container through QEMU (binfmt_misc, see docker/setup-qemu-action).
 # Every other command (expand-extensions, upload...) goes to the real snapcraft.
 #
-# Used by .github/workflows/workflow-release-linux-riscv64.yml
+# Used by ./build.sh
 # Env: DOCKER (docker or podman)
 set -eu
 
