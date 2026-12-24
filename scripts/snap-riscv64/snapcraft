@@ -1,0 +1,27 @@
+#!/bin/sh
+# Stand-in for snapcraft, put first in PATH to build the riscv64 snap:
+# GitHub has no riscv64 runner and LXD only runs containers of the host
+# architecture, so `snapcraft pack` runs instead in a riscv64 Ubuntu 24.04
+# container through QEMU (binfmt_misc, see docker/setup-qemu-action).
+# Every other command (expand-extensions, upload...) goes to the real snapcraft.
+#
+# Used by ./build.sh
+# Env: DOCKER (docker or podman)
+set -eu
+
+here=$(cd "$(dirname "$0")" && pwd)
+
+if [ "${1:-}" != pack ]; then
+    PATH=$(printf '%s' "$PATH" | tr ':' '\n' | grep -vxF "$here" | paste -sd: -)
+    export PATH
+    exec snapcraft "$@"
+fi
+
+# electron-builder runs `snapcraft pack --use-lxd` in the generated project
+# and takes the .snap found there
+exec "${DOCKER:-docker}" run --rm --platform linux/riscv64 \
+    -v "$PWD:/project:z" \
+    -v "$here/build-in-container.sh:/build-in-container.sh:ro,z" \
+    -w /project \
+    docker.io/library/ubuntu:24.04 \
+    sh /build-in-container.sh

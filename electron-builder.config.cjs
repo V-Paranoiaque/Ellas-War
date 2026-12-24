@@ -53,7 +53,8 @@ module.exports = {
     },
   },
   // Snap name comes from electron/package.json ("ellaswar", as on snapcraft.io)
-  // EW_SNAP_BASE=core24 builds with snapcraft in LXD (x64, arm64), otherwise
+  // EW_SNAP_BASE=core24 builds with snapcraft in LXD (x64, arm64) or in a
+  // riscv64 container (see scripts/snap-riscv64/snapcraft), otherwise
   // core22 with electron-builder's prebuilt template (armv7l)
   snapcraft: {
     base: snapBase,

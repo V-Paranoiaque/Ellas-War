@@ -1,8 +1,21 @@
 name: Build Dev
 
-on: push
+on:
+  push:
+  # Every architecture on any branch, without publishing outside master
+  workflow_dispatch:
+
+# A new push replaces the running build of its branch. On master the running
+# build finishes, so that a publication is never cut in the middle
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+permissions:
+  contents: read
 
 jobs:
+  #www/ is the same for every architecture: built once
   main:
     name: "Build the EW project"
     runs-on: ubuntu-latest
@@ -12,49 +25,92 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      
-      - name: Cache node modules
-        uses: actions/cache@v6
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-build
-      
+          cache: npm
+
       - name: Install dependencies
         run: |
           sudo apt update -qq
           sudo apt install -y -qq webp
-          npm install
-  
+          npm ci
+
       - name: Build the project
         run: |
           make images
           npm run mbuild
+
+      - name: Share www with the snap jobs
+        uses: actions/upload-artifact@v7
+        with:
+          name: www
+          path: www
+          retention-days: 1
+          if-no-files-found: error
+
+  #Branches only check the x64 snap, master publishes all of them on edge
+  snap:
+    name: "Snap ${{ matrix.arch }}"
+    needs: main
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
+    strategy:
+      # An architecture that fails doesn't block the others
+      fail-fast: false
+      matrix:
+        arch: ${{ fromJSON((github.ref == 'refs/heads/master' || github.event_name == 'workflow_dispatch') && '["x64", "arm64", "armv7l", "riscv64"]' || '["x64"]') }}
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Get www
+        uses: actions/download-artifact@v8
+        with:
+          name: www
+          path: www
+
+      - name: Install dependencies
+        run: npm ci
 
       - name: Install Snapcraft
         uses: samuelmeuli/action-snapcraft@v3
 
       # The core24 snap is built by snapcraft inside an LXD container
       - name: Setup LXD
+        if: matrix.arch == 'x64' || matrix.arch == 'arm64'
         uses: canonical/setup-lxd@v1
         with:
           channel: latest/stable
 
-      - name: Build snap package
-        run: |
-          npm run electron:build -- --linux snap --x64 --publish never
+      - name: Build snap package (x64, arm64)
+        if: matrix.arch == 'x64' || matrix.arch == 'arm64'
+        run: npm run electron:build -- --linux snap --${{ matrix.arch }} --publish never
         env:
           EW_SNAP_BASE: core24
 
-      - name: Publish Snap
+      # Same Electron and snap base as workflow-release-linux-armhf.yml
+      - name: Build snap package (armv7l)
+        if: matrix.arch == 'armv7l'
         run: |
-          FILE=$(ls dist/electron/*.snap)
-          for i in $FILE
-          do
-            snapcraft upload --release=edge $i
-          done
+          npm install --no-save electron@43
+          npm run electron:build -- --linux snap --armv7l --publish never
+        env:
+          SNAPCRAFT_BUILD_ENVIRONMENT: host
+
+      # The riscv64 snap is built in a container (scripts/snap-riscv64)
+      - name: Set up QEMU
+        if: matrix.arch == 'riscv64'
+        uses: docker/setup-qemu-action@v4
+        with:
+          platforms: riscv64
+
+      - name: Build snap package (riscv64)
+        if: matrix.arch == 'riscv64'
+        run: scripts/snap-riscv64/build.sh --publish never
+
+      - name: Publish Snap
+        if: github.ref == 'refs/heads/master'
+        run: snapcraft upload --release=edge dist/electron/*.snap
         env:
           SNAPCRAFT_STORE_CREDENTIALS: '${{ secrets.snapcraft_token_edge }}'
-        if: ${{ github.ref == 'refs/heads/master' }}
-  
