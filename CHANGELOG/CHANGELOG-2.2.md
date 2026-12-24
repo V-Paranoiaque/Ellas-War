@@ -8,3 +8,13 @@
 * Fix alliance and player profile when no image
 * Update public pages text for SEO
 * Start SailfishOS support
+
+# 2.2.2
+* Add pages to archives
+* Add riscv64 snap
+* Code optimization
+* Fix account reset when blocked
+* Fix lightning cost calculation
+* Fix multiple oage refresh
+* Fix spying from the diamond page
+* Improve SEO
