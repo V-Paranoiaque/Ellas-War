@@ -21,7 +21,6 @@ import { MainLeftSubComponent } from '../main/main-left.sub-component';
 import { MainRightSubComponent } from '../main/main-right.sub-component';
 import { QuestsAltarsMenuSubComponent } from '../quests/quests-altars-menu.sub-component';
 import { QuestsLevelMenuSubComponent } from '../quests/quests-level-menu.sub-component';
-import { QuestsMissionsSubComponent } from '../quests/quests-missions.sub-component';
 
 @Component({
   templateUrl: './games.component.html',
@@ -33,7 +32,6 @@ import { QuestsMissionsSubComponent } from '../quests/quests-missions.sub-compon
     MainRightSubComponent,
     QuestsAltarsMenuSubComponent,
     QuestsLevelMenuSubComponent,
-    QuestsMissionsSubComponent,
     TranslateDirective,
     TranslatePipe,
   ],
