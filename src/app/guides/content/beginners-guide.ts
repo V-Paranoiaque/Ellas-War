@@ -2,7 +2,7 @@ import { Guide } from '../guide.model';
 
 export const beginnersGuide: Guide = {
   id: 'beginners-guide',
-  updated: '2026-12-23',
+  updated: '2026-12-25',
   screenshot: 'buildings',
   content: {
     en: {
@@ -70,7 +70,7 @@ export const beginnersGuide: Guide = {
         {
           heading: 'Who can attack you? The field and level rules',
           paragraphs: [
-            'Ellas War has no timed protection shield for new players. What protects you is the attack range, and it is worth understanding early. The attack help lists these rules for classic attacks:',
+            'New cities are protected for 5 days: nobody can attack you, and the end date is shown on the City page. The protection ends at once if you attack another player, so set your defence before you go to war. After that, what protects you is the attack range, and it is worth understanding early. The attack help lists these rules for classic attacks:',
           ],
           items: [
             'You can attack cities that have between 50% and 200% of your <strong>field</strong>. The same rule applies to players looking at you.',
@@ -213,7 +213,7 @@ export const beginnersGuide: Guide = {
           heading:
             'Qui peut vous attaquer ? Les règles du terrain et des niveaux',
           paragraphs: [
-            "Ellàs War n'a pas de bouclier de protection temporaire pour les nouveaux joueurs. Ce qui vous protège, ce sont les règles d'attaque, et mieux vaut les comprendre tôt. L'aide de la page Attaques donne ces règles pour les attaques classiques :",
+            "Les nouvelles cités sont protégées pendant 5 jours : personne ne peut vous attaquer, et la date de fin est affichée sur la page Cité. La protection s'arrête aussitôt si vous attaquez un autre joueur : réglez donc votre défense avant de partir en guerre. Ensuite, ce qui vous protège, ce sont les règles d'attaque, et mieux vaut les comprendre tôt. L'aide de la page Attaques donne ces règles pour les attaques classiques :",
           ],
           items: [
             'Vous ne pouvez attaquer que les joueurs qui ont entre 50 % et 200 % de votre <strong>terrain</strong>. La même règle vaut pour ceux qui vous regardent.',
