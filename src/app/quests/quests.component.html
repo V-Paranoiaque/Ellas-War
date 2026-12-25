@@ -8,21 +8,12 @@
     <div class="row" id="quest-component">
       <div class="col-12 mb-2">
         @if (user.getPropertyNb('level') >= 10) {
-        <div class="card">
-          <div class="d-flex dail-quest-menu">
-            <a href="/quests" [routerLink]="['/quests']" class="btn btn-danger flex-grow-1 design-background" [ngClass]="{
-                  'text-warning': user.getPropertyNb('dquest_validated') > 0,
-                }" title="{{ 'Quests' | translate }}" [translate]="'Quests'"></a>
-            <a href="/altars" [routerLink]="['/altars']" class="btn btn-primary flex-grow-1 design-background"
-              [ngClass]="{
-                  'text-warning': user.getPropertyNb('altar_available') > 0,
-                }" title="{{ 'Altars of the Gods' | translate }}"
-              [translate]="'Altars of the Gods'"></a>
-          </div>
-        </div>
+        <app-quests-altars-menu></app-quests-altars-menu>
         }
-        @if (user.getPropertyNb('level') < 10) { <app-quests-missions></app-quests-missions>
-          }
+        @else {
+        <app-quests-level-menu></app-quests-level-menu>
+        <app-quests-missions></app-quests-missions>
+        }
       </div>
 
       @if (user.getPropertyNb('level') > 0) {

@@ -1,0 +1,16 @@
+<div class="card">
+    <div class="d-flex flex-column flex-sm-row dail-quest-menu">
+        <a href="/quests" [routerLink]="['/quests']" class="btn flex-grow-1 design-background" [ngClass]="{
+            'btn-danger': localPage === 'quests',
+            'btn-primary': localPage !== 'quests',
+            'text-warning': user.getPropertyNb('dquest_validated') > 0,
+        }" title="{{ 'Quests' | translate }}" [translate]="'Quests'"></a>
+        <a href="/games" [routerLink]="['/games']" class="btn flex-grow-1 design-background"
+            [ngClass]="localPage === 'games' ? 'btn-danger' : 'btn-primary'" [translate]="'The games'"></a>
+        <a href="/altars" [routerLink]="['/altars']" class="btn flex-grow-1 design-background" [ngClass]="{
+            'btn-danger': localPage === 'altars',
+            'btn-primary': localPage !== 'altars',
+            'text-warning': user.getPropertyNb('altar_available') > 0,
+        }" title="{{ 'Altars of the Gods' | translate }}" [translate]="'Altars of the Gods'"></a>
+    </div>
+</div>

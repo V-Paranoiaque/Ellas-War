@@ -21,3 +21,4 @@
 
 # 2.2.3
 * Search feature in the player ranking
+* Add daily games: quiz, labyrinth and Strategos
