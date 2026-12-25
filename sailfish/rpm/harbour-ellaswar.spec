@@ -1,7 +1,7 @@
 Name:       harbour-ellaswar
 Summary:    Ellas War, online strategy game in Ancient Greece
 # Set from package.json by scripts/sailfish-sync-version.mjs
-Version:    
+Version:    2.2.2
 Release:    1
 License:    AGPLv3+
 URL:        https://ellaswar.eu
@@ -44,8 +44,10 @@ desktop-file-install --delete-original \
    %{buildroot}%{_datadir}/applications/*.desktop
 
 %files
-%defattr(-,root,root,-)
-%{_bindir}/%{name}
+# Harbour refuses executable data files: do not keep the source modes
+# (some files of src/assets are executable in git)
+%defattr(644,root,root,755)
+%attr(755,root,root) %{_bindir}/%{name}
 %{_datadir}/%{name}
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
