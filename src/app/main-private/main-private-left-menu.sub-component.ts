@@ -64,5 +64,9 @@ export class MainPrivateLeftMenuSubComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.socket.removeListener('msgNewNb');
     this.socket.removeListener('msgRefresh');
+
+    if (this.user.getPropertyNb('mstatus') !== 1) {
+      this.favicon.href = 'assets/favicon-normal.png';
+    }
   }
 }
