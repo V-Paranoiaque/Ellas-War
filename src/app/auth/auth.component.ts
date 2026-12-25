@@ -41,6 +41,8 @@ export class AuthComponent implements OnInit {
 
   public confirmResult: number;
   public provider: string;
+  // Desktop login: Google token waiting for the confirmation of the player
+  public desktopLogin?: { token?: string; state?: string };
 
   googleIcon = googleIcon;
 
@@ -76,14 +78,24 @@ export class AuthComponent implements OnInit {
           const token = fragmentTab.get('id_token');
           const state = fragmentTab.get('state');
 
-          this.socket.emit('mobileGoogle', {
-            token: token,
-            state: state,
-            mobile: environment.mobile,
-            extra: this.user.getExtra(),
-          });
+          // Same length as the tokens of oauth2Server
+          if (state?.length === 32) {
+            this.desktopLogin = { token, state };
+          } else {
+            this.googleLogin(token, state);
+          }
         }
         break;
     }
+  }
+
+  googleLogin(token?: string, state?: string) {
+    this.desktopLogin = undefined;
+    this.socket.emit('mobileGoogle', {
+      token: token,
+      state: state,
+      mobile: environment.mobile,
+      extra: this.user.getExtra(),
+    });
   }
 }
