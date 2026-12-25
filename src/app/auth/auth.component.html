@@ -15,7 +15,14 @@
                   <div [translate]="'Connection using Facebook in progress'"></div>
                 }
                 @case ('google') {
-                  <div [translate]="'Connection using Google in progress'"></div>
+                  @if (desktopLogin) {
+                    <div [translate]="'Did you just start this login from the Ellas War application? Otherwise close this page, somebody is trying to access your account.'"></div>
+                    <br />
+                    <button class="btn btn-primary" (click)="googleLogin(desktopLogin.token, desktopLogin.state)"
+                      [translate]="'Yes, log in the application'"></button>
+                  } @else {
+                    <div [translate]="'Connection using Google in progress'"></div>
+                  }
                 }
                 @default {
                   <div>

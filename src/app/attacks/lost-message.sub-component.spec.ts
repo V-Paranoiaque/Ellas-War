@@ -36,4 +36,14 @@ describe('LostMessageSubComponent', () => {
     fixture.detectChanges();
     expect(app).toBeTruthy();
   });
+
+  it('does not count lost units with a zero quantity', () => {
+    const fixture = TestBed.createComponent(LostMessageSubComponent);
+    const app = fixture.componentInstance;
+    app.info = {
+      lost_unit: { hoplite: 0, spearman: '3' },
+    } as unknown as typeof app.info;
+
+    expect(app.getLostUnitsNb()).toEqual(1);
+  });
 });

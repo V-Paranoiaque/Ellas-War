@@ -130,7 +130,7 @@ export class AgoraComponent implements OnInit, OnDestroy {
     this.socket.on('tradeListReload', () => {
       this.agoraComponentChangeDetectorRef.markForCheck();
       this.selectRes(this.currentRes);
-      this.socket.removeListener('tradeMyList');
+      this.socket.emit('tradeMyList');
     });
     this.socket.on('tradeMyList', data => {
       this.agoraComponentChangeDetectorRef.markForCheck();
@@ -150,6 +150,7 @@ export class AgoraComponent implements OnInit, OnDestroy {
     this.socket.removeListener('tradeList');
     this.socket.removeListener('tradeMyList');
     this.socket.removeListener('tradeListReload');
+    this.socket.removeListener('tradeMyListReload');
     this.socket.removeListener('tradeSell');
   }
 

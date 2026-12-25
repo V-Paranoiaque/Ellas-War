@@ -1,7 +1,7 @@
 Name:       harbour-ellaswar
 Summary:    Ellas War, online strategy game in Ancient Greece
 # Set from package.json by scripts/sailfish-sync-version.mjs
-Version:    2.2.0
+Version:    
 Release:    1
 License:    AGPLv3+
 URL:        https://ellaswar.eu

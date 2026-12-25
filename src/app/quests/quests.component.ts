@@ -23,6 +23,8 @@ import { QuestsDailySubComponent } from './quests-daily.sub-component';
 import { QuestsInfoPopupSubComponent } from './quests-info-popup.sub-component';
 import { QuestsMissionsInfoPopupSubComponent } from './quests-missions-info-popup.sub-component';
 import { QuestsMissionsSubComponent } from './quests-missions.sub-component';
+import { QuestsAltarsMenuSubComponent } from './quests-altars-menu.sub-component';
+import { QuestsLevelMenuSubComponent } from './quests-level-menu.sub-component';
 
 import questionCircle from '@iconify/icons-fa6-regular/circle-question';
 import treasureChest from '@iconify-icons/mdi/treasure-chest';
@@ -39,6 +41,8 @@ import treasureChest from '@iconify-icons/mdi/treasure-chest';
     QuestsInfoPopupSubComponent,
     QuestsMissionsInfoPopupSubComponent,
     QuestsMissionsSubComponent,
+    QuestsAltarsMenuSubComponent,
+    QuestsLevelMenuSubComponent,
     RouterModule,
     TranslateDirective,
     TranslatePipe,

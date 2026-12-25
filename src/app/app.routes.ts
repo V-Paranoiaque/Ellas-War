@@ -39,6 +39,7 @@ import { AttacksWarComponent } from './attacks/attacks-war.component';
 import { CityComponent } from './city/city.component';
 import { DetailsComponent } from './details/details.component';
 import { DiplomacyComponent } from './diplomacy/diplomacy.component';
+import { GamesComponent } from './games/games.component';
 import { MessagesComponent } from './messages/messages.component';
 import { MintsComponent } from './mints/mints.component';
 import { OptionsComponent } from './options/options.component';
@@ -117,6 +118,16 @@ export const routes: Routes = [
   { path: 'discoverthegame/:page', component: DiscoverthegameComponent },
   { path: 'fewwords', component: FewwordsComponent },
   { path: 'free-game', component: FreeGameComponent },
+  {
+    path: 'guides',
+    loadComponent: () =>
+      import('./guides/guides.component').then(m => m.GuidesComponent),
+  },
+  {
+    path: 'guides/:slug',
+    loadComponent: () =>
+      import('./guides/guides.component').then(m => m.GuidesComponent),
+  },
   { path: 'help', component: HelpComponent },
   { path: 'honor', component: HonorComponent },
   { path: 'honor/:id', component: HonorComponent },
@@ -156,6 +167,7 @@ export const routes: Routes = [
   { path: 'city', component: CityComponent },
   { path: 'details', component: DetailsComponent },
   { path: 'diplomacy', component: DiplomacyComponent },
+  { path: 'games', component: GamesComponent },
   { path: 'messages', component: MessagesComponent },
   { path: 'mints', component: MintsComponent },
   { path: 'options', component: OptionsComponent },

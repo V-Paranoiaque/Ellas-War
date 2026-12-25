@@ -1,0 +1,53 @@
+name: Workflow Linux riscv64
+
+on:
+  workflow_call:
+    inputs:
+      node:
+        required: true
+        type: string
+
+jobs:
+  #riscv64 Arch (snap only)
+  package-riscv64:
+    name: "Build riscv64 packages"
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ inputs.node }}
+
+      - name: Cache node modules
+        uses: actions/cache@v6
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-build
+
+      - name: Cache www directory
+        uses: actions/cache@v6
+        with:
+          path: ~/work/Ellas-War/Ellas-War/www
+          key: www-${{ github.run_id }}
+
+      # Uploads the snap (snapcraft upload runs on the runner)
+      - name: Install Snapcraft
+        uses: samuelmeuli/action-snapcraft@v3
+
+      # The snap is built in a riscv64 container (scripts/snap-riscv64)
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+        with:
+          platforms: riscv64
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build packages
+        run: scripts/snap-riscv64/build.sh --publish always
+        env:
+          GH_TOKEN: '${{ secrets.GH_TOKEN }}'
+          SNAPCRAFT_STORE_CREDENTIALS: '${{ secrets.SNAPCRAFT_TOKEN }}'

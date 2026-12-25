@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { SocketComponent as Socket } from '../../services/socketio.service';
-import { Title } from '@angular/platform-browser';
+import { Title, Meta } from '@angular/platform-browser';
 import { ToolsComponent as Tools } from '../../services/tools.service';
 import { Subscription } from 'rxjs';
 import {
@@ -57,6 +57,7 @@ export class RankingalliancesComponent implements OnInit, OnDestroy {
   user = inject(User);
   private readonly socket = inject(Socket);
   private readonly titleService = inject(Title);
+  private readonly metaService = inject(Meta);
   translate = inject(TranslateService);
   private readonly destroyRef = inject(DestroyRef);
   readonly currentLocale = inject(LocaleService).currentLocale;
@@ -78,6 +79,7 @@ export class RankingalliancesComponent implements OnInit, OnDestroy {
   public rankingPage = signal(1);
 
   private subTitle: Subscription;
+  private subDesc: Subscription;
 
   parseInt = Number.parseInt;
   Tools = Tools;
@@ -87,9 +89,15 @@ export class RankingalliancesComponent implements OnInit, OnDestroy {
 
   constructor() {
     this.subTitle = new Subscription();
+    this.subDesc = new Subscription();
   }
 
   ngOnInit() {
+    this.subDesc = Tools.setDescription(
+      this.translate,
+      this.metaService,
+      'Alliance ranking of Ellas War: compare the members, victories and defeats of the alliances in this free strategy game in ancient Greece.'
+    );
     this.route.paramMap.subscribe(params => {
       this.rankingalliancesComponentChangeDetectorRef.markForCheck();
       const page = params.get('id');
@@ -120,6 +128,7 @@ export class RankingalliancesComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.socket.removeListener('rankingAlliancesRefresh');
     this.subTitle.unsubscribe();
+    this.subDesc.unsubscribe();
   }
 
   getPage() {

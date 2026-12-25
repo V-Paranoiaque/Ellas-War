@@ -172,6 +172,7 @@ export class AttacksSeabattlesComponent
     this.socket.removeListener('sbGet');
     this.socket.removeListener('sbGetCase');
     this.socket.removeListener('sbRefresh');
+    this.socket.removeListener('sbCaseRefresh');
     this.socket.removeListener('sbRankingRefresh');
   }
 

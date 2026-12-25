@@ -43,7 +43,7 @@ export class TeamComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.sub = this.translate
-      .get("The Ellas War's team")
+      .get('The Ellas War team')
       .subscribe((res: string) => {
         this.teamComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);

@@ -1,3 +1,7 @@
+#home-home h1 {
+  color: white;
+}
+
 .navbar-menu {
   z-index: 1030;
   padding: 0;
@@ -8,7 +12,7 @@
 .navbar-dark .navbar-nav .nav-link.active,
 .navbar-dark .navbar-brand,
 .navbar-dark .navbar-nav .nav-link,
-.navbar-dark .navbar-nav .nav-link:focus, 
+.navbar-dark .navbar-nav .nav-link:focus,
 nav .nav-link {
   color: white;
 }
@@ -131,6 +135,7 @@ nav .nav-link:hover {
     padding-bottom: 55px;
   }
 }
+
 @media (max-width: 767px) {
   #frame-bottom nav {
     padding-bottom: 20px;
@@ -141,7 +146,7 @@ nav .nav-link:hover {
   text-decoration: none;
   padding: 10px;
   margin: 5px;
-  border: 1px solid rgba(253, 247, 221,0.1);
+  border: 1px solid rgba(253, 247, 221, 0.1);
   justify-content: center;
   align-items: center;
   text-align: center;

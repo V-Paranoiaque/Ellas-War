@@ -28,4 +28,12 @@ describe('AdminHistoryComponent', () => {
     fixture.detectChanges();
     expect(app).toBeTruthy();
   });
+
+  it('does not throw on malformed history data', () => {
+    const fixture = TestBed.createComponent(AdminHistoryComponent);
+    const app = fixture.componentInstance;
+
+    expect(app.parseData('{bad json').player_id).toEqual(0);
+    expect(app.parseData('{"player_id":4}').player_id).toEqual(4);
+  });
 });

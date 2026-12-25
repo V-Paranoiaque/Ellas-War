@@ -21,13 +21,13 @@ import { registerLocaleData } from '@angular/common';
 import { Subscription } from 'rxjs';
 import localeFr from '@angular/common/locales/fr';
 import { PlatformService } from '../services/platform.service';
+import { SeoService } from '../services/seo.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   templateUrl: './app.html',
   imports: [RouterModule],
-  providers: [TranslateService],
 })
 export class AppComponent implements OnInit, OnDestroy {
   private readonly appComponentChangeDetectorRef = inject(ChangeDetectorRef);
@@ -43,6 +43,7 @@ export class AppComponent implements OnInit, OnDestroy {
   title = 'Ellas War';
 
   public cssUrl: SafeResourceUrl;
+  private cssStyle: string;
   public cssPlatform: SafeResourceUrl;
   private readonly cssBase: string;
   private readonly sub: Subscription;
@@ -54,7 +55,8 @@ export class AppComponent implements OnInit, OnDestroy {
     translate.setFallbackLang(environment.language.default);
 
     this.cssBase = './assets/styles/';
-    this.cssUrl = this.setUrl(this.setStyle());
+    this.cssStyle = this.setStyle();
+    this.cssUrl = this.setUrl(this.cssStyle);
     this.cssPlatform = this.setUrl(
       this.cssBase + this.platform.getPlatformCss()
     );
@@ -63,11 +65,13 @@ export class AppComponent implements OnInit, OnDestroy {
       this.oauthInit();
     }
 
+    inject(SeoService).init();
+
     this.sub = this.socket.onChange.subscribe({
       next: (event: { action: string; username: string }) => {
         this.appComponentChangeDetectorRef.markForCheck();
         if (event.action == 'appReload') {
-          this.ngOnDestroy();
+          // ngOnInit opens a new socket: the old one is closed with its listeners
           this.ngOnInit();
         }
       },
@@ -117,10 +121,14 @@ export class AppComponent implements OnInit, OnDestroy {
         this.user.setUser(data);
 
         const newStyle = this.setStyle();
-        if (this.cssUrl != newStyle) {
-          this.cssUrl = this.setUrl(this.setStyle());
+        if (this.cssStyle !== newStyle) {
+          this.cssStyle = newStyle;
+          this.cssUrl = this.setUrl(newStyle);
         }
-        this.translate.use(this.user.getProperty('language') as string);
+        const language = this.user.getProperty('language') as string;
+        if (language) {
+          this.translate.use(language);
+        }
 
         if (oldStatus !== this.user.getPropertyNb('mstatus')) {
           //For component to reload after login
@@ -135,8 +143,9 @@ export class AppComponent implements OnInit, OnDestroy {
         this.user.setUser(data);
       }
       const newStyle = this.setStyle();
-      if (this.cssUrl != newStyle) {
-        this.cssUrl = this.setUrl(this.setStyle());
+      if (this.cssStyle !== newStyle) {
+        this.cssStyle = newStyle;
+        this.cssUrl = this.setUrl(newStyle);
       }
     });
     this.socket.on('userRefresh', () => {
@@ -160,10 +169,10 @@ export class AppComponent implements OnInit, OnDestroy {
     });
 
     //oauth
-    this.socket.on('connectionToken', (data: { token: string }) => {
+    this.socket.on('connectionToken', (data?: { token: string }) => {
       this.appComponentChangeDetectorRef.markForCheck();
       localStorage.removeItem('token');
-      if (data.token) {
+      if (data?.token) {
         const token = data.token;
         this.socket.emit('ewAuth', { token: token });
         localStorage.setItem('token', token);
@@ -191,19 +200,15 @@ export class AppComponent implements OnInit, OnDestroy {
       this.appComponentChangeDetectorRef.markForCheck();
       window.self.close();
     });
-
-    this.socket.on('redirect', () => {
-      this.appComponentChangeDetectorRef.markForCheck();
-      void this.router.navigate(['/']);
-    });
   }
 
   ngOnDestroy() {
     this.socket.removeListener('ewAuth');
     this.socket.removeListener('user');
     this.socket.removeListener('ress');
+    this.socket.removeListener('userRefresh');
     this.socket.removeListener('config');
-    this.socket.removeListener('connectionFB');
+    this.socket.removeListener('connectionToken');
     this.socket.removeListener('oauth2Server');
     this.socket.removeListener('oauth2Close');
     this.socket.removeListener('redirect');

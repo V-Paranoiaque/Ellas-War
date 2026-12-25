@@ -74,12 +74,7 @@ export class AdminHistoryComponent implements OnInit, OnDestroy {
             username: h.username,
             type: h.admin_history_type,
             time: h.admin_history_time,
-            data: JSON.parse(h.admin_history_data) as {
-              player_id: number;
-              player_username: string;
-              searchType: string;
-              research: string;
-            },
+            data: this.parseData(h.admin_history_data),
           });
         }
       }
@@ -88,5 +83,24 @@ export class AdminHistoryComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.socket.removeListener('adminUserHistoryList');
+  }
+
+  //One malformed row must not break the whole list
+  parseData(data: string) {
+    try {
+      return (JSON.parse(data) ?? {}) as {
+        player_id: number;
+        player_username: string;
+        searchType: string;
+        research: string;
+      };
+    } catch {
+      return {
+        player_id: 0,
+        player_username: '',
+        searchType: '',
+        research: '',
+      };
+    }
   }
 }

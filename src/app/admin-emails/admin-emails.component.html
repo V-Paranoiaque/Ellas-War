@@ -31,7 +31,7 @@
                     <td>{{ p.ip_addr }}</td>
                     <td>
                       {{
-                        p.modification_date * 1000 | date: 'dd/MM/YYYY, HH:mm'
+                        p.modification_date * 1000 | date: 'dd/MM/yyyy, HH:mm'
                       }}
                     </td>
                   </tr>
@@ -39,7 +39,7 @@
               </tbody>
             </table>
 
-            @if (adminemailsPage > 1) {
+            @if (adminemailsMax > 1) {
               <div class="input-group">
                 <span
                   class="input-group-text"

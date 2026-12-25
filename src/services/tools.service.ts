@@ -250,6 +250,7 @@ export class ToolsComponent {
     return translate.get(text).subscribe((res: string) => {
       metaService.removeTag('name=description');
       metaService.addTag({ name: 'description', content: res });
+      metaService.updateTag({ property: 'og:description', content: res });
     });
   }
 

@@ -111,10 +111,6 @@ export class LostMessageSubComponent {
     return list;
   }
   getLostUnitsNb() {
-    if (this.info.lost_unit) {
-      return Object.keys(this.info.lost_unit).length;
-    } else {
-      return 0;
-    }
+    return this.getLostUnits().length;
   }
 }

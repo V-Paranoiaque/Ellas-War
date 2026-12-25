@@ -104,7 +104,7 @@ export class ConnectedplayersComponent implements OnInit, OnDestroy {
         );
       });
     this.subTitle = this.translate
-      .get('Connected players on the Ancient Greece')
+      .get('Players connected in ancient Greece')
       .subscribe((res: string) => {
         this.connectedplayersComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);

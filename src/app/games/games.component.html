@@ -1,0 +1,155 @@
+<app-main-left></app-main-left>
+
+<main class="mt-1 mb-4">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 mb-2">
+        @if (user.getPropertyNb('level') >= 10) {
+        <app-quests-altars-menu></app-quests-altars-menu>
+        }
+        @else {
+        <app-quests-level-menu></app-quests-level-menu>
+        }
+      </div>
+
+      <div class="col-12 mb-2">
+        <div class="card">
+          <div class="card-body text-center">
+            <h2 class="fw-bold fs-3" [translate]="'The games'"></h2>
+            <div [translate]="'Each game can be played once a day. Your reward is paid as soon as you validate.'"></div>
+          </div>
+        </div>
+      </div>
+
+      @if (games) {
+      <!-- Oracle's Quiz -->
+      <div class="col-12 mb-2">
+        <div class="card">
+          <div class="card-header fw-bold" [translate]="'Oracle\'s Quiz'"></div>
+          <div class="card-body" id="game-quiz">
+            @if (getResult(QUIZ); as result) {
+            <ng-container *ngTemplateOutlet="resultTemplate; context: { $implicit: result.reward }"></ng-container>
+            } @else {
+            <p
+              [translate]="'Answer the questions of the Oracle about Greek mythology. Each correct answer is rewarded.'">
+            </p>
+            @for (item of games.quiz; track $index; let i = $index) {
+            <div class="mb-3">
+              <div class="fw-bold">{{ item.question }}</div>
+              @for (choice of item.choices; track $index; let j = $index) {
+              <button type="button" class="btn btn-sm me-1 mt-1"
+                [ngClass]="quiz[i] === j ? 'btn-primary' : 'btn-outline-primary'" [attr.aria-pressed]="quiz[i] === j"
+                (click)="quiz[i] = j">{{ choice }}</button>
+              }
+            </div>
+            }
+            <button type="button" class="btn btn-primary" [disabled]="!quizReady()" (click)="play(QUIZ, quiz)"
+              [translate]="'Validate'"></button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Minotaur's Labyrinth -->
+      <div class="col-12 mb-2">
+        <div class="card">
+          <div class="card-header fw-bold" [translate]="'Minotaur\'s Labyrinth'"></div>
+          <div class="card-body text-center" id="game-labyrinth">
+            @if (getResult(LABYRINTH); as result) {
+            <ng-container *ngTemplateOutlet="resultTemplate; context: { $implicit: result.reward }"></ng-container>
+            } @else {
+            <p [translate]="'Reach the green exit in the fewest moves: the shorter your path, the bigger your reward.'">
+            </p>
+            <div class="labyrinth">
+              @for (line of games.labyrinth; track $index; let y = $index) {
+              <div class="d-flex">
+                @for (cell of line; track $index; let x = $index) {
+                <div class="cell" [ngClass]="{
+                      wall: cell === '#',
+                      exit: isExit(y, x),
+                      player: position.y === y && position.x === x,
+                    }"></div>
+                }
+              </div>
+              }
+            </div>
+            <div class="mt-2">{{ 'Moves: { value }' | translate: { value: path.length } }}</div>
+            <div class="mt-2">
+              @for (move of moves; track move.label) {
+              <button type="button" class="btn btn-secondary me-1" (click)="labyrinthMove($index)"
+                [attr.aria-label]="move.name | translate">{{ move.label }}</button>
+              }
+            </div>
+            <div class="mt-2">
+              <button type="button" class="btn btn-secondary me-1" (click)="labyrinthReset()"
+                [translate]="'Reset'"></button>
+              <button type="button" class="btn btn-primary" [disabled]="!isExit(position.y, position.x)"
+                (click)="play(LABYRINTH, path)" [translate]="'Validate'"></button>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Strategos -->
+      <div class="col-12 mb-2">
+        <div class="card">
+          <div class="card-header fw-bold" [translate]="'Strategos'"></div>
+          <div class="card-body text-center" id="game-strategos">
+            @if (getResult(STRATEGOS); as result) {
+            <ng-container *ngTemplateOutlet="resultTemplate; context: { $implicit: result.reward }"></ng-container>
+            } @else {
+            <p
+              [translate]="'Choose the order of your units to defeat the enemy army. The units of your city are not used.'">
+            </p>
+            <p
+              [translate]="'The first units of both armies fight until one falls, then the next one comes. A unit has 3 health points and keeps its wounds. Each round, both units remove 1 point, or 2 with the advantage.'">
+            </p>
+            <p
+              [translate]="'Hoplites have the advantage over hippeis, hippeis over long bow archery and long bow archery over hoplites.'">
+            </p>
+            <div class="fw-bold" [translate]="'Enemy army'"></div>
+            @for (unit of games.strategos.enemies; track $index) {
+            <app-ew-icon name="{{ unit }}" class="game-unit"></app-ew-icon>
+            }
+            <div class="fw-bold mt-2" [translate]="'Your order'"></div>
+            @for (i of order; track i) {
+            <app-ew-icon name="{{ games.strategos.units[i] }}" class="game-unit"></app-ew-icon>
+            }
+            <div class="fw-bold mt-2" [translate]="'Available units'"></div>
+            @for (unit of games.strategos.units; track $index; let i = $index) {
+            @if (!order.includes(i)) {
+            <button type="button" class="btn btn-light p-1 me-1" (click)="order.push(i)"
+              [attr.aria-label]="Tools.getName(unit) | translate">
+              <app-ew-icon name="{{ unit }}" class="game-unit"></app-ew-icon>
+            </button>
+            }
+            }
+            <div class="mt-2">
+              <button type="button" class="btn btn-secondary me-1" (click)="order = []" [translate]="'Reset'"></button>
+              <button type="button" class="btn btn-primary" [disabled]="order.length < games.strategos.units.length"
+                (click)="play(STRATEGOS, order)" [translate]="'Validate'"></button>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+  </div>
+</main>
+
+<ng-template #resultTemplate let-reward>
+  <div class="text-center">
+    @if (reward > 0) {
+    <strong [translate]="'Reward:'"></strong>&nbsp;
+    <span>{{ reward | number: '' : currentLocale() }}</span>&nbsp;
+    <app-ew-icon name="drachma" class="small-resource"></app-ew-icon>
+    } @else {
+    <strong [translate]="'Defeat'"></strong>
+    }
+    <div [translate]="'Come back tomorrow for a new game.'"></div>
+  </div>
+</ng-template>
+
+<app-main-right></app-main-right>

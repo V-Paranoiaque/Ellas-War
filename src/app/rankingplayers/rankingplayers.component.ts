@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { SocketComponent as Socket } from '../../services/socketio.service';
-import { Title } from '@angular/platform-browser';
+import { Title, Meta } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import {
   TranslateDirective,
@@ -32,6 +32,7 @@ import { RankingplayersHelpPopupSubComponent } from './rankingplayers-help-popup
 import { UserProfileSubComponent } from '../main/main-user-profile.sub-component';
 
 import questionCircle from '@iconify/icons-fa6-regular/circle-question';
+import search from '@iconify/icons-fa6-solid/magnifying-glass';
 import sortUP from '@iconify/icons-fa6-solid/sort-up';
 
 interface RankingLine {
@@ -71,26 +72,36 @@ export class RankingplayersComponent implements OnInit, OnDestroy {
   translate = inject(TranslateService);
   readonly currentLocale = inject(LocaleService).currentLocale;
   private readonly titleService = inject(Title);
+  private readonly metaService = inject(Meta);
   private readonly destroyRef = inject(DestroyRef);
 
   public rankingList = signal<RankingLine[]>([]);
   public rankingMax = signal(1);
   public rankingOrder = signal('level');
   public rankingPage = signal(1);
+  public rankingSearch = signal('');
 
   private subTitle: Subscription;
+  private subDesc: Subscription;
 
   parseInt = Number.parseInt;
   Tools = Tools;
 
   questionCircle = questionCircle;
+  search = search;
   sortUP = sortUP;
 
   constructor() {
     this.subTitle = new Subscription();
+    this.subDesc = new Subscription();
   }
 
   ngOnInit() {
+    this.subDesc = Tools.setDescription(
+      this.translate,
+      this.metaService,
+      'Player ranking of Ellas War, the free strategy game in ancient Greece: compare the level, experience, field and victories of the players.'
+    );
     this.route.paramMap.subscribe(params => {
       this.rankingplayersComponentChangeDetectorRef.markForCheck();
       const page = params.get('id');
@@ -116,6 +127,7 @@ export class RankingplayersComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.subTitle.unsubscribe();
+    this.subDesc.unsubscribe();
   }
 
   getPage() {
@@ -125,7 +137,8 @@ export class RankingplayersComponent implements OnInit, OnDestroy {
       this.rankingPage().toString() +
       '/' +
       this.rankingOrder() +
-      '.json';
+      '.json?search=' +
+      encodeURIComponent(this.rankingSearch().trim());
 
     this.http
       .get(url)
@@ -150,6 +163,11 @@ export class RankingplayersComponent implements OnInit, OnDestroy {
     this.getPage();
   }
 
+  rankingSearchPlayer() {
+    this.rankingPage.set(1);
+    this.getPage();
+  }
+
   rankingPageChange(page: number) {
     if (!page || page < 1) {
       page = 1;
@@ -157,6 +175,13 @@ export class RankingplayersComponent implements OnInit, OnDestroy {
 
     if (page > this.rankingMax()) {
       page = this.rankingMax();
+    }
+
+    // The search is not in the URL, so stay on the current route
+    if (this.rankingSearch()) {
+      this.rankingPage.set(page);
+      this.getPage();
+      return;
     }
 
     if (this.rankingOrder() && this.rankingOrder() != 'level') {

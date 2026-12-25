@@ -58,7 +58,7 @@ export class FreeGameComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.sub = this.translate
-      .get('How Ellas War is funded - favors and open-source apps')
+      .get('Free strategy game: how Ellas War is funded')
       .subscribe((res: string) => {
         this.freeGameComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);
@@ -66,7 +66,7 @@ export class FreeGameComponent implements OnInit, OnDestroy {
     this.subDesc = Tools.setDescription(
       this.translate,
       this.metaService,
-      'Discover how Ellas War is funded by its players through favors, how favors work in the game, and where to find its open-source website and apps.'
+      'Ellas War is a free strategy game funded by its players: what favors are, how to get them without paying, and where to find its open-source code.'
     );
   }
 

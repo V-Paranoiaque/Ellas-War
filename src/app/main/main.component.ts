@@ -53,13 +53,14 @@ export class MainComponent implements OnInit, OnDestroy {
 
   public localVersion: number;
   public remoteVersion: number;
+  private readonly removePopState: () => void;
 
   constructor() {
     const platformLocation = this.platformLocation;
 
     this.localVersion = environment.version;
     this.remoteVersion = 0;
-    platformLocation.onPopState(() => { this.mainComponentChangeDetectorRef.markForCheck(); return this.closeAll(); });
+    this.removePopState = platformLocation.onPopState(() => { this.mainComponentChangeDetectorRef.markForCheck(); return this.closeAll(); });
   }
 
   ngOnInit() {
@@ -67,6 +68,7 @@ export class MainComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    this.removePopState();
     if (!this.platform.isBrowser()) {
       return;
     }
@@ -127,7 +129,8 @@ export class MainComponent implements OnInit, OnDestroy {
             console.log(e);
           }
 
-          if (this.displayServerModal()) {
+          //Keep checking until the game is reachable again
+          if (this.displayServerModal() || this.displayMaintenanceModal()) {
             setTimeout(() => {
               this.mainComponentChangeDetectorRef.markForCheck();
               this.getApi();

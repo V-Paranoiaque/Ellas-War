@@ -49,7 +49,7 @@
                     value="" type="text" [(ngModel)]="player2" />
 
                   <label for="sort" [translate]="'Sort by'"></label>
-                  <select name="sort" id="sort" class="form-select">
+                  <select name="sort" id="sort" class="form-select" [(ngModel)]="sort">
                     <option value="depositDate" [translate]="'Deposit date'"></option>
                     <option selected="selected" value="purchaseDate" [translate]="'Purchase date'"></option>
                   </select>

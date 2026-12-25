@@ -28,4 +28,19 @@ describe('RankingplayersComponent', () => {
     fixture.detectChanges();
     expect(app).toBeTruthy();
   });
+
+  it('should search from the first page', () => {
+    const app = TestBed.createComponent(RankingplayersComponent).componentInstance;
+    const getPage = jest.spyOn(app, 'getPage').mockImplementation();
+
+    app.rankingPage.set(3);
+    app.rankingSearch.set('test');
+    app.rankingSearchPlayer();
+    expect(app.rankingPage()).toBe(1);
+
+    app.rankingMax.set(2);
+    app.rankingPageChange(2);
+    expect(app.rankingPage()).toBe(2);
+    expect(getPage).toHaveBeenCalledTimes(2);
+  });
 });

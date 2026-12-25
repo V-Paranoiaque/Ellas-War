@@ -29,6 +29,7 @@ import { ToolsComponent as Tools } from '../../services/tools.service';
 
 import { LocaleService } from '../../services/locale.service';
 import { PlatformService } from '../../services/platform.service';
+import { SeoService } from '../../services/seo.service';
 import { EwIconSubComponent } from '../../services/ew-icon.service';
 import { IcIconComponent } from '../../services/ic-icon.service';
 import { MainLeftSubComponent } from '../main/main-left.sub-component';
@@ -68,6 +69,7 @@ export class MainPublicComponent implements OnInit, OnDestroy {
   private readonly titleService = inject(Title);
   private readonly metaService = inject(Meta);
   private readonly platform = inject(PlatformService);
+  private readonly seo = inject(SeoService);
 
   public localevars = {
     facebook: '',
@@ -114,6 +116,7 @@ export class MainPublicComponent implements OnInit, OnDestroy {
       .subscribe(data => {
         this.mainPublicComponentChangeDetectorRef.markForCheck();
         this.localevars = data as typeof this.localevars;
+        this.setStructuredData();
       });
 
     this.loginForm = this.formBuilder.group({
@@ -132,7 +135,7 @@ export class MainPublicComponent implements OnInit, OnDestroy {
     });
 
     this.subTitle = this.translate
-      .get('Ellas War, free online strategy game')
+      .get('Ellas War - Free strategy game in ancient Greece')
       .subscribe((res: string) => {
         this.mainPublicComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);
@@ -140,7 +143,7 @@ export class MainPublicComponent implements OnInit, OnDestroy {
     this.subDesc = Tools.setDescription(
       this.translate,
       this.metaService,
-      'Build your city in ancient Greece, worship the gods, raise an army and fight other players in Ellas War, an online strategy game played in your browser.'
+      'Ellas War is a free strategy game in ancient Greece, online since 2007. Build your city, worship the gods, raise an army and play in your browser.'
     );
 
     this.socket.on('register', (data: { error: number }) => {
@@ -154,6 +157,24 @@ export class MainPublicComponent implements OnInit, OnDestroy {
     this.subLang.unsubscribe();
     this.subTitle.unsubscribe();
     this.subDesc.unsubscribe();
+  }
+
+  /** Tell search engines what the game is and where its official pages are */
+  setStructuredData() {
+    this.seo.setJsonLd({
+      '@context': 'https://schema.org',
+      '@type': 'VideoGame',
+      name: 'Ellas War',
+      url: this.seo.url('/'),
+      genre: 'Strategy',
+      gamePlatform: ['Web browser', 'Android', 'Windows', 'Linux'],
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      sameAs: [
+        this.localevars.facebook,
+        ...Object.values(this.localevars.store),
+        environment.discord,
+      ].filter(link => link !== ''),
+    });
   }
 
   onSubmit(data: object) {

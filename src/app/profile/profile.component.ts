@@ -100,6 +100,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
     description: '',
     membre_img: this.defaultImg
   });
+  private readonly emptyProfile = this.profile();
   public reported = 0;
 
   private subTitle: Subscription;
@@ -176,6 +177,9 @@ export class ProfileComponent implements OnInit, OnDestroy {
             action: 'addDest',
             username: player.username,
           });
+        } else {
+          //Unknown player: don't keep showing the previous one
+          this.profile.set(this.emptyProfile);
         }
       });
   }

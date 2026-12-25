@@ -1,0 +1,27 @@
+.labyrinth {
+  max-width: 330px;
+  margin: auto;
+}
+
+.labyrinth .cell {
+  flex: 1;
+  aspect-ratio: 1;
+}
+
+.labyrinth .wall {
+  background: #5c4a32;
+}
+
+.labyrinth .exit {
+  background: #449d44;
+}
+
+.labyrinth .player {
+  background: #c9302c;
+  border-radius: 50%;
+}
+
+.game-unit {
+  display: inline-block;
+  width: 50px;
+}

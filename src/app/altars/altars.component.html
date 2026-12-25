@@ -8,21 +8,11 @@
     <div class="row" id="quest-component">
       <div class="col-12 mb-2">
         @if (user.getPropertyNb('level') >= 10) {
-        <div class="card">
-          <div class="d-flex dail-quest-menu">
-            <a href="/quests" [routerLink]="['/quests']" class="btn btn-primary flex-grow-1 design-background"
-              [ngClass]="{
-                  'text-warning': user.getPropertyNb('dquest_validated') > 0,
-                }" data-bs-toggle="modal" data-bs-target="#MsgNew" title="{{ 'Quests' | translate }}" [translate]="'Quests'"></a>
-            <a href="/altars" [routerLink]="['/altars']" class="btn btn-danger flex-grow-1 design-background" [ngClass]="{
-                  'text-warning': user.getPropertyNb('altar_available') > 0,
-                }" data-bs-toggle="modal" data-bs-target="#MsgNew" title="{{ 'Altars of the Gods' | translate }}"
-              [translate]="'Altars of the Gods'"></a>
-          </div>
-        </div>
+        <app-quests-altars-menu></app-quests-altars-menu>
         }
-        @if (user.getPropertyNb('level') < 10) { <app-quests-missions></app-quests-missions>
-          }
+        @else {
+        <app-quests-missions></app-quests-missions>
+        }
       </div>
       @if (user.getPropertyNb('level') > 0) {
       <div class="col-12">
@@ -31,7 +21,9 @@
           <div>
             <div class="card-body">
               <h2 class="text-center fw-bold fs-3 mb-4" [translate]="'Altars of the Gods'"></h2>
-              <p [translate]="'The Altars of the Gods will grant you the ultimate powers of Ellas War. To obtain them you will have to realize a series of quests and pay a large amount of resources.'"></p>
+              <p
+                [translate]="'The Altars of the Gods will grant you the ultimate powers of Ellas War. To obtain them you will have to realize a series of quests and pay a large amount of resources.'">
+              </p>
             </div>
           </div>
           }
@@ -287,7 +279,8 @@
               </div>
               }
               @if (user.getPropertyNb('hestia') >= 5) {
-              <div class="text-danger text-center" [translate]="'You have satisfied Hestia and got +100% space in your homes'"></div>
+              <div class="text-danger text-center"
+                [translate]="'You have satisfied Hestia and got +100% space in your homes'"></div>
               }
             </div>
           </div>
@@ -627,14 +620,17 @@
             }
           </div>
           <div class="card-body">
-            <p [translate]="'Exhume the dark fate of Prometheus and you will be able to engage more mythological units.'"></p>
+            <p
+              [translate]="'Exhume the dark fate of Prometheus and you will be able to engage more mythological units.'">
+            </p>
             @if (user.getPropertyNb('prometheus') < 5) { <div>
               <strong [translate]="'Reward:'"></strong><br />
               <div [translate]="'+20% more Mythological units'"></div>
           </div>
           }
           @if (user.getPropertyNb('prometheus') >= 5) {
-          <div class="text-danger text-center" [translate]="'You have satisfied Prometheus and got +100% of Mythological units'"></div>
+          <div class="text-danger text-center"
+            [translate]="'You have satisfied Prometheus and got +100% of Mythological units'"></div>
           }
         </div>
       </div>
@@ -919,7 +915,8 @@
           </div>
           }
           @if (user.getPropertyNb('divine_units') >= 5) {
-          <div class="text-danger text-center" [translate]="'You have satisfied the Divine units and got 5 new units to serve you'"></div>
+          <div class="text-danger text-center"
+            [translate]="'You have satisfied the Divine units and got 5 new units to serve you'"></div>
           }
         </div>
       </div>

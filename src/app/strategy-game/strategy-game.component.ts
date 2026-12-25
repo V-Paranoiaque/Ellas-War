@@ -45,7 +45,7 @@ export class StrategyGameComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.sub = this.translate
-      .get('Set up your strategy')
+      .get('Strategy in Ellas War: temples, field, army and alliances')
       .subscribe((res: string) => {
         this.strategyGameComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);
@@ -53,7 +53,7 @@ export class StrategyGameComponent implements OnInit, OnDestroy {
     this.subDesc = Tools.setDescription(
       this.translate,
       this.metaService,
-      'Discover the key strategic choices of Ellas War: worship the right gods, vary your field and build the right army to attack or defend your city.'
+      'The strategic choices of Ellas War: 4 temples out of 11, the field that decides who can attack you, your army, your battle order and your alliance.'
     );
   }
 

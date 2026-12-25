@@ -58,7 +58,7 @@ export class FewwordsComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.sub = this.translate
-      .get('A few words about Ellas War')
+      .get('About Ellas War, a strategy game in ancient Greece')
       .subscribe((res: string) => {
         this.fewwordsComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);
@@ -66,7 +66,7 @@ export class FewwordsComponent implements OnInit, OnDestroy {
     this.subDesc = Tools.setDescription(
       this.translate,
       this.metaService,
-      'Learn more about Ellas War, a strategy game set in ancient Greece and online since 2007: its story, its team and its Facebook, Discord and GitHub pages.'
+      'About Ellas War, a free strategy game in ancient Greece online since 2007: its history, its volunteer team and its Facebook, Discord and GitHub pages.'
     );
   }
 

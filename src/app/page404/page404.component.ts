@@ -1,10 +1,7 @@
-import {
-  Component,
-  OnInit,
-  inject,
-} from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { SocketComponent as Socket } from '../../services/socketio.service';
+import { SeoService } from '../../services/seo.service';
 import { TranslateDirective } from '@ngx-translate/core';
 
 import { MainLeftSubComponent } from '../main/main-left.sub-component';
@@ -18,8 +15,12 @@ import { MainRightSubComponent } from '../main/main-right.sub-component';
 export class Page404Component implements OnInit {
   private readonly router = inject(Router);
   private readonly socket = inject(Socket);
+  private readonly seo = inject(SeoService);
 
   ngOnInit() {
+    // Unknown URLs: keep them out of search results
+    this.seo.setNotFound();
+
     if (this.router.url != '/404-test') {
       this.socket.emit('404', this.router.url);
     }

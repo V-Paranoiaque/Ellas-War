@@ -21,6 +21,7 @@ import { IcIconComponent } from '../../services/ic-icon.service';
 import { MainLeftSubComponent } from '../main/main-left.sub-component';
 import { MainRightSubComponent } from '../main/main-right.sub-component';
 import { QuestsIncludeComponent } from '../quests/quests-include.component';
+import { QuestsAltarsMenuSubComponent } from '../quests/quests-altars-menu.sub-component';
 
 import checkIcon from '@iconify/icons-mdi/check';
 import times from '@iconify/icons-fa6-solid/xmark';
@@ -36,6 +37,7 @@ import times from '@iconify/icons-fa6-solid/xmark';
     MainLeftSubComponent,
     MainRightSubComponent,
     QuestsIncludeComponent,
+    QuestsAltarsMenuSubComponent,
     RouterModule,
     TranslateDirective,
     TranslatePipe,

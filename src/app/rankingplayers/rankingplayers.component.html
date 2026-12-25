@@ -16,6 +16,15 @@
               <app-ic-icon role="button" [icon]="questionCircle" class="fs-3" data-bs-toggle="modal"
                 data-bs-target="#RankingplayersHelpPopup"></app-ic-icon>
             </h1>
+            <div class="input-group mb-2">
+              <input type="text" class="form-control" placeholder="{{ 'Username' | translate }}"
+                [(ngModel)]="rankingSearch" (keyup.enter)="rankingSearchPlayer()"
+                attr.aria-label="{{ 'Username' | translate }}" aria-describedby="ranking-search" />
+              <span class="input-group-text" id="ranking-search" (click)="rankingSearchPlayer()" role="button"
+                (keyup.enter)="rankingSearchPlayer()" tabindex="0">
+                <app-ic-icon [icon]="search"></app-ic-icon>
+              </span>
+            </div>
             <table class="table table-striped table-middle align-middle" aria-labelledby="rankingDesc">
               <thead>
                 <tr class="text-center">
@@ -89,6 +98,12 @@
                     }}
                   </td>
                 </tr>
+                } @empty {
+                @if (rankingSearch()) {
+                <tr>
+                  <td colspan="7" class="text-center" [translate]="'No result for your search'"></td>
+                </tr>
+                }
                 }
               </tbody>
             </table>
