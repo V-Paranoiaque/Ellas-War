@@ -29,6 +29,7 @@ To scan the code and export the results to SonarQube, run `npm run sonar`.
 | Web | `npm run wbuild` | web |
 | Mobile & desktop | `npm run mbuild` | www |
 | Sailfish OS | `npm run sailfish:build` | sailfish/www |
+| Ubuntu Touch | `npm run ubuntutouch:build` | ubuntu-touch/www |
 
 ### Supported platforms
 
@@ -41,12 +42,13 @@ To scan the code and export the results to SonarQube, run `npm run sonar`.
 | MacOS | :ballot_box_with_check: | Electron | :white_check_mark: | :x: |
 | Sailfish OS | :ballot_box_with_check: | Qt WebView | :white_check_mark: | :x: |
 | Snap | :white_check_mark: | Electron | :white_check_mark: | :x: |
+| Ubuntu Touch | :ballot_box_with_check: | QtWebEngine | :white_check_mark: | :x: |
 | Web | :white_check_mark: | | :white_check_mark: | :white_check_mark: |
 | Windows | :white_check_mark: | Electron | :white_check_mark: | :x: |
 
 ### Native applications
 
-The Electron and Capacitor applications use the mobile build (`npm run mbuild`, output in `www/`). Sailfish OS has its own build (`npm run sailfish:build`).
+The Electron and Capacitor applications use the mobile build (`npm run mbuild`, output in `www/`). Sailfish OS and Ubuntu Touch have their own builds (`npm run sailfish:build`, `npm run ubuntutouch:build`).
 
 #### Desktop (Electron)
 
@@ -84,6 +86,19 @@ The native app (Silica + Sailfish WebView, for the Harbour store) lives in `sail
 | Package without the SDK (Docker) | `npm run sailfish:build && sailfish/docker-build.sh` |
 
 Packages are written in `sailfish/RPMS/`. Requires the [Sailfish SDK](https://docs.sailfishos.org/Tools/Sailfish_SDK/) (or Docker for `docker-build.sh`).
+
+#### Ubuntu Touch
+
+The native app (QtWebEngine, for the OpenStore) lives in `ubuntu-touch/` and requires Ubuntu Touch 24.04 or newer. It reuses the local server of the Sailfish OS app. See [ubuntu-touch/README.md](ubuntu-touch/README.md) for details.
+
+| Action | Command |
+| ------------- | ------------- |
+| Run on the computer (desktop container) | `npm run ubuntutouch:run` |
+| Run in the Miragem emulator | `DEVICE=miragem npm run ubuntutouch:run` |
+| Run on a phone (USB or SSH) | `DEVICE=usb npm run ubuntutouch:run` or `DEVICE=192.168.1.42 npm run ubuntutouch:run` |
+| Package (arm64, armhf, amd64) | `npm run ubuntutouch:build && cd ubuntu-touch && clickable build --arch arm64` |
+
+Requires [clickable](https://clickable-ut.dev) and Docker.
 
 ### Stores
 - [Google Play Store](https://play.google.com/store/apps/details?id=com.ellaswar.ewnextmobile)

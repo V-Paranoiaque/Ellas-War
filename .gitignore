@@ -65,6 +65,10 @@ Thumbs.db
 /sailfish/RPMS
 /sailfish/build-*/
 
+# Ubuntu Touch app (Angular build and clickable output)
+/ubuntu-touch/www
+/ubuntu-touch/build
+
 # Certs
 *.keystore
 *.cer
