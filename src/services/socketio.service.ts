@@ -95,6 +95,13 @@ export class SocketComponent {
     this.socket.on('connect', () => {
       this.loadUser();
     });
+
+    // Closed by the server (rank, status or password changed): log in again
+    this.socket.on('disconnect', (reason) => {
+      if (reason === 'io server disconnect') {
+        this.socket?.connect();
+      }
+    });
   }
 
   emit(socketName: string, data: number | object | string | null = null) {
