@@ -113,18 +113,43 @@ export class GuidesComponent implements OnInit, OnDestroy {
       '/guides/' + guide.content.fr.slug
     );
     this.seo.setImage(guide.screenshot);
+    const url = this.seo.url('/guides/' + content.slug);
+
     this.seo.setJsonLd({
       '@context': 'https://schema.org',
-      '@type': 'Article',
-      headline: content.heading,
-      description: content.description,
-      inLanguage: this.lang,
-      dateModified: guide.updated,
-      author: {
-        '@type': 'Organization',
-        name: 'Ellas War',
-        url: this.seo.url('/'),
-      },
+      '@graph': [
+        {
+          '@type': 'Article',
+          headline: content.heading,
+          description: content.description,
+          image: this.seo.imageUrl(guide.screenshot),
+          inLanguage: this.lang,
+          datePublished: guide.published,
+          dateModified: guide.updated,
+          mainEntityOfPage: url,
+          author: this.seo.organization(),
+          publisher: this.seo.organization(),
+        },
+        // Same links as the breadcrumb at the top of the page
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: this.translate.instant('Home') as string,
+              item: this.seo.url('/'),
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: this.translate.instant('Guides') as string,
+              item: this.seo.url('/guides'),
+            },
+            { '@type': 'ListItem', position: 3, name: content.heading },
+          ],
+        },
+      ],
     });
   }
 }

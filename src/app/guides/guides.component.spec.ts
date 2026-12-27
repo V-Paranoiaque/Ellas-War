@@ -40,6 +40,39 @@ describe('GuidesComponent', () => {
     expect(h1?.textContent).toContain(GUIDES[0].content.en.heading);
   });
 
+  it('describes the guide and its breadcrumb to search engines', () => {
+    const guide = GUIDES[0];
+    create(guide.content.en.slug);
+    const script = document.head.querySelector(
+      'script[type="application/ld+json"]'
+    );
+    const [article, breadcrumb] = (
+      JSON.parse(script?.textContent ?? '{}') as {
+        '@graph': [
+          { datePublished: string; image: string },
+          { itemListElement: { name: string }[] },
+        ];
+      }
+    )['@graph'];
+
+    expect(article.datePublished).toEqual(guide.published);
+    expect(article.image).toMatch(/^https:.*\.jpg$/);
+    expect(breadcrumb.itemListElement.length).toEqual(3);
+    expect(breadcrumb.itemListElement[2].name).toEqual(
+      guide.content.en.heading
+    );
+  });
+
+  it('only links to guides that exist', () => {
+    for (const lang of ['en', 'fr'] as const) {
+      const slugs = GUIDES.map(guide => guide.content[lang].slug);
+      const text = JSON.stringify(GUIDES.map(guide => guide.content[lang]));
+      for (const link of text.matchAll(/\/guides\/([\w-]+)/g)) {
+        expect(slugs).toContain(link[1]);
+      }
+    }
+  });
+
   it('flags unknown guides', () => {
     expect(create('nope').componentInstance.notFound).toBe(true);
   });

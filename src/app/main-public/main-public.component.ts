@@ -163,17 +163,33 @@ export class MainPublicComponent implements OnInit, OnDestroy {
   setStructuredData() {
     this.seo.setJsonLd({
       '@context': 'https://schema.org',
-      '@type': 'VideoGame',
-      name: 'Ellas War',
-      url: this.seo.url('/'),
-      genre: 'Strategy',
-      gamePlatform: ['Web browser', 'Android', 'Windows', 'Linux'],
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-      sameAs: [
-        this.localevars.facebook,
-        ...Object.values(this.localevars.store),
-        environment.discord,
-      ].filter(link => link !== ''),
+      '@graph': [
+        // Site name shown by Google above the page title
+        {
+          '@type': 'WebSite',
+          name: 'Ellas War',
+          alternateName: 'Ellàs War',
+          url: this.seo.url('/'),
+          inLanguage: this.seo.getLanguage(),
+          publisher: this.seo.organization(),
+        },
+        {
+          '@type': 'VideoGame',
+          name: 'Ellas War',
+          url: this.seo.url('/'),
+          image: this.seo.imageUrl('city'),
+          inLanguage: this.seo.getLanguage(),
+          genre: 'Strategy',
+          playMode: 'MultiPlayer',
+          gamePlatform: ['Web browser', 'Android', 'Windows', 'Linux'],
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+          sameAs: [
+            this.localevars.facebook,
+            ...Object.values(this.localevars.store),
+            environment.discord,
+          ].filter(link => link !== ''),
+        },
+      ],
     });
   }
 

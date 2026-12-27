@@ -118,7 +118,7 @@ export class RankingalliancesComponent implements OnInit, OnDestroy {
     });
 
     this.subTitle = this.translate
-      .get('Watch the power of other alliances')
+      .get('Ellas War alliance ranking: members and victories')
       .subscribe((res: string) => {
         this.rankingalliancesComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);

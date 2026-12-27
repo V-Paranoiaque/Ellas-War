@@ -2,7 +2,8 @@ import { Guide } from '../guide.model';
 
 export const beginnersGuide: Guide = {
   id: 'beginners-guide',
-  updated: '2026-12-25',
+  published: '2026-12-23',
+  updated: '2026-12-27',
   screenshot: 'buildings',
   content: {
     en: {
@@ -82,7 +83,7 @@ export const beginnersGuide: Guide = {
         {
           heading: 'Recruit your first army',
           paragraphs: [
-            `Once you have huts, engage your first men. The quests ask for 50 to begin with, then for spies, and later for a barracks to train stronger units. The <a href="/discoverthegame/recruitment">recruitment page</a> and the <a href="/discoverthegame/army">army page</a> show what this looks like.`,
+            `Once you have huts, engage your first men. The quests ask for 50 to begin with, then for spies, and later for a barracks to train stronger units. The <a href="/discoverthegame/recruitment">recruitment page</a> and the <a href="/discoverthegame/army">army page</a> show what this looks like, and the <a href="/guides/greek-army-units">army units guide</a> tells you which unit beats which.`,
             'Two things stop units from fighting: lack of housing and lack of the resources they consume. When you prepare an attack, those units are shown in red. Check your huts and your stocks before blaming your strategy.',
             'Use your spies. The game advises it in plain words: spy on other cities to find the weak ones before you attack.',
           ],
@@ -225,7 +226,7 @@ export const beginnersGuide: Guide = {
         {
           heading: 'Recruter votre première armée',
           paragraphs: [
-            `Dès que vous avez des huttes, engagez vos premiers hommes. Les quêtes en demandent 50 pour commencer, puis des espions, et plus tard une caserne pour entraîner des unités plus fortes. Les pages <a href="/discoverthegame/recruitment">Recrutement</a> et <a href="/discoverthegame/army">Armée</a> montrent à quoi cela ressemble.`,
+            `Dès que vous avez des huttes, engagez vos premiers hommes. Les quêtes en demandent 50 pour commencer, puis des espions, et plus tard une caserne pour entraîner des unités plus fortes. Les pages <a href="/discoverthegame/recruitment">Recrutement</a> et <a href="/discoverthegame/army">Armée</a> montrent à quoi cela ressemble, et le <a href="/guides/unites-armee-grecque">guide des unités</a> vous dit laquelle est efficace contre laquelle.`,
             "Deux choses empêchent des unités de se battre : le manque de logements et le manque de ressources consommées. Quand vous préparez une attaque, ces unités apparaissent en rouge. Vérifiez vos huttes et vos stocks avant d'accuser votre stratégie.",
             "Servez-vous de vos espions. Le jeu le conseille clairement : espionnez les autres cités pour trouver les plus faibles avant d'attaquer.",
           ],

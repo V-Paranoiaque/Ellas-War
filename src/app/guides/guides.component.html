@@ -8,6 +8,13 @@
         <div class="card">
           @if (guide && content) {
           <article class="card-body px-2 px-sm-3 pb-3">
+            <nav [attr.aria-label]="'Breadcrumb' | translate">
+              <ol class="breadcrumb small mb-2">
+                <li class="breadcrumb-item"><a [routerLink]="['/']" [translate]="'Home'"></a></li>
+                <li class="breadcrumb-item"><a [routerLink]="['/guides']" [translate]="'Guides'"></a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ content.heading }}</li>
+              </ol>
+            </nav>
             <h1 class="text-center mb-2">{{ content.heading }}</h1>
             <p class="text-center text-body-secondary small mb-4">
               {{ 'Updated on' | translate }} <time [attr.datetime]="guide.updated">{{ guide.updated }}</time>

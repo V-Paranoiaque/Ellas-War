@@ -109,7 +109,7 @@ export class SitemapComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.sub = this.translate
-      .get('Find your way and visit ancient Greece')
+      .get('Ellas War sitemap: all the public pages')
       .subscribe((res: string) => {
         this.sitemapComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);

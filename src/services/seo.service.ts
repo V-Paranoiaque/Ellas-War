@@ -133,13 +133,27 @@ export class SeoService {
 
   /** Preview image: one of the screenshots in assets/i18n/{lang}/screenshot/web */
   setImage(screenshot: string) {
-    const language = this.getLanguage();
     this.meta.updateTag({
       property: 'og:image',
-      content: this.url(
-        `/assets/i18n/${language}/screenshot/web/${screenshot}.jpg`
-      ),
+      content: this.imageUrl(screenshot),
     });
+  }
+
+  /** Absolute URL of a screenshot, in the language of the domain */
+  imageUrl(screenshot: string) {
+    return this.url(
+      `/assets/i18n/${this.getLanguage()}/screenshot/web/${screenshot}.jpg`
+    );
+  }
+
+  /** Structured data of the team behind the site */
+  organization() {
+    return {
+      '@type': 'Organization',
+      name: 'Ellas War',
+      url: this.url('/'),
+      logo: this.url('/assets/favicon-normal.png'),
+    };
   }
 
   /** Structured data (schema.org) of the page */

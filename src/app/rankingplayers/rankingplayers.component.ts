@@ -118,7 +118,7 @@ export class RankingplayersComponent implements OnInit, OnDestroy {
     });
 
     this.subTitle = this.translate
-      .get('Watch your enemies on the player rankings')
+      .get('Ellas War player ranking: level, XP and victories')
       .subscribe((res: string) => {
         this.rankingplayersComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);

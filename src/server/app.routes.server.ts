@@ -4,8 +4,7 @@ import { RenderMode, ServerRoute } from '@angular/ssr';
  * Public pages rendered on the server so search engines get real HTML.
  * Their /api data is still loaded by the browser (see ServerHttpInterceptor).
  *
- * Other public routes (auth, confirm, deleteaccount, permalink, unsubscribe)
- * are one-off links that don't need indexing: they stay client-side.
+ * Every other route of app.routes.ts must be in `clientRendered` below.
  */
 const serverRendered = [
   '',
@@ -47,10 +46,61 @@ const serverRendered = [
   'teamrecruitment',
 ];
 
+/**
+ * Routes rendered by the browser only: one-off links, game pages (they need a
+ * connected player) and admin pages.
+ */
+const clientRendered = [
+  // One-off links that don't need indexing
+  'auth',
+  'auth/:provider',
+  'confirm/:id/:check',
+  'deleteaccount',
+  'permalink',
+  'permalink/:id',
+  'unsubscribe',
+  'unsubscribe/:id',
+  'unsubscribe/:id/:check',
+
+  // Game
+  'agora',
+  'alliance',
+  'altars',
+  'attacks',
+  'attacks-diamond',
+  'attacks-sanctuaries',
+  'attacks-seabattles',
+  'attacks-stats',
+  'attacks-war',
+  'city',
+  'details',
+  'diplomacy',
+  'games',
+  'getfavors',
+  'messages',
+  'mints',
+  'options',
+  'quests',
+  'sponsorship',
+  'statistics',
+  'storeroom',
+  'strategies',
+  'strategies/:type',
+  'support',
+  'support/:id',
+  'support/:id/:msg',
+
+  // Admin
+  'admin/**',
+];
+
 export const serverRoutes: ServerRoute[] = [
   ...serverRendered.map(
     (path): ServerRoute => ({ path, renderMode: RenderMode.Server })
   ),
-  // Everything else (game, admin, account pages): client-side rendering
-  { path: '**', renderMode: RenderMode.Client },
+  ...clientRendered.map(
+    (path): ServerRoute => ({ path, renderMode: RenderMode.Client })
+  ),
+  // Unknown URLs: the server answers a real 404 (see Page404Component)
+  { path: '**', renderMode: RenderMode.Server },
 ];

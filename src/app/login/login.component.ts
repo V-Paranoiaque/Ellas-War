@@ -94,7 +94,7 @@ export class LoginComponent implements OnInit, OnDestroy {
     });
 
     this.sub = this.translate
-      .get('Connect and Join your City')
+      .get('Log in to Ellas War and return to your city')
       .subscribe((res: string) => {
         this.loginComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);

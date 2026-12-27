@@ -2,7 +2,8 @@ import { Guide } from '../guide.model';
 
 export const ancientGreeceStrategyGameGuide: Guide = {
   id: 'ancient-greece-strategy-game',
-  updated: '2026-12-23',
+  published: '2026-12-23',
+  updated: '2026-12-27',
   screenshot: 'army',
   content: {
     en: {
@@ -36,7 +37,7 @@ export const ancientGreeceStrategyGameGuide: Guide = {
           paragraphs: [
             'The game counts twenty-seven units, each with its own characteristics. The core of your army is historical: hoplites and elite hoplites, slingers, peltasts, short bow and long bow archers, mounted archers, hippeis and even war elephants, joined by the Spartans of Ares and the Amazons of Artemis if you build their temples.',
             'Then myth joins in. Depending on your temples and your progress, you can field myrmidons, centaurs, cyclopes, griffins, harpies, manticores, satyrs, lampads, automatons, hecatoncheires and creatures of Tartarus.',
-            'Soldiers are not free once recruited. They have to be paid and supplied, which ties your <a href="/discoverthegame/army">army</a> directly to the economy you built. A varied army that your city can actually feed beats a huge one that starves.',
+            'Soldiers are not free once recruited. They have to be paid and supplied, which ties your <a href="/discoverthegame/army">army</a> directly to the economy you built. A varied army that your city can actually feed beats a huge one that starves. Our guide to the <a href="/guides/greek-army-units">Greek army units</a> gives their stats and what each one is good against.',
           ],
         },
         {
@@ -133,7 +134,7 @@ export const ancientGreeceStrategyGameGuide: Guide = {
           paragraphs: [
             'Le jeu propose vingt-sept unités, chacune avec ses caractéristiques. Le cœur de votre armée est historique : hoplites et hoplites d’élite, frondeurs, peltastes, archers à arc court et à arc long, archers à cheval, hippeis et même éléphants de guerre, rejoints par les Spartiates d’Arès et les Amazones d’Artémis si vous bâtissez leurs temples.',
             'Puis la mythologie s’en mêle. Selon vos temples et votre progression, vous pourrez aligner myrmidons, centaures, cyclopes, griffons, harpies, manticores, satyres, lampades, automates, hécatonchires et créatures du Tartare.',
-            'Une fois recrutés, vos soldats ne sont pas gratuits : il faut les payer et les ravitailler, ce qui lie directement votre <a href="/discoverthegame/army">armée</a> à l’économie que vous avez bâtie. Une armée variée que votre cité sait nourrir vaut mieux qu’une armée immense qui meurt de faim.',
+            'Une fois recrutés, vos soldats ne sont pas gratuits : il faut les payer et les ravitailler, ce qui lie directement votre <a href="/discoverthegame/army">armée</a> à l’économie que vous avez bâtie. Une armée variée que votre cité sait nourrir vaut mieux qu’une armée immense qui meurt de faim. Notre guide des <a href="/guides/unites-armee-grecque">unités de l’armée grecque</a> donne leurs stats et ce que chacune sait contrer.',
           ],
         },
         {

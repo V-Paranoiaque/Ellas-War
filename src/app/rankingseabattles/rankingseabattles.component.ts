@@ -102,7 +102,7 @@ export class RankingseabattlesComponent implements OnInit, OnDestroy {
     });
 
     this.subTitle = this.translate
-      .get('Sea Battles Ranking')
+      .get('Ellas War sea battles ranking: points and victories')
       .subscribe((res: string) => {
         this.rankingseabattlesComponentChangeDetectorRef.markForCheck();
         this.titleService.setTitle(res);

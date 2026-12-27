@@ -63,7 +63,7 @@ export class HelpComponent implements OnInit, OnDestroy {
     this.subDesc = Tools.setDescription(
       this.translate,
       this.metaService,
-      "Don't hesitate to contact us on Discord or Facebook. We will try to Answer you as soon as possible."
+      "Need help with Ellas War? Contact the team on Discord, on Facebook or with the contact form: we answer as soon as possible."
     );
   }
 

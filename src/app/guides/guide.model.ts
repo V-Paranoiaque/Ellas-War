@@ -51,6 +51,8 @@ export interface GuideContent {
 export interface Guide {
   /** Stable id shared by all languages */
   id: string;
+  /** First publication, ISO date (YYYY-MM-DD) */
+  published: string;
   /** Last content update, ISO date (YYYY-MM-DD) */
   updated: string;
   screenshot: GuideScreenshot;

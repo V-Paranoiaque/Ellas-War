@@ -2,7 +2,8 @@ import { Guide } from '../guide.model';
 
 export const greekGodsTemplesGuide: Guide = {
   id: 'greek-gods-temples',
-  updated: '2026-12-23',
+  published: '2026-12-23',
+  updated: '2026-12-27',
   screenshot: 'temples',
   content: {
     en: {
@@ -126,7 +127,7 @@ export const greekGodsTemplesGuide: Guide = {
         {
           heading: 'Which units do the Greek gods unlock?',
           paragraphs: [
-            'Several gods let you engage units you cannot get any other way. Here they are at a glance; the <a href="/discoverthegame/recruitment">recruitment page</a> shows where you engage them.',
+            'Several gods let you engage units you cannot get any other way. Here they are at a glance; the <a href="/guides/greek-army-units">army units guide</a> compares their stats, and the <a href="/discoverthegame/recruitment">recruitment page</a> shows where you engage them.',
           ],
           facts: [
             { label: 'Demeter', value: 'Furies, sent against enemy farms' },

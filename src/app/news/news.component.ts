@@ -87,7 +87,7 @@ export class NewsComponent implements OnInit, OnDestroy {
     this.subDesc = Tools.setDescription(
       this.translate,
       this.metaService,
-      'Ellas war news, follow us on social networks.'
+      'News of Ellas War, the free strategy game in ancient Greece: new versions, new features and announcements from the team.'
     );
   }
 

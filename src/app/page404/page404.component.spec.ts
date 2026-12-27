@@ -28,4 +28,16 @@ describe('Page404Component', () => {
     fixture.detectChanges();
     expect(app).toBeTruthy();
   });
+
+  it('should have a title and stay out of search results', () => {
+    const fixture = TestBed.createComponent(Page404Component);
+
+    fixture.detectChanges();
+    expect(document.title).toEqual('Page not Found');
+    expect(
+      document.head
+        .querySelector('meta[name="robots"]')
+        ?.getAttribute('content')
+    ).toEqual('noindex');
+  });
 });
