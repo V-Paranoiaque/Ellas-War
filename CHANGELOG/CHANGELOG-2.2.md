@@ -24,3 +24,4 @@
 * Add daily games: quiz, labyrinth and Strategos
 * Fix favicon not reset after a disconnection
 * Add a 5 day protection for new cities
+* Add 8 types of daily quests

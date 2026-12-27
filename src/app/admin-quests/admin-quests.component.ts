@@ -132,6 +132,21 @@ export class AdminQuestsComponent implements OnInit, OnDestroy {
     this.socket.removeListener('adminQuestRewardRefresh');
   }
 
+  /** Same rules as the server, which ignores the other quests */
+  questValid() {
+    const { level, levelmax, reward, type } = this.questInfo;
+    const between = (value: number, min: number, max: number) =>
+      Number.isInteger(value) && value >= min && value <= max;
+    return (
+      type !== '' &&
+      between(Number(this.questInfo.goal), 1, 4294967295) &&
+      between(reward, 1, 255) &&
+      between(level, 0, 10) &&
+      between(levelmax, 0, 10) &&
+      (levelmax === 0 || levelmax >= level)
+    );
+  }
+
   questSave() {
     if (this.questInfo.id == 0) {
       this.socket.emit('adminQuestNew', {

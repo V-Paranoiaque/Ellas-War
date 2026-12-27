@@ -23,7 +23,7 @@
             </option>
             <option value="3">
               {{
-              'Win { value } times in the javelin game'
+              'Make { value } moves or attacks in sea battles'
               | translate: { value: 'XX' }
               }}
             </option>
@@ -65,22 +65,53 @@
               }}
             </option>
             <option value="13">
-              {{ 'Buy { value } lottery tickets' | translate: { value: 'XX' } }}
+              {{
+              'Beat { value } cities of your level or higher'
+              | translate: { value: 'XX' }
+              }}
             </option>
             <option value="14">
               {{ 'Spend { value } Ambrosia' | translate: { value: 'XX' } }}
             </option>
             <option value="15">
-              {{ 'Scratch { value } tickets' | translate: { value: 'XX' } }}
+              {{
+              'Win { value } attacks with 3 unit types, each at least 10% of your army'
+              | translate: { value: 'XX' }
+              }}
             </option>
             <option value="16">
               {{
-              'Scratch { value } winning tickets' | translate: { value: 'XX' }
+              'Strengthen your sanctuaries { value } times'
+              | translate: { value: 'XX' }
               }}
             </option>
             <option value="17">
               {{
               'Connect { value } days in a row' | translate: { value: 'XX' }
+              }}
+            </option>
+            <option value="18">
+              {{
+              'Win { value } daily games'
+              | translate: { value: 'XX' }
+              }}
+            </option>
+            <option value="19">
+              {{
+              'Spy on { value } different cities'
+              | translate: { value: 'XX' }
+              }}
+            </option>
+            <option value="20">
+              {{
+              'Repel { value } attacks'
+              | translate: { value: 'XX' }
+              }}
+            </option>
+            <option value="21">
+              {{
+              'Buy { value } drachmas worth of resources'
+              | translate: { value: 'XX' }
               }}
             </option>
           </select>
@@ -105,7 +136,8 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" [translate]="'Close'"></button>
-        <button type="button" class="btn btn-primary" data-bs-dismiss="modal" (click)="questSave()" [translate]="'Confirm'"></button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal" [disabled]="!questValid()"
+          (click)="questSave()" [translate]="'Confirm'"></button>
       </div>
     </div>
   </div>

@@ -57,14 +57,17 @@
       @if (link === 'city') {
       <a class="btn btn-primary flex-grow-1" [routerLink]="['/']" [translate]="'Access to the city >>'"></a>
       }
-      @if (link === 'lotto') {
-      <a class="btn btn-primary flex-grow-1" [routerLink]="['/' + link]" [translate]="'Access to the lottery >>'"></a>
+      @if (link === 'games') {
+      <a class="btn btn-primary flex-grow-1" [routerLink]="['/' + link]" [translate]="'Access to the games >>'"></a>
+      }
+      @if (link === 'agora') {
+      <a class="btn btn-primary flex-grow-1" [routerLink]="['/' + link]" [translate]="'Access to the agora >>'"></a>
+      }
+      @if (link === 'attacks-seabattles') {
+      <a class="btn btn-primary flex-grow-1" [routerLink]="['/' + link]" [translate]="'Access to the sea battles >>'"></a>
       }
       @if (link === 'sanctuaries') {
       <a class="btn btn-primary flex-grow-1" [routerLink]="['/attacks']" [translate]="'Access to the sanctuaries >>'"></a>
-      }
-      @if (link === 'tickets') {
-      <a class="btn btn-primary flex-grow-1" [routerLink]="['/' + link]" [translate]="'Access to the tickets >>'"></a>
       }
     </div>
     }

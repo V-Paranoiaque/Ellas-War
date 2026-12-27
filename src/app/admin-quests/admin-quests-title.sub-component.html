@@ -15,8 +15,10 @@
   @case (3) {
   <span>
     {{
-    'Win { value } times in the javelin game'
-    | translate: { value: quest.quest_goal }
+    quest.quest_goal === 1
+    ? ('Make 1 move or attack in sea battles' | translate)
+    : ('Make { value } moves or attacks in sea battles'
+    | translate: { value: quest.quest_goal })
     }}
   </span>
   }
@@ -115,8 +117,10 @@
   @case (13) {
   <span>
     {{
-    'Buy { value } lottery tickets'
-    | translate: { value: quest.quest_goal }
+    quest.quest_goal === 1
+    ? ('Beat 1 city of your level or higher' | translate)
+    : ('Beat { value } cities of your level or higher'
+    | translate: { value: quest.quest_goal })
     }}
   </span>
   }
@@ -130,15 +134,66 @@
   @case (15) {
   <span>
     {{
-    'Scratch { value } tickets' | translate: { value: quest.quest_goal }
+    quest.quest_goal === 1
+    ? ('Win 1 attack with 3 unit types, each at least 10% of your army' | translate)
+    : ('Win { value } attacks with 3 unit types, each at least 10% of your army'
+    | translate: { value: quest.quest_goal })
     }}
   </span>
   }
   @case (16) {
   <span>
     {{
-    'Scratch { value } winning tickets'
+    quest.quest_goal === 1
+    ? ('Strengthen one of your sanctuaries' | translate)
+    : ('Strengthen your sanctuaries { value } times'
+    | translate: { value: quest.quest_goal })
+    }}
+  </span>
+  }
+  @case (17) {
+  <span>
+    {{
+    'Connect { value } days in a row'
     | translate: { value: quest.quest_goal }
+    }}
+  </span>
+  }
+  @case (18) {
+  <span>
+    {{
+    quest.quest_goal === 1
+    ? ('Win 1 daily game' | translate)
+    : ('Win { value } daily games'
+    | translate: { value: quest.quest_goal })
+    }}
+  </span>
+  }
+  @case (19) {
+  <span>
+    {{
+    quest.quest_goal === 1
+    ? ('Spy on 1 city' | translate)
+    : ('Spy on { value } different cities'
+    | translate: { value: quest.quest_goal })
+    }}
+  </span>
+  }
+  @case (20) {
+  <span>
+    {{
+    quest.quest_goal === 1
+    ? ('Repel 1 attack' | translate)
+    : ('Repel { value } attacks'
+    | translate: { value: quest.quest_goal })
+    }}
+  </span>
+  }
+  @case (21) {
+  <span>
+    {{
+    'Buy { value } drachmas worth of resources'
+    | translate: { value: quest.quest_goal | number: '' : currentLocale() }
     }}
   </span>
   }

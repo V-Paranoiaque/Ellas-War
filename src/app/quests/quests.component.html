@@ -112,11 +112,13 @@
                         }}" [quest]="quest" link="divine"></app-quests-daily>
               }
               @case (3) {
-              <app-quests-daily class="flex-grow-1 d-flex flex-column" subject="{{ 'Precision launcher' | translate }}"
+              <app-quests-daily class="flex-grow-1 d-flex flex-column" subject="{{ 'Admiral' | translate }}"
                 description="{{
-                          'Win { value } times in the javelin game'
-                            | translate: { value: quest.quest_goal }
-                        }}" [quest]="quest" link="city"></app-quests-daily>
+                          quest.quest_goal === 1
+                          ? ('Make 1 move or attack in sea battles' | translate)
+                          : ('Make { value } moves or attacks in sea battles'
+                          | translate: { value: quest.quest_goal })
+                        }}" [quest]="quest" link="attacks-seabattles"></app-quests-daily>
               }
               @case (4) {
               <app-quests-daily class="flex-grow-1 d-flex flex-column"
@@ -208,11 +210,13 @@
                         }}" [quest]="quest" link="attacks"></app-quests-daily>
               }
               @case (13) {
-              <app-quests-daily class="flex-grow-1 d-flex flex-column" subject="{{ 'Future millionaire' | translate }}"
+              <app-quests-daily class="flex-grow-1 d-flex flex-column" subject="{{ 'Giant Slayer' | translate }}"
                 description="{{
-                          'Buy { value } lottery tickets'
-                            | translate: { value: quest.quest_goal }
-                        }}" [quest]="quest" link="lotto"></app-quests-daily>
+                          quest.quest_goal === 1
+                          ? ('Beat 1 city of your level or higher' | translate)
+                          : ('Beat { value } cities of your level or higher'
+                          | translate: { value: quest.quest_goal })
+                        }}" [quest]="quest" link="attacks"></app-quests-daily>
               }
               @case (14) {
               <app-quests-daily class="flex-grow-1 d-flex flex-column" subject="{{ 'Food of the Gods' | translate }}"
@@ -222,18 +226,22 @@
                         }}" [quest]="quest" link="city"></app-quests-daily>
               }
               @case (15) {
-              <app-quests-daily class="flex-grow-1 d-flex flex-column" subject="{{ 'Tickler' | translate }}"
+              <app-quests-daily class="flex-grow-1 d-flex flex-column" subject="{{ 'Master Strategist' | translate }}"
                 description="{{
-                          'Scratch { value } tickets'
-                            | translate: { value: quest.quest_goal }
-                        }}" [quest]="quest" link="tickets"></app-quests-daily>
+                          quest.quest_goal === 1
+                          ? ('Win 1 attack with 3 unit types, each at least 10% of your army' | translate)
+                          : ('Win { value } attacks with 3 unit types, each at least 10% of your army'
+                          | translate: { value: quest.quest_goal })
+                        }}" [quest]="quest" link="attacks"></app-quests-daily>
               }
               @case (16) {
-              <app-quests-daily class="flex-grow-1 d-flex flex-column" subject="{{ 'Scraper winner' | translate }}"
+              <app-quests-daily class="flex-grow-1 d-flex flex-column" subject="{{ 'Architect' | translate }}"
                 description="{{
-                          'Scratch { value } winning tickets'
-                            | translate: { value: quest.quest_goal }
-                        }}" [quest]="quest" link="tickets"></app-quests-daily>
+                          quest.quest_goal === 1
+                          ? ('Strengthen one of your sanctuaries' | translate)
+                          : ('Strengthen your sanctuaries { value } times'
+                          | translate: { value: quest.quest_goal })
+                        }}" [quest]="quest" link="sanctuaries"></app-quests-daily>
               }
               @case (17) {
               <app-quests-daily class="flex-grow-1 d-flex flex-column" subject="{{ 'Loyal member' | translate }}"
@@ -241,6 +249,40 @@
                           'Connect { value } days in a row'
                             | translate: { value: quest.quest_goal }
                         }}" [quest]="quest" link="city"></app-quests-daily>
+              }
+              @case (18) {
+              <app-quests-daily class="flex-grow-1 d-flex flex-column" subject="{{ 'Champion of the Games' | translate }}"
+                description="{{
+                          quest.quest_goal === 1
+                          ? ('Win 1 daily game' | translate)
+                          : ('Win { value } daily games'
+                          | translate: { value: quest.quest_goal })
+                        }}" [quest]="quest" link="games"></app-quests-daily>
+              }
+              @case (19) {
+              <app-quests-daily class="flex-grow-1 d-flex flex-column" subject="{{ 'Eyes of the City' | translate }}"
+                description="{{
+                          quest.quest_goal === 1
+                          ? ('Spy on 1 city' | translate)
+                          : ('Spy on { value } different cities'
+                          | translate: { value: quest.quest_goal })
+                        }}" [quest]="quest" link="attacks"></app-quests-daily>
+              }
+              @case (20) {
+              <app-quests-daily class="flex-grow-1 d-flex flex-column" subject="{{ 'Unbreakable Wall' | translate }}"
+                description="{{
+                          quest.quest_goal === 1
+                          ? ('Repel 1 attack' | translate)
+                          : ('Repel { value } attacks'
+                          | translate: { value: quest.quest_goal })
+                        }}" [quest]="quest" link="attacks"></app-quests-daily>
+              }
+              @case (21) {
+              <app-quests-daily class="flex-grow-1 d-flex flex-column" subject="{{ 'Agora Merchant' | translate }}"
+                description="{{
+                          'Buy { value } drachmas worth of resources'
+                          | translate: { value: quest.quest_goal | number: '' : currentLocale() }
+                        }}" [quest]="quest" link="agora"></app-quests-daily>
               }
               }
             </div>
