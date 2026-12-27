@@ -1,0 +1,70 @@
+import { Routes } from '@angular/router';
+import { AdminActionsComponent } from './admin-actions/admin-actions.component';
+import { AdminAgoraComponent } from './admin-agora/admin-agora.component';
+import { AdminAimageComponent } from './admin-aimage/admin-aimage.component';
+import { AdminAlliancesComponent } from './admin-alliances/admin-alliances.component';
+import { AdminChatComponent } from './admin-chat/admin-chat.component';
+import { AdminComponent } from './admin/admin.component';
+import { AdminContactComponent } from './admin-contact/admin-contact.component';
+import { AdminDuplicateemailComponent } from './admin-duplicateemail/admin-duplicateemail.component';
+import { AdminDuplicateipComponent } from './admin-duplicateip/admin-duplicateip.component';
+import { AdminEmailsComponent } from './admin-emails/admin-emails.component';
+import { AdminHistoryComponent } from './admin-history/admin-history.component';
+import { AdminIpComponent } from './admin-ip/admin-ip.component';
+import { AdminMessagesComponent } from './admin-messages/admin-messages.component';
+import { AdminNewsComponent } from './admin-news/admin-news.component';
+import { AdminPage404Component } from './admin-page404/admin-page404.component';
+import { AdminPasswordtryComponent } from './admin-passwordtry/admin-passwordtry.component';
+import { AdminPausesComponent } from './admin-pauses/admin-pauses.component';
+import { AdminPermissionsComponent } from './admin-permissions/admin-permissions.component';
+import { AdminPimageComponent } from './admin-pimage/admin-pimage.component';
+import { AdminPlayersComponent } from './admin-players/admin-players.component';
+import { AdminPrayersComponent } from './admin-prayers/admin-prayers.component';
+import { AdminProfileComponent } from './admin-profile/admin-profile.component';
+import { AdminQuestsComponent } from './admin-quests/admin-quests.component';
+import { AdminResourcesComponent } from './admin-resources/admin-resources.component';
+import { AdminSeoComponent } from './admin-seo/admin-seo.component';
+import { AdminStoreroomComponent } from './admin-storeroom/admin-storeroom.component';
+import { AdminSupportComponent } from './admin-support/admin-support.component';
+import { AdminSupportMsgComponent } from './admin-support/admin-support-msg.component';
+import { AdminSuspiciousipComponent } from './admin-suspiciousip/admin-suspiciousip.component';
+import { AdminWarsComponent } from './admin-wars/admin-wars.component';
+
+/** Admin pages, downloaded only when an /admin address is opened */
+export const adminRoutes: Routes = [
+  { path: 'actions', component: AdminActionsComponent },
+  { path: 'agora', component: AdminAgoraComponent },
+  { path: 'aimage', component: AdminAimageComponent },
+  { path: 'alliances', component: AdminAlliancesComponent },
+  { path: 'chat', component: AdminChatComponent },
+  { path: 'contact', component: AdminContactComponent },
+  { path: 'contact/:id', component: AdminContactComponent },
+  { path: 'emails', component: AdminEmailsComponent },
+  { path: 'duplicateemail', component: AdminDuplicateemailComponent },
+  { path: 'duplicateip', component: AdminDuplicateipComponent },
+  { path: 'history', component: AdminHistoryComponent },
+  { path: 'ip', component: AdminIpComponent },
+  { path: 'ip/:ip', component: AdminIpComponent },
+  { path: 'messages', component: AdminMessagesComponent },
+  { path: 'news', component: AdminNewsComponent },
+  { path: 'news/:id', component: AdminNewsComponent },
+  { path: 'page404', component: AdminPage404Component },
+  { path: 'passwordtry', component: AdminPasswordtryComponent },
+  { path: 'pauses', component: AdminPausesComponent },
+  { path: 'permissions', component: AdminPermissionsComponent },
+  { path: 'pimage', component: AdminPimageComponent },
+  { path: 'players', component: AdminPlayersComponent },
+  { path: 'prayers', component: AdminPrayersComponent },
+  { path: 'profile/:id', component: AdminProfileComponent },
+  { path: 'quests', component: AdminQuestsComponent },
+  { path: 'resources', component: AdminResourcesComponent },
+  { path: 'seo', component: AdminSeoComponent },
+  { path: 'storeroom', component: AdminStoreroomComponent },
+  { path: 'support', component: AdminSupportComponent },
+  { path: 'support/:id', component: AdminSupportComponent },
+  { path: 'support/:id/:msg', component: AdminSupportMsgComponent },
+  { path: 'suspiciousip', component: AdminSuspiciousipComponent },
+  { path: 'wars', component: AdminWarsComponent },
+
+  { path: '**', component: AdminComponent },
+];
