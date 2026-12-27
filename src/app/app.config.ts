@@ -1,12 +1,9 @@
-import { BrowserModule, Title } from '@angular/platform-browser';
+import { Title } from '@angular/platform-browser';
 import { provideZoneChangeDetection, importProvidersFrom, inject } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { AppRoutingModule, routes } from './app.routes';
-import { DragDropModule } from '@angular/cdk/drag-drop';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { routes } from './app.routes';
 import { ModalModule } from 'ngx-bootstrap/modal';
 import {
-  OAuthModule,
   provideOAuthClient,
   UrlHelperService,
 } from 'angular-oauth2-oidc';
@@ -16,13 +13,12 @@ import {
 } from '@angular/common/http';
 import {
   provideTranslateService,
-  TranslateDirective,
-  TranslatePipe, TranslateService, TranslateStore
+  TranslateService,
+  TranslateStore,
 } from '@ngx-translate/core';
 
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 
-import { ClipboardModule } from 'ngx-clipboard';
 import { SocketComponent as Socket } from '../services/socketio.service';
 import { ToolsComponent as Tools } from '../services/tools.service';
 import { UserComponent as User } from '../services/user.service';
@@ -30,18 +26,6 @@ import { SeoTitle } from '../services/seo-title.service';
 
 export const appConfig = {
   bootstrap: [],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    ClipboardModule,
-    DragDropModule,
-    FormsModule,
-    OAuthModule.forRoot(),
-    ReactiveFormsModule,
-    ModalModule,
-    TranslateDirective,
-    TranslatePipe,
-  ],
   providers: [
     provideZoneChangeDetection(),
     TranslateStore,

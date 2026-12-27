@@ -1,7 +1,6 @@
 import { Location } from '@angular/common';
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { Router, provideRouter } from '@angular/router';
-import { AppRoutingModule, routes } from './app.routes';
+import { Router } from '@angular/router';
 import { appConfig } from './app.config';
 
 describe('The App Routing', () => {
@@ -10,8 +9,7 @@ describe('The App Routing', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [AppRoutingModule, ...appConfig.imports],
-      providers: [provideRouter(routes)],
+      providers: appConfig.providers,
     });
 
     router = TestBed.inject(Router);
