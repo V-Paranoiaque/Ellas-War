@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Ellas War
+Comment=Strategy game in Ancient Greece
+Exec=ellaswar
+Icon=ellaswar.png
+Terminal=false
+X-Lomiri-Touch=true
+X-Lomiri-Default-Department-ID=games

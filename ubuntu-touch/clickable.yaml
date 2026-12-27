@@ -1,0 +1,11 @@
+# Ubuntu Touch app (OpenStore): QtWebEngine shell around the Angular build.
+# Build www/ first from the repository root: npm run ubuntutouch:build
+# Then, from this folder: clickable build --arch arm64 (or armhf, amd64)
+clickable_minimum_required: 8.0.0
+builder: cmake
+kill: ellaswar
+# The repository root is mounted in the build container: the app reuses
+# the Sailfish OS local server (../sailfish/src) and the electron icon
+root_dir: ..
+src_dir: ${ROOT}/ubuntu-touch
+build_dir: ${ROOT}/ubuntu-touch/build/${ARCH_TRIPLET}/app

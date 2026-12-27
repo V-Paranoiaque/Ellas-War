@@ -14,6 +14,7 @@ describe('PlatformService', () => {
   afterEach(() => {
     delete window.ewElectron;
     delete window.ewSailfish;
+    delete window.ewUbuntuTouch;
     jest.restoreAllMocks();
   });
 
@@ -41,6 +42,18 @@ describe('PlatformService', () => {
     expect(service.getPlatform()).toBe('sailfish');
     expect(service.getPlatformCss()).toBe('platform-sailfish.css');
     // Not a Capacitor app: Google login uses the server side OAuth flow
+    expect(service.isNative()).toBe(false);
+
+    service.openExternal('https://ellaswar.com');
+    expect(openExternal).toHaveBeenCalledWith('https://ellaswar.com');
+  });
+
+  it('detects ubuntu touch through the injected bridge', () => {
+    const openExternal = jest.fn((url: string) => Promise.resolve(void url));
+    window.ewUbuntuTouch = { platform: 'ubuntutouch', openExternal };
+
+    expect(service.getPlatform()).toBe('ubuntutouch');
+    expect(service.getPlatformCss()).toBe('platform-ubuntutouch.css');
     expect(service.isNative()).toBe(false);
 
     service.openExternal('https://ellaswar.com');

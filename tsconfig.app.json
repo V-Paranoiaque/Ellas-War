@@ -8,6 +8,7 @@
   "files": [
     "src/main.ts",
     "src/polyfills/sailfish.ts",
+    "src/polyfills/ubuntutouch.ts",
     "src/server/main.server.ts",
     "src/server/server.ts"
   ],

@@ -8,8 +8,15 @@ import { Capacitor } from '@capacitor/core';
  * - android / ios: Capacitor native shell
  * - electron: desktop shell (see electron/main.cjs)
  * - sailfish: Sailfish OS native shell (see sailfish/)
+ * - ubuntutouch: Ubuntu Touch native shell (see ubuntu-touch/)
  */
-export type AppPlatform = 'web' | 'android' | 'ios' | 'electron' | 'sailfish';
+export type AppPlatform =
+  | 'web'
+  | 'android'
+  | 'ios'
+  | 'electron'
+  | 'sailfish'
+  | 'ubuntutouch';
 
 /** API exposed by electron/preload.cjs through contextBridge */
 export interface ElectronBridge {
@@ -23,10 +30,17 @@ export interface SailfishBridge {
   openExternal: (url: string) => Promise<void>;
 }
 
+/** API injected by the Ubuntu Touch local server (ubuntu-touch/bridge/bridge.js) */
+export interface UbuntuTouchBridge {
+  platform: 'ubuntutouch';
+  openExternal: (url: string) => Promise<void>;
+}
+
 declare global {
   interface Window {
     ewElectron?: ElectronBridge;
     ewSailfish?: SailfishBridge;
+    ewUbuntuTouch?: UbuntuTouchBridge;
   }
 }
 
@@ -48,6 +62,9 @@ export class PlatformService {
     }
     if (window.ewSailfish) {
       return 'sailfish';
+    }
+    if (window.ewUbuntuTouch) {
+      return 'ubuntutouch';
     }
     const platform = Capacitor.getPlatform();
     if (platform === 'android' || platform === 'ios') {
@@ -71,7 +88,8 @@ export class PlatformService {
 
   /** Open an URL in the system browser */
   openExternal(url: string): void {
-    const bridge = window.ewElectron ?? window.ewSailfish;
+    const bridge =
+      window.ewElectron ?? window.ewSailfish ?? window.ewUbuntuTouch;
     if (bridge) {
       void bridge.openExternal(url);
     } else {

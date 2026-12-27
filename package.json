@@ -34,7 +34,9 @@
     "ios:sync": "node scripts/sync-version.mjs && cap sync ios",
     "ios:open": "cap open ios",
     "sailfish:build": "BROWSERSLIST=\"Firefox >= 91\" ng build --configuration=sailfish && node scripts/sailfish-sync-version.mjs",
-    "sailfish:run": "npm run sailfish:build && sailfish/run-emulator.sh"
+    "sailfish:run": "npm run sailfish:build && sailfish/run-emulator.sh",
+    "ubuntutouch:build": "BROWSERSLIST=\"Chrome >= 87\" ng build --configuration=ubuntutouch && node scripts/ubuntutouch-sync-version.mjs",
+    "ubuntutouch:run": "npm run ubuntutouch:build && ubuntu-touch/run.sh"
   },
   "dependencies": {
     "@angular/common": "^22.3.4",
