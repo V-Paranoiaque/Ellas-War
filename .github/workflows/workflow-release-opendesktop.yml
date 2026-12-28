@@ -27,8 +27,33 @@ jobs:
           release-assets: |
             *.AppImage
             *.flatpak
-            *.dmg  description="macOS"
             app-release.apk  description="Android"
           # Hide (archive) the files of the previous version once the new
           # ones are uploaded
+          archive-previous: replaced
+
+      # The action fails when a pattern matches no file, and some releases
+      # have no .dmg: publish them separately, only when there are some
+      - name: Look for macOS files
+        id: mac
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          count=$(gh release view ${TAG:+"$TAG"} --repo "$GITHUB_REPOSITORY" \
+            --json assets --jq '[.assets[].name | select(endswith(".dmg"))] | length')
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+
+      - name: Publish macOS files
+        if: steps.mac.outputs.count != '0'
+        uses: LabyStudio/opendesktop-publish@1189234f8ceb3e6413a5474e52d84a2496baf79d # v1.1.1
+        with:
+          product-id: ${{ vars.OPENDESKTOP_PRODUCT_ID }}
+          username: ${{ secrets.OPENDESKTOP_USERNAME }}
+          password: ${{ secrets.OPENDESKTOP_PASSWORD }}
+          release: auto
+          release-assets: |
+            *.dmg  description="macOS"
+          # Already done by the first upload
+          release-notes: false
           archive-previous: replaced
