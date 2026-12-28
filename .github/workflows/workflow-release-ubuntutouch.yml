@@ -44,6 +44,10 @@ jobs:
       # arm64, armhf, amd64 (see ubuntu-touch/README.md)
       - name: Build packages
         working-directory: ubuntu-touch
+        env:
+          # clickable prefers podman, but rootless podman cannot unpack the
+          # Ubuntu Touch 24.04 images
+          CLICKABLE_DOCKER_COMMAND: docker
         run: |
           for arch in arm64 armhf amd64; do
             clickable build --arch "$arch"

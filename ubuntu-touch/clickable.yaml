@@ -3,6 +3,9 @@
 # Then, from this folder: clickable build --arch arm64 (or armhf, amd64)
 clickable_minimum_required: 8.0.0
 builder: cmake
+# Build against Ubuntu Touch 24.04, like "framework" in manifest.json
+# (clickable uses 20.04 and Qt 5.12 by default)
+qt_version: "5.15"
 kill: ellaswar
 # The repository root is mounted in the build container: the app reuses
 # the Sailfish OS local server (../sailfish/src) and the electron icon
