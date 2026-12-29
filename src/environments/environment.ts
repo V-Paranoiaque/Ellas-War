@@ -37,5 +37,10 @@ export const environment = {
     ios_client_id:
       '516434350883-qo9nfv1jnp5jvgqjikcnjdvf9g0piutp.apps.googleusercontent.com',
   },
+  microsoft: {
+    client_id: '2ff5eccb-1fdd-4f81-bf8d-8b6c98d4a764',
+    // Native sign-in in the Capacitor apps
+    native_redirect_url: 'com.ellaswar.ewnextmobile://auth/microsoft',
+  },
   discord: 'https://discord.gg/gbhWrPJjfh',
 };

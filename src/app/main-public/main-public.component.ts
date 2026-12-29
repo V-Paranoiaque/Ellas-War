@@ -38,6 +38,7 @@ import { MainRightSubComponent } from '../main/main-right.sub-component';
 import discordIcon from '@iconify-icons/logos/discord-icon';
 import facebookIcon from '@iconify-icons/logos/facebook';
 import googleIcon from '@iconify-icons/logos/google-icon';
+import microsoftIcon from '@iconify/icons-mdi/microsoft';
 
 @Component({
   selector: 'app-main-public',
@@ -96,6 +97,7 @@ export class MainPublicComponent implements OnInit, OnDestroy {
   discordIcon = discordIcon;
   facebookIcon = facebookIcon;
   googleIcon = googleIcon;
+  microsoftIcon = microsoftIcon;
 
   constructor() {
     this.loginForm = this.formBuilder.group({});

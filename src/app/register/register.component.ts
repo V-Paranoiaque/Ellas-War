@@ -35,6 +35,7 @@ import { PlatformService } from '../../services/platform.service';
 
 import facebookIcon from '@iconify-icons/logos/facebook';
 import googleIcon from '@iconify-icons/logos/google-icon';
+import microsoftIcon from '@iconify/icons-mdi/microsoft';
 
 @Component({
   selector: 'app-register',
@@ -72,6 +73,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
 
   facebookIcon = facebookIcon;
   googleIcon = googleIcon;
+  microsoftIcon = microsoftIcon;
 
   constructor() {
     this.registerForm = this.formBuilder.group({});

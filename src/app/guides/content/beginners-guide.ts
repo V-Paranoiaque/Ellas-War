@@ -20,7 +20,7 @@ export const beginnersGuide: Guide = {
         {
           heading: 'How to start: create your account and choose a server',
           paragraphs: [
-            `Registration on the <a href="/register">sign-up page</a> asks for a server, a username of at least 6 characters, an email address and a password of at least 8 characters. You can also log in with Google.`,
+            `Registration on the <a href="/register">sign-up page</a> asks for a server, a username of at least 6 characters, an email address and a password of at least 8 characters. You can also log in with Google or Microsoft.`,
             'The server list offers French, English and "Development (International)". Each server is its own world with its own players, and each one lives on its own site, so pick the language you want to play and chat in.',
             'A small tip: you can change your username in the <strong>Options</strong> menu, and the first change is free as long as you are still level 0.',
           ],
@@ -162,7 +162,7 @@ export const beginnersGuide: Guide = {
         {
           heading: 'Comment débuter : créer votre compte et choisir un serveur',
           paragraphs: [
-            `L'inscription sur la <a href="/register">page d'inscription</a> demande un serveur, un nom d'au moins 6 caractères, une adresse e-mail et un mot de passe d'au moins 8 caractères. Vous pouvez aussi vous connecter avec Google.`,
+            `L'inscription sur la <a href="/register">page d'inscription</a> demande un serveur, un nom d'au moins 6 caractères, une adresse e-mail et un mot de passe d'au moins 8 caractères. Vous pouvez aussi vous connecter avec Google ou Microsoft.`,
             'La liste propose les serveurs Français, Anglais et « Développement (International) ». Chaque serveur est un monde à part, avec ses propres joueurs et son propre site : choisissez la langue dans laquelle vous voulez jouer et discuter.',
             'Une astuce : vous pouvez changer votre nom dans le menu <strong>Options</strong>, et le premier changement est gratuit tant que vous restez niveau 0.',
           ],

@@ -29,6 +29,7 @@ import { MainLeftSubComponent } from '../main/main-left.sub-component';
 import { MainRightSubComponent } from '../main/main-right.sub-component';
 
 import googleIcon from '@iconify-icons/logos/google-icon';
+import microsoftIcon from '@iconify/icons-mdi/microsoft';
 
 @Component({
   selector: 'app-login',
@@ -61,6 +62,7 @@ export class LoginComponent implements OnInit, OnDestroy {
   loginError: number;
 
   googleIcon = googleIcon;
+  microsoftIcon = microsoftIcon;
 
   constructor() {
     this.loginForm = this.formBuilder.group({});

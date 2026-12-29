@@ -3,6 +3,14 @@ import { TestBed } from '@angular/core/testing';
 import { Capacitor } from '@capacitor/core';
 import { PlatformService } from './platform.service';
 
+const mockSocialLogin = {
+  initialize: jest.fn<(options: object) => Promise<void>>(),
+  login: jest.fn<(options: object) => Promise<object>>(),
+};
+jest.mock('@capgo/capacitor-social-login', () => ({
+  SocialLogin: mockSocialLogin,
+}));
+
 describe('PlatformService', () => {
   let service: PlatformService;
 
@@ -73,6 +81,28 @@ describe('PlatformService', () => {
       'https://ellaswar.com',
       '_blank',
       'noopener'
+    );
+  });
+
+  it('returns the ID token of the native Microsoft login', async () => {
+    const redirectUrl = 'com.ellaswar.ewnextmobile://auth/microsoft';
+    mockSocialLogin.initialize.mockResolvedValue();
+    mockSocialLogin.login.mockResolvedValue({ result: { idToken: 'token' } });
+
+    expect(await service.microsoftLogin('client', redirectUrl)).toBe('token');
+    expect(mockSocialLogin.initialize).toHaveBeenCalledWith({
+      oauth2: {
+        microsoft: expect.objectContaining({ appId: 'client', redirectUrl }),
+      },
+    });
+    expect(mockSocialLogin.login).toHaveBeenCalledWith({
+      provider: 'oauth2',
+      options: { providerId: 'microsoft' },
+    });
+
+    mockSocialLogin.login.mockResolvedValue({ result: { idToken: null } });
+    await expect(service.microsoftLogin('client', redirectUrl)).rejects.toThrow(
+      'No Microsoft ID token received'
     );
   });
 });

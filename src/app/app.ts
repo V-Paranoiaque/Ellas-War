@@ -5,7 +5,7 @@ import {
   OnDestroy,
   inject,
 } from '@angular/core';
-import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
+import { OAuthService } from 'angular-oauth2-oidc';
 import { Router, RouterModule } from '@angular/router';
 import { SocketComponent as Socket } from '../services/socketio.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -22,6 +22,7 @@ import { Subscription } from 'rxjs';
 import localeFr from '@angular/common/locales/fr';
 import { PlatformService } from '../services/platform.service';
 import { SeoService } from '../services/seo.service';
+import { oauthConfig } from '../services/oauth.config';
 
 @Component({
   selector: 'app-root',
@@ -79,15 +80,12 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   oauthInit() {
-    const authConfig: AuthConfig = {
-      issuer: 'https://accounts.google.com',
-      redirectUri: window.location.origin + '/auth/google',
-      clientId: environment.google.client_id,
-      scope: 'openid profile email',
-      strictDiscoveryDocumentValidation: false,
-    };
+    // The Microsoft token is only checked by the server
+    if (window.location.pathname.startsWith('/auth/microsoft')) {
+      return;
+    }
 
-    this.oauthService.configure(authConfig);
+    this.oauthService.configure(oauthConfig('google', window.location.origin));
     void this.oauthService.loadDiscoveryDocumentAndTryLogin();
   }
 
@@ -183,17 +181,16 @@ export class AppComponent implements OnInit, OnDestroy {
     this.socket.on('oauth2Server', (token: string) => {
       this.appComponentChangeDetectorRef.markForCheck();
       // Standard OAuth endpoint
+      const config = oauthConfig(this.user.oauthProvider, this.user.config.url);
       const params = new URLSearchParams({
-        client_id: environment.google.client_id,
-        response_type: 'id_token token',
+        client_id: config.clientId,
+        response_type: config.responseType,
         state: token,
-        redirect_uri: this.user.config.url + '/auth/google',
-        scope: 'profile email',
+        redirect_uri: config.redirectUri,
+        scope: config.scope,
         nonce: token,
       });
-      this.platform.openExternal(
-        'https://accounts.google.com/o/oauth2/v2/auth?' + params.toString()
-      );
+      this.platform.openExternal(config.loginUrl + '?' + params.toString());
     });
 
     this.socket.on('oauth2Close', () => {

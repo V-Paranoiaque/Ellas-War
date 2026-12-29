@@ -8,7 +8,9 @@ import { SocketComponent as Socket } from '../../services/socketio.service';
 import { ToolsComponent as Tools } from '../../services/tools.service';
 import { UserComponent as User } from '../../services/user.service';
 import googleIcon from '@iconify-icons/logos/google-icon';
+import microsoftIcon from '@iconify/icons-mdi/microsoft';
 import { environment } from './../../environments/environment';
+import { OauthProvider, oauthEvents } from '../../services/oauth.config';
 import {
   TranslateDirective,
   TranslatePipe,
@@ -41,10 +43,15 @@ export class AuthComponent implements OnInit {
 
   public confirmResult: number;
   public provider: string;
-  // Desktop login: Google token waiting for the confirmation of the player
-  public desktopLogin?: { token?: string; state?: string };
+  // Desktop login: token waiting for the confirmation of the player
+  public desktopLogin?: {
+    provider: OauthProvider;
+    token?: string;
+    state?: string;
+  };
 
   googleIcon = googleIcon;
+  microsoftIcon = microsoftIcon;
 
   constructor() {
     this.confirmResult = 0;
@@ -52,8 +59,6 @@ export class AuthComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.user.checkPermissions([0]);
-
     const provider = this.route.snapshot.paramMap.get('provider');
 
     switch (provider) {
@@ -70,6 +75,7 @@ export class AuthComponent implements OnInit {
         break;
 
       case 'google':
+      case 'microsoft':
         this.provider = provider;
         {
           const fragment = this.route.snapshot.fragment ?? '';
@@ -80,18 +86,23 @@ export class AuthComponent implements OnInit {
 
           // Same length as the tokens of oauth2Server
           if (state?.length === 32) {
-            this.desktopLogin = { token, state };
+            this.desktopLogin = { provider, token, state };
           } else {
-            this.googleLogin(token, state);
+            this.oauthLogin(provider, token, state);
           }
         }
         break;
     }
+
+    // A desktop login is confirmed from a browser, maybe already connected
+    if (!this.desktopLogin) {
+      this.user.checkPermissions([0]);
+    }
   }
 
-  googleLogin(token?: string, state?: string) {
+  oauthLogin(provider: OauthProvider, token?: string, state?: string) {
     this.desktopLogin = undefined;
-    this.socket.emit('mobileGoogle', {
+    this.socket.emit(oauthEvents[provider], {
       token: token,
       state: state,
       mobile: environment.mobile,

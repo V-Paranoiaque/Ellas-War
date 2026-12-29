@@ -33,7 +33,7 @@ To scan the code and export the results to SonarQube, run `npm run sonar`.
 
 ### Supported platforms
 
-| Platform | Supported | Details | Google Auth | In App purchases |
+| Platform | Supported | Details | Google & Microsoft Auth | In App purchases |
 | ------------- |:-------------:| ----- |:-----:|:-----:|
 | Android | :white_check_mark: | Capacitor | :white_check_mark: | :x: |
 | AppImages | :white_check_mark: | Electron | :white_check_mark: | :x: |

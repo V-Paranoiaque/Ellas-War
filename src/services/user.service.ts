@@ -5,6 +5,7 @@ import { environment } from './../environments/environment';
 import { SocketComponent as Socket } from './socketio.service';
 import { ToolsComponent as Tools } from './tools.service';
 import { PlatformService } from './platform.service';
+import { OauthProvider, oauthConfig, oauthEvents } from './oauth.config';
 
 type UserInfo = Record<string, unknown>;
 
@@ -26,6 +27,9 @@ export class UserComponent {
   private readonly oauthService = inject(OAuthService);
   private readonly socket = inject(Socket);
   private readonly platform = inject(PlatformService);
+
+  // Provider of the login in progress, for the answer of oauth2Server
+  oauthProvider: OauthProvider = 'google';
 
   private readonly initSignal = signal(0);
   private readonly infoSignal = signal<UserInfo>({});
@@ -353,7 +357,8 @@ export class UserComponent {
     void this.router
       .navigateByUrl('/', { skipLocationChange: true })
       .then(() => {
-        void this.router.navigate([currentUrl]);
+        // Keeps the parameters and the fragment of the url
+        void this.router.navigateByUrl(currentUrl);
       });
   }
 
@@ -565,28 +570,50 @@ export class UserComponent {
   }
 
   oauthGoogle() {
+    this.oauthLogin('google', () =>
+      this.platform.googleLogin(
+        environment.google.client_id,
+        environment.google.ios_client_id
+      )
+    );
+  }
+
+  oauthMicrosoft() {
+    this.oauthLogin('microsoft', () =>
+      this.platform.microsoftLogin(
+        environment.microsoft.client_id,
+        environment.microsoft.native_redirect_url
+      )
+    );
+  }
+
+  private oauthLogin(
+    provider: OauthProvider,
+    nativeLogin: () => Promise<string>
+  ) {
     if (environment.mobile == 0) {
+      this.oauthService.configure(
+        oauthConfig(provider, window.location.origin)
+      );
+      // The player may come back from the page of another provider
+      this.oauthService.resetImplicitFlow();
       this.oauthService.initImplicitFlow();
     }
-    //Native Google sign-in (Capacitor Android/iOS)
+    //Native sign-in (Capacitor Android/iOS)
     else if (this.platform.isNative()) {
-      this.platform
-        .googleLogin(
-          environment.google.client_id,
-          environment.google.ios_client_id
-        )
-        .then(
-          (idToken: string) => {
-            this.socket.emit('mobileGoogle', {
-              token: idToken,
-              extra: this.getExtra(),
-            });
-          },
-          (msg: unknown) => {
-            alert('error: ' + String(msg));
-          }
-        );
+      nativeLogin().then(
+        (idToken: string) => {
+          this.socket.emit(oauthEvents[provider], {
+            token: idToken,
+            extra: this.getExtra(),
+          });
+        },
+        (msg: unknown) => {
+          alert('error: ' + String(msg));
+        }
+      );
     } else {
+      this.oauthProvider = provider;
       this.socket.emit('oauth2Server', {
         extra: this.getExtra(),
       });

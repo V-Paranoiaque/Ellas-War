@@ -121,4 +121,33 @@ export class PlatformService {
     }
     return result.idToken;
   }
+
+  /**
+   * Native Microsoft sign-in (secure login page opened by the plugin).
+   * Returns the Microsoft ID token to send to the server.
+   */
+  async microsoftLogin(clientId: string, redirectUrl: string): Promise<string> {
+    const { SocialLogin } = await import('@capgo/capacitor-social-login');
+    const baseUrl = 'https://login.microsoftonline.com/common/oauth2/v2.0';
+    await SocialLogin.initialize({
+      oauth2: {
+        microsoft: {
+          appId: clientId,
+          authorizationBaseUrl: baseUrl + '/authorize',
+          accessTokenEndpoint: baseUrl + '/token',
+          redirectUrl,
+          scope: 'openid profile email',
+          pkceEnabled: true,
+        },
+      },
+    });
+    const res = await SocialLogin.login({
+      provider: 'oauth2',
+      options: { providerId: 'microsoft' },
+    });
+    if (!res.result.idToken) {
+      throw new Error('No Microsoft ID token received');
+    }
+    return res.result.idToken;
+  }
 }

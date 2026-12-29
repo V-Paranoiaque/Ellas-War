@@ -76,10 +76,14 @@
                 <button class="btn btn-success" type="submit" [translate]="'Register'"></button>
               </div>
             </form>
-            <div class="d-flex mt-4">
+            <div class="d-flex flex-wrap gap-2 mt-4">
               <button class="btn btn-grey flex-grow-1" (click)="user.oauthGoogle()">
                 <app-ic-icon [icon]="googleIcon" class="fs-6"></app-ic-icon>
                 {{ 'Login with Google' | translate }}
+              </button>
+              <button class="btn btn-grey flex-grow-1" (click)="user.oauthMicrosoft()">
+                <app-ic-icon [icon]="microsoftIcon" class="fs-6"></app-ic-icon>
+                {{ 'Login with Microsoft' | translate }}
               </button>
             </div>
           </div>

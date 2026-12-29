@@ -82,9 +82,13 @@
           <div id="social-buttons" class="card-body pb-0">
             <div class="row">
               <div class="col-12 text-center">
-                <button class="btn btn-grey" (click)="user.oauthGoogle()">
+                <button class="btn btn-grey m-1" (click)="user.oauthGoogle()">
                   <app-ic-icon [icon]="googleIcon" class="fs-6"></app-ic-icon>
                   {{ 'Login with Google' | translate }}
+                </button>
+                <button class="btn btn-grey m-1" (click)="user.oauthMicrosoft()">
+                  <app-ic-icon [icon]="microsoftIcon" class="fs-6"></app-ic-icon>
+                  {{ 'Login with Microsoft' | translate }}
                 </button>
               </div>
             </div>
