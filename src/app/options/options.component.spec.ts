@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import { TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { SocketComponent as Socket } from '../../services/socketio.service';
@@ -51,5 +52,22 @@ describe('OptionsComponent', () => {
 
     fixture.detectChanges();
     expect(app.emailError).toEqual(0);
+  });
+
+  it('Sends the password with the new email', () => {
+    const fixture = TestBed.createComponent(OptionsComponent);
+    const app = fixture.componentInstance;
+    const emit = jest
+      .spyOn(TestBed.inject(Socket), 'emit')
+      .mockReturnValue(undefined as never);
+
+    app.newEmail = 'new@e.com';
+    app.emailPassword = 'mypassword';
+    app.accountEmail();
+    expect(emit).toHaveBeenCalledWith('accountEmail', {
+      email: 'new@e.com',
+      password: 'mypassword',
+    });
+    emit.mockRestore();
   });
 });

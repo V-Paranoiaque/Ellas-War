@@ -61,6 +61,7 @@ export class OptionsComponent implements OnInit, OnDestroy {
 
   private renameError: number;
   public emailError: number;
+  public emailPassword = '';
   public passwordError: number;
 
   public confirm: string;
@@ -131,6 +132,11 @@ export class OptionsComponent implements OnInit, OnDestroy {
       this.passwordError = nb;
       this.socket.emit('accountPasswordPossible');
     });
+    this.socket.on('accountEmail', (nb: number) => {
+      this.optionsComponentChangeDetectorRef.markForCheck();
+      this.emailError = nb;
+      this.emailPassword = '';
+    });
     this.socket.on('accountPasswordPossible', (nb: number) => {
       this.optionsComponentChangeDetectorRef.markForCheck();
       this.accountPasswordPossible = nb;
@@ -170,6 +176,7 @@ export class OptionsComponent implements OnInit, OnDestroy {
     this.socket.removeListener('accountRename');
     this.socket.removeListener('pause');
     this.socket.removeListener('pauseAllowed');
+    this.socket.removeListener('accountEmail');
     this.socket.removeListener('accountPassword');
     this.socket.removeListener('accountPasswordPossible');
     this.socket.removeListener('languageModify');
@@ -190,7 +197,10 @@ export class OptionsComponent implements OnInit, OnDestroy {
   accountEmail() {
     this.emailError = 0;
     if (this.newEmail) {
-      this.socket.emit('accountEmail', this.newEmail);
+      this.socket.emit('accountEmail', {
+        email: this.newEmail,
+        password: this.emailPassword,
+      });
     } else {
       this.emailError = 1;
     }

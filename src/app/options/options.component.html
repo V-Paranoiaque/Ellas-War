@@ -141,8 +141,19 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        @if (emailError === 1) {
+        @switch (emailError) {
+        @case (1) {
         <div class="alert alert-danger center" [translate]="'Your email is empty or invalid'"></div>
+        }
+        @case (2) {
+        <div class="alert alert-danger center" [translate]="'This email is already used'"></div>
+        }
+        @case (3) {
+        <div class="alert alert-danger center" [translate]="'Bad password'"></div>
+        }
+        @case (4) {
+        <div class="alert alert-success center" [translate]="'Email changed successfully'"></div>
+        }
         }
 
         <strong for="oldemail" [translate]="'Old email'"></strong>
@@ -151,6 +162,11 @@
         <strong for="newemail" [translate]="'New email'"></strong>
         <input type="email" class="form-control" [(ngModel)]="newEmail" placeholder="{{ 'New email' | translate }}"
           id="newemail" />
+        @if (accountPasswordPossible === 1) {
+        <strong for="emailpassword" [translate]="'Password'"></strong>
+        <input type="password" class="form-control" [(ngModel)]="emailPassword"
+          placeholder="{{ 'Password' | translate }}" id="emailpassword" autocomplete="current-password" />
+        }
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" [translate]="'Close'"></button>
