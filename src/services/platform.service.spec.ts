@@ -32,6 +32,42 @@ describe('PlatformService', () => {
     expect(service.getPlatformCss()).toBe('platform.css');
   });
 
+  it('uses the passkeys on the website only', async () => {
+    expect(service.passkeyPossible()).toBe(false);
+
+    const credential = { toJSON: () => ({ id: 'key' }) };
+    const credentials = {
+      get: jest.fn(() => Promise.resolve(credential)),
+      create: jest.fn(() => Promise.resolve(credential)),
+    };
+    Object.defineProperty(navigator, 'credentials', {
+      value: credentials,
+      configurable: true,
+    });
+    Object.defineProperty(window, 'PublicKeyCredential', {
+      value: {
+        parseRequestOptionsFromJSON: (options: object) => options,
+        parseCreationOptionsFromJSON: (options: object) => options,
+      },
+      configurable: true,
+    });
+
+    expect(service.passkeyPossible()).toBe(true);
+    expect(await service.passkeyGet({ a: 1 })).toEqual({ id: 'key' });
+    expect(credentials.get).toHaveBeenCalledWith({ publicKey: { a: 1 } });
+    expect(await service.passkeyCreate({ b: 1 })).toEqual({ id: 'key' });
+    expect(credentials.create).toHaveBeenCalledWith({ publicKey: { b: 1 } });
+
+    window.ewElectron = {
+      platform: 'electron',
+      openExternal: () => Promise.resolve(),
+    };
+    expect(service.passkeyPossible()).toBe(false);
+
+    Reflect.deleteProperty(navigator, 'credentials');
+    Reflect.deleteProperty(window, 'PublicKeyCredential');
+  });
+
   it('detects electron through the preload bridge', () => {
     const openExternal = jest.fn((url: string) => Promise.resolve(void url));
     window.ewElectron = { platform: 'electron', openExternal };

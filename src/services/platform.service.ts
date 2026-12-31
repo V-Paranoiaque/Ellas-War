@@ -98,6 +98,39 @@ export class PlatformService {
   }
 
   /**
+   * Security keys and passkeys: only on the website (the apps have another
+   * origin), with a browser able to read the options of the server
+   */
+  passkeyPossible(): boolean {
+    return (
+      this.isBrowser() &&
+      this.getPlatform() === 'web' &&
+      typeof window.PublicKeyCredential?.parseRequestOptionsFromJSON ===
+        'function'
+    );
+  }
+
+  /** Use a registered key. Rejected if the player cancels */
+  async passkeyGet(options: object): Promise<object> {
+    const res = await navigator.credentials.get({
+      publicKey: PublicKeyCredential.parseRequestOptionsFromJSON(
+        options as PublicKeyCredentialRequestOptionsJSON
+      ),
+    });
+    return (res as PublicKeyCredential).toJSON() as object;
+  }
+
+  /** Register a new key. Rejected if the player cancels */
+  async passkeyCreate(options: object): Promise<object> {
+    const res = await navigator.credentials.create({
+      publicKey: PublicKeyCredential.parseCreationOptionsFromJSON(
+        options as PublicKeyCredentialCreationOptionsJSON
+      ),
+    });
+    return (res as PublicKeyCredential).toJSON() as object;
+  }
+
+  /**
    * Native Google sign-in (Android Credential Manager / iOS SDK).
    * Returns the Google ID token to send to the server. On iOS the server
    * client id is the web one, so the token audience is the same everywhere.

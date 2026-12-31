@@ -1,0 +1,47 @@
+<app-admin-left-menu></app-admin-left-menu>
+
+<main class="mt-1 mb-4">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-body">
+            <h1 class="text-center" [translate]="'Hash calculator'"></h1>
+
+            <form (ngSubmit)="calculate()">
+              <label class="fw-bold" for="hash-player" [translate]="'Player ID'"></label>
+              <input
+                class="form-control"
+                type="number"
+                id="hash-player"
+                name="hash-player"
+                min="1"
+                [(ngModel)]="playerId" />
+
+              <label class="fw-bold mt-2" for="hash-password" [translate]="'Password'"></label>
+              <input
+                class="form-control"
+                type="text"
+                id="hash-password"
+                name="hash-password"
+                autocomplete="off"
+                data-lpignore="true"
+                [(ngModel)]="password" />
+
+              <div class="text-center mt-2">
+                <button type="submit" class="btn btn-primary" [translate]="'Calculate'"></button>
+              </div>
+            </form>
+
+            @if (hash) {
+              <div class="fw-bold mt-2" [translate]="'Result'"></div>
+              <code class="text-break">{{ hash }}</code>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<app-main-private-bottom-menu></app-main-private-bottom-menu>

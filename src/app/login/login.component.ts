@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { SocketComponent as Socket } from '../../services/socketio.service';
 import { UserComponent as User } from '../../services/user.service';
+import { PlatformService } from '../../services/platform.service';
 import {
   FormBuilder,
   FormGroup,
@@ -53,6 +54,7 @@ export class LoginComponent implements OnInit, OnDestroy {
   translate = inject(TranslateService);
   private readonly socket = inject(Socket);
   user = inject(User);
+  private readonly platform = inject(PlatformService);
   private readonly formBuilder = inject(FormBuilder);
 
   private sub: Subscription;
@@ -60,6 +62,11 @@ export class LoginComponent implements OnInit, OnDestroy {
 
   loginForm: FormGroup;
   loginError: number;
+
+  // Question of the server, once the password is accepted
+  twoFactor?: { code: boolean; options: object | null };
+  twoFactorCode = '';
+  passkeyPossible = this.platform.passkeyPossible();
 
   googleIcon = googleIcon;
   microsoftIcon = microsoftIcon;
@@ -84,8 +91,16 @@ export class LoginComponent implements OnInit, OnDestroy {
         localStorage.setItem('token', data);
       } else {
         this.loginError = 1;
+        // The server asks again if another try is possible
+        this.twoFactor = undefined;
         localStorage.removeItem('token');
       }
+    });
+
+    this.socket.on('connectionTwoFactor', (question: object) => {
+      this.loginComponentChangeDetectorRef.markForCheck();
+      this.twoFactor = question as typeof this.twoFactor;
+      this.twoFactorCode = '';
     });
 
     this.loginForm = this.formBuilder.group({
@@ -110,6 +125,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.socket.removeListener('connection');
+    this.socket.removeListener('connectionTwoFactor');
     this.sub.unsubscribe();
     this.subDesc.unsubscribe();
   }
@@ -121,6 +137,26 @@ export class LoginComponent implements OnInit, OnDestroy {
       password: info.password,
       extra: this.user.getExtra(),
     });
+  }
+
+  sendCode() {
+    this.loginError = 0;
+    this.socket.emit('connectionTwoFactor', {
+      code: this.twoFactorCode.trim(),
+    });
+  }
+
+  sendPasskey(options: object) {
+    this.loginError = 0;
+    this.platform.passkeyGet(options).then(
+      passkey => {
+        this.socket.emit('connectionTwoFactor', { passkey });
+      },
+      () => {
+        this.loginComponentChangeDetectorRef.markForCheck();
+        this.loginError = 1;
+      }
+    );
   }
 
   selectServer() {

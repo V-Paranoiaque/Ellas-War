@@ -13,12 +13,66 @@
               <div
                 class="alert alert-danger text-center"
                 role="alert"
-                [translate]="'Wrong username or password'"></div>
+                [translate]="
+                  twoFactor
+                    ? 'Refused: check the code or the passkey, then try again'
+                    : 'Wrong username or password'
+                "></div>
+            }
+
+            @if (twoFactor) {
+              @if (twoFactor.code) {
+                <form (ngSubmit)="sendCode()">
+                  <label
+                    class="form-label fw-bold"
+                    for="twoFactorCode"
+                    [translate]="'2FA code'"></label>
+                  <input
+                    class="form-control mb-3"
+                    id="twoFactorCode"
+                    name="twoFactorCode"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    maxlength="6"
+                    required="required"
+                    [(ngModel)]="twoFactorCode" />
+                  <div class="d-grid col-sm-8 mx-auto mb-3">
+                    <button
+                      class="btn btn-success"
+                      type="submit"
+                      [disabled]="twoFactorCode.trim().length !== 6"
+                      [translate]="'Confirm'"></button>
+                  </div>
+                </form>
+              }
+              @if (twoFactor.options; as options) {
+                @if (passkeyPossible) {
+                  <div class="d-grid col-sm-8 mx-auto mb-3">
+                    <button
+                      class="btn btn-primary"
+                      type="button"
+                      (click)="sendPasskey(options)"
+                      [translate]="'Use a passkey'"></button>
+                  </div>
+                } @else if (!twoFactor.code) {
+                  <p
+                    class="text-center"
+                    [translate]="'Passkeys only work on the website, with a recent browser'"></p>
+                }
+              }
+              <div class="text-center">
+                <button
+                  class="btn btn-link"
+                  type="button"
+                  (click)="twoFactor = undefined; loginError = 0"
+                  [translate]="'Cancel'"></button>
+              </div>
             }
 
             <form
               method="POST"
               action="/login"
+              [class.d-none]="twoFactor"
               [formGroup]="loginForm"
               (ngSubmit)="onSubmit(loginForm.value)">
               <fieldset>

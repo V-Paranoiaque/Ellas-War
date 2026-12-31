@@ -206,6 +206,22 @@
                 aria-current="true">
                 <span class="ms-2" [translate]="'SEO'"></span>
               </a>
+              <a
+                href="/admin/2fa"
+                [routerLink]="['/admin/2fa']"
+                class="col-6"
+                data-bs-dismiss="modal"
+                aria-current="true">
+                <span class="ms-2" [translate]="'2FA Admin'"></span>
+              </a>
+              <a
+                href="/admin/hash"
+                [routerLink]="['/admin/hash']"
+                class="col-6"
+                data-bs-dismiss="modal"
+                aria-current="true">
+                <span class="ms-2" [translate]="'Hash calculator'"></span>
+              </a>
             }
           </div>
           <div class="modal-footer">
@@ -404,6 +420,20 @@
               class="list-group-item list-group-item-action ripple"
               aria-current="true">
               <span class="ms-2" [translate]="'SEO'"></span>
+            </a>
+            <a
+              href="/admin/2fa"
+              [routerLink]="['/admin/2fa']"
+              class="list-group-item list-group-item-action ripple"
+              aria-current="true">
+              <span class="ms-2" [translate]="'2FA Admin'"></span>
+            </a>
+            <a
+              href="/admin/hash"
+              [routerLink]="['/admin/hash']"
+              class="list-group-item list-group-item-action ripple"
+              aria-current="true">
+              <span class="ms-2" [translate]="'Hash calculator'"></span>
             </a>
           }
         </div>

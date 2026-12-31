@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { Admin2faComponent } from './admin-2fa/admin-2fa.component';
 import { AdminActionsComponent } from './admin-actions/admin-actions.component';
 import { AdminAgoraComponent } from './admin-agora/admin-agora.component';
 import { AdminAimageComponent } from './admin-aimage/admin-aimage.component';
@@ -9,6 +10,7 @@ import { AdminContactComponent } from './admin-contact/admin-contact.component';
 import { AdminDuplicateemailComponent } from './admin-duplicateemail/admin-duplicateemail.component';
 import { AdminDuplicateipComponent } from './admin-duplicateip/admin-duplicateip.component';
 import { AdminEmailsComponent } from './admin-emails/admin-emails.component';
+import { AdminHashComponent } from './admin-hash/admin-hash.component';
 import { AdminHistoryComponent } from './admin-history/admin-history.component';
 import { AdminIpComponent } from './admin-ip/admin-ip.component';
 import { AdminMessagesComponent } from './admin-messages/admin-messages.component';
@@ -32,6 +34,7 @@ import { AdminWarsComponent } from './admin-wars/admin-wars.component';
 
 /** Admin pages, downloaded only when an /admin address is opened */
 export const adminRoutes: Routes = [
+  { path: '2fa', component: Admin2faComponent },
   { path: 'actions', component: AdminActionsComponent },
   { path: 'agora', component: AdminAgoraComponent },
   { path: 'aimage', component: AdminAimageComponent },
@@ -42,6 +45,7 @@ export const adminRoutes: Routes = [
   { path: 'emails', component: AdminEmailsComponent },
   { path: 'duplicateemail', component: AdminDuplicateemailComponent },
   { path: 'duplicateip', component: AdminDuplicateipComponent },
+  { path: 'hash', component: AdminHashComponent },
   { path: 'history', component: AdminHistoryComponent },
   { path: 'ip', component: AdminIpComponent },
   { path: 'ip/:ip', component: AdminIpComponent },

@@ -508,6 +508,8 @@ export class UserComponent {
     return {
       mobile: environment.mobile,
       invite: localStorage.getItem('invite') ?? 0,
+      // The login page can ask for the 2FA
+      twoFactor: 1,
     };
   }
 

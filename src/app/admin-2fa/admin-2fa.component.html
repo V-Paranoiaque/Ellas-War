@@ -1,0 +1,124 @@
+<app-admin-left-menu></app-admin-left-menu>
+
+<main class="mt-1 mb-4">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-body">
+            <h1 class="text-center" id="twoFactorDesc" [translate]="'Master password 2FA'"></h1>
+
+            @if (status) {
+              @if (status.error) {
+                <div
+                  class="alert alert-danger text-center"
+                  role="alert"
+                  [translate]="'Refused: check the code or the passkey, then try again'"></div>
+              }
+
+              @if (status.list.length > 0) {
+                <table class="table" aria-labelledby="twoFactorDesc">
+                  <thead>
+                    <tr>
+                      <th scope="col" [translate]="'Type'"></th>
+                      <th scope="col" [translate]="'Name'"></th>
+                      <th scope="col" [translate]="'Date'"></th>
+                      <th scope="col" [translate]="'Last use'"></th>
+                      <th scope="col"></th>
+                    </tr>
+                  </thead>
+                  @for (method of status.list; track method.id) {
+                    <tr>
+                      <td [translate]="method.type === 'totp' ? 'Authenticator' : 'Passkey'"></td>
+                      <td class="text-break">{{ method.name }}</td>
+                      <td>{{ method.created * 1000 | date: 'dd/MM/yyyy, HH:mm' }}</td>
+                      <td>
+                        @if (method.last_used > 0) {
+                          {{ method.last_used * 1000 | date: 'dd/MM/yyyy, HH:mm' }}
+                        }
+                      </td>
+                      <td>
+                        <button
+                          type="button"
+                          class="btn btn-danger"
+                          (click)="remove(method.id)"
+                          [translate]="'Remove'"></button>
+                      </td>
+                    </tr>
+                  }
+                </table>
+                <label
+                  class="form-label fw-bold"
+                  for="code"
+                  [translate]="'Current code, needed for any change (leave empty to use a passkey)'"></label>
+                <input
+                  class="form-control mb-3"
+                  id="code"
+                  inputmode="numeric"
+                  autocomplete="one-time-code"
+                  maxlength="6"
+                  [(ngModel)]="code" />
+              } @else {
+                <div
+                  class="alert alert-warning text-center"
+                  role="alert"
+                  [translate]="'The master password is refused without 2FA'"></div>
+              }
+
+              @if (secret) {
+                <label
+                  class="form-label fw-bold"
+                  for="newCode"
+                  [translate]="'Scan the QR code with your authenticator or enter this key, then enter the code it gives'"></label>
+                <p class="text-break">
+                  <img
+                    class="d-block mb-2"
+                    [src]="qrCode"
+                    width="240"
+                    height="240"
+                    alt="{{ 'QR code' | translate }}" />
+                  <a [href]="uri">{{ secret }}</a>
+                </p>
+                <input
+                  class="form-control mb-3"
+                  id="newCode"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  maxlength="6"
+                  [(ngModel)]="newCode" />
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  (click)="save()"
+                  [translate]="'Confirm'"></button>
+              } @else {
+                <label class="form-label fw-bold" for="name" [translate]="'Name'"></label>
+                <input class="form-control mb-3" id="name" maxlength="64" [(ngModel)]="name" />
+                <button
+                  type="button"
+                  class="btn btn-primary me-2"
+                  [disabled]="!status.totp"
+                  (click)="add('totp')"
+                  [translate]="'Add an authenticator'"></button>
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  [disabled]="!passkeyPossible"
+                  (click)="add('passkey')"
+                  [translate]="'Add a passkey'"></button>
+                @if (!status.totp) {
+                  <p class="mt-2" [translate]="'TOTP_KEY is missing on the server'"></p>
+                }
+                @if (!passkeyPossible) {
+                  <p class="mt-2" [translate]="'Passkeys only work on the website, with a recent browser'"></p>
+                }
+              }
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<app-main-private-bottom-menu></app-main-private-bottom-menu>
