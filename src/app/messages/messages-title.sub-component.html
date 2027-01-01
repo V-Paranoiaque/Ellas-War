@@ -296,6 +296,9 @@
           | translate: { value: msg.title.username }
       }}</span>
     }
+    @case (34) {
+      <span [translate]="'Weekly objectives reached'"></span>
+    }
     @default {
       <span>
         @if (msg.msg_type > 0) {

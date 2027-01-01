@@ -61,6 +61,8 @@ export class AllianceArchivesTextSubComponent {
       ask_name: string;
       attacking_name: string;
       defender_name: string;
+      points: number;
+      target: number;
     };
     alliance_history_date: number;
   };

@@ -15,6 +15,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
 import { LocaleService } from '../../services/locale.service';
+import { IdToDivineBonusSubComponent } from '../city/id-to-divinebonus.sub-component';
 import { AttacksMessageSubComponent } from '../attacks/attacks-message.sub-component';
 import { EwIconSubComponent } from '../../services/ew-icon.service';
 import { FuryMessageSubComponent } from '../attacks/fury-message.sub-component';
@@ -30,6 +31,7 @@ import { SanctuaryMessageSubComponent } from './../sanctuary/sanctuary-message.s
     CommonModule,
     EwIconSubComponent,
     FuryMessageSubComponent,
+    IdToDivineBonusSubComponent,
     LostMessageSubComponent,
     RouterModule,
     SanctuaryMessageSubComponent,

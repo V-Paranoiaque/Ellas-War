@@ -28,5 +28,6 @@ export class AllianceArchivesTitleSubComponent {
     defender_name: string;
     member: string;
     chief_new: string;
+    reached: boolean;
   };
 }

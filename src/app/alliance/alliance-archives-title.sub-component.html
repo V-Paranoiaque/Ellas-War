@@ -152,6 +152,13 @@
     @case (17) {
       <span [translate]="'Defeat of your alliance'"></span>
     }
+    @case (18) {
+      @if (title.reached) {
+        <span [translate]="'Weekly objectives reached'"></span>
+      } @else {
+        <span [translate]="'Weekly objectives missed'"></span>
+      }
+    }
     @default {
       <span>{{ title }}</span>
     }

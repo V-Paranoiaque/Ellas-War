@@ -1,4 +1,5 @@
 {
+  "At least { value } active members are needed to succeed": "At least {{ value }} active members are needed to succeed",
   "Among the Greek gods, Ares is the one who helps attackers: his temple gives +15% offensive power to your army. And do not leave without setting your defensive strategy: it answers for you when your own city is attacked.": "Among the Greek gods, Ares is the one who helps attackers: <a href=\"/discoverthegame/temples\" class=\"link-secondary\">his temple</a> gives +15% offensive power to your army. And do not leave without setting <a href=\"/discoverthegame/defense\" class=\"link-secondary\">your defensive strategy</a>: it answers for you when your own city is attacked.",
   "An army has to be maintained. Your units consume resources and must be housed. When you prepare an attack, the units that lack housing or the resources they consume are shown in red, and they do not fight. Check your huts and your production before a battle.": "An army has to be maintained. Your units consume resources and must be housed. When you prepare an attack, the units that lack housing or the resources they consume are shown in red, and they do not fight. Check <a href=\"/discoverthegame/constructions\" class=\"link-secondary\">your huts and your production</a> before a battle.",
   "As your city grows, you get to build temples. There are 11 temples in all and you can only build 4. Four times during your progression you choose a new one, and the list is different each time.": "As your city grows, you get to <a href=\"/discoverthegame/temples\" class=\"link-secondary\">build temples</a>. There are 11 temples in all and you can only build 4. Four times during your progression you choose a new one, and the list is different each time.",
@@ -94,6 +95,7 @@
   "Conquest { value } sanctuaries": "Conquest {{ value }} sanctuaries",
   "Construct { value } buildings": "Construct {{ value }} buildings",
   "Choose a new Username for your account. It will cost you { value } favor(s).": "Choose a new Username for your account. It will cost you {{ value }} favor(s).",
+  "Daily quest validated: { value } points": "Daily quest validated: {{ value }} points",
   "Declaration of war from the alliance { value }": "Declaration of war from the alliance {{ value }}",
   "Declaration of war to the alliance { value }": "Declaration of war to the alliance {{ value }}",
   "Defeat against { value }": "Defeat against {{ value }}",
@@ -187,6 +189,7 @@
   "Use { value } Divine powers": "Use {{ value }} Divine powers",
   "Using Ellas War and any related services, through services ensuring anonymity in order to eliminate real user IP address": "Using Ellas War and any related services, through services ensuring anonymity in order to eliminate real user IP address, <a href=\"/confidentiality\" class=\"link-secondary\">is prohibited</a>.",
   "Victory against { value }": "Victory against {{ value }}",
+  "Victory during a war: { value } points": "Victory during a war: {{ value }} points",
   "Victory of { value } against { player }": "Victory of {{ value }} against {{ player }}",
   "Waiting in the alliance { value }": "Waiting in the alliance {{ value }}",
   "Wave { value }": "Wave {{ value }}",
@@ -215,6 +218,7 @@
   "You have satisfied Gaia and got these { value } deffensers as a reward.": "You have satisfied Gaia and got these {{ value }} deffensers as a reward. ",
   "You just declared war to { value } alliance, it will start in 24h.": "You just declared war to {{ value }} alliance, it will start in 24h.",
   "You must have the power of the Divine units level { value } to engage this unit.": "You must have the power of the Divine units level {{ value }} to engage this unit.",
+  "You need at least { value } points to get the reward": "You need at least {{ value }} points to get the reward",
   "You need to be level { value } to create an alliance": "You need to be level {{ value }} to create an alliance",
   "You start the game with { value } coins": "You start the game with {{ value }} coins",
   "You want a partnership with Ellas War and see your banner displayed on the site": "You want a partnership with Ellas War and see your banner displayed on the site, send us a message through <a href=\"/contactus\" class=\"link-secondary\">the contact page</a>. Tell us about your site and tell us why you want this partnership.",
@@ -225,10 +229,13 @@
   "Your alliance destroyed a pact with the alliance { value }.": "Your alliance destroyed a pact with the alliance {{ value }}.",
   "Your alliance destroyed a pact with the alliance { value }": "Your alliance destroyed a pact with the alliance {{ value }}",
   "Your alliance has refused a pact with the alliance { value }.": "Your alliance has refused a pact with the alliance {{ value }}.",
+  "Your alliance reached its weekly objectives: { value } / { max } points.": "Your alliance reached its weekly objectives: {{ value }} / {{ max }} points.",
   "Your alliance win { value } Drachmas": "Your alliance win {{ value }} Drachmas",
   "Your army will do its utmost to defend": "Your army will do its utmost to defend <a href=\"/discoverthegame\" class=\"link-secondary\">your city</a> or invade the enemy cities.",
   "Your city has resisted against { value }": "Your city has resisted against {{ value }}",
   "Your city was sacked by { value }": "Your city was sacked by {{ value }}",
   "Your enemies has saved { value } unities of his lost": "Your enemies has saved {{ value }} unities of his lost",
+  "Your points: { value } / { max }": "Your points: {{ value }} / {{ max }}",
+  "{ value } / { max } points": "{{ value }} / {{ max }} points",
   "Your production field can't be over { value }": "Your production field can't be over {{ value }}"
 }

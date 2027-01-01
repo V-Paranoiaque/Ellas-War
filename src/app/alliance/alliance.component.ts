@@ -26,6 +26,7 @@ import { AllianceGiftPopupSubComponent } from './alliance-gift-popup.sub-compone
 import { AllianceGiveFavorPopupSubComponent } from './alliance-give-favor-popup.sub-component';
 import { AllianceLeavePopupSubComponent } from './alliance-leave-popup.sub-component';
 import { AlliancePactManagePopupSubComponent } from './alliance-pact-manage-popup.sub-component';
+import { AllianceObjectiveSubComponent } from './alliance-objective.sub-component';
 import { AllianceProfilePopupSubComponent } from './alliance-profile-popup.sub-component';
 import { AllianceRankPopupSubComponent } from './alliance-rank-popup.sub-component';
 import { AllianceRequestsPopupSubComponent } from './alliance-requests-popup.sub-component';
@@ -62,6 +63,7 @@ import sportsMedal from '@iconify-icons/emojione-monotone/sports-medal';
     AllianceGiveFavorPopupSubComponent,
     AllianceLeavePopupSubComponent,
     AlliancePactManagePopupSubComponent,
+    AllianceObjectiveSubComponent,
     AllianceProfilePopupSubComponent,
     AllianceRankPopupSubComponent,
     AllianceRequestsPopupSubComponent,

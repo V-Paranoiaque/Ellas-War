@@ -49,6 +49,7 @@ export class AllianceArchivesPopupSubComponent implements OnInit, OnDestroy {
       defender_name: string;
       member: string;
       chief_new: string;
+      reached: boolean;
     };
     content: {
       attacker: string;
@@ -70,6 +71,8 @@ export class AllianceArchivesPopupSubComponent implements OnInit, OnDestroy {
       ask_name: string;
       attacking_name: string;
       defender_name: string;
+      points: number;
+      target: number;
     };
     alliance_history_date: number;
   }[];

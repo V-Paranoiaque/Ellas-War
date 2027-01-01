@@ -1,0 +1,43 @@
+@if (objective && settings) {
+<div class="card mb-2">
+  <div class="card-header" id="allianceObjectiveDesc" [translate]="'Weekly objectives'"></div>
+  <div class="card-body">
+    <div class="progress my-2" role="progressbar" aria-labelledby="allianceObjectiveDesc" aria-valuemin="0"
+      aria-valuemax="100" [attr.aria-valuenow]="percent">
+      <div class="progress-bar bg-success" [style.width.%]="percent"></div>
+    </div>
+    <div class="text-center fw-bold">
+      {{
+      '{ value } / { max } points' | translate: {
+      value: objective.points | number: '' : currentLocale(),
+      max: objective.target | number: '' : currentLocale()
+      }
+      }}
+    </div>
+    @if (objective.active < settings.active_min) {
+    <div class="text-center text-danger">
+      {{ 'At least { value } active members are needed to succeed' | translate: { value: settings.active_min } }}
+    </div>
+    } @else if (percent === 100) {
+    <div class="text-center text-success" [translate]="'The objectives are reached!'"></div>
+    }
+    <div class="text-center" [ngClass]="{ 'text-success': objective.mine >= settings.member_min }">
+      {{ 'Your points: { value } / { max }' | translate: { value: objective.mine, max: settings.member_max } }}
+    </div>
+
+    <ul class="mt-2 mb-2">
+      <li>{{ 'Daily quest validated: { value } points' | translate: { value: settings.quest } }}</li>
+      <li>{{ 'Victory during a war: { value } points' | translate: { value: settings.war_victory } }}</li>
+      <li>{{ 'You need at least { value } points to get the reward' | translate: { value: settings.member_min } }}</li>
+      <li [translate]="'The objectives are reset every Sunday at midnight'"></li>
+    </ul>
+
+    <strong [translate]="'Reward:'"></strong>
+    <ul class="mb-0">
+      @for (reward of rewards; track reward.bonus_id) {
+      <li>{{ reward.nb }} x <app-id-to-divinebonus [id]="reward.bonus_id"></app-id-to-divinebonus></li>
+      }
+    </ul>
+  </div>
+</div>
+}

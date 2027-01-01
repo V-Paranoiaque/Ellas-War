@@ -50,6 +50,9 @@ export class MessageContent {
   username = '';
   time = 0;
   content = {
+    points: 0,
+    target: 0,
+    bonus: [] as { bonus_id: number; nb: number }[],
     id: 0,
     time: 0,
     player_name: '',

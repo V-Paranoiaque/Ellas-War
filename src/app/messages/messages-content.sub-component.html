@@ -569,6 +569,23 @@
     }}
   </span>
   }
+  @case (34) {
+  <span>
+    <div>
+      {{
+      'Your alliance reached its weekly objectives: { value } / { max } points.' | translate: {
+      value: msg.content.points | number: '' : currentLocale(),
+      max: msg.content.target | number: '' : currentLocale()
+      }
+      }}
+    </div>
+    <br />
+    <strong [translate]="'Reward:'"></strong>
+    @for (reward of msg.content.bonus; track reward.bonus_id) {
+    <div>{{ reward.nb }} x <app-id-to-divinebonus [id]="reward.bonus_id"></app-id-to-divinebonus></div>
+    }
+  </span>
+  }
   @default {
   <span>TODO {{ full.msg_type }}</span>
   }

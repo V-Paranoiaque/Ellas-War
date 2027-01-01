@@ -255,6 +255,18 @@
     <app-ew-icon name="drachma" class="small-resource"></app-ew-icon>
   </span>
   }
+  @case (18) {
+  <span>
+    <div>
+      {{
+      '{ value } / { max } points' | translate: {
+      value: msg.content.points | number: '' : currentLocale(),
+      max: msg.content.target | number: '' : currentLocale()
+      }
+      }}
+    </div>
+  </span>
+  }
   @default {
   <span>{{ msg.content }}</span>
   }
