@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "516434350883",
+    "firebase_url": "https://ellaswar.firebaseio.com",
+    "project_id": "ellaswar",
+    "storage_bucket": "ellaswar.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:516434350883:android:1b47b6080aced6c8",
+        "android_client_info": {
+          "package_name": "com.ellaswar.ewnextmobile"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "516434350883-5id25fqdt6r2thuk6140n4qca1ku8anl.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAZumZHobBRAjc1b5JbXmGHtPGX-Xnx1Lw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "516434350883-5id25fqdt6r2thuk6140n4qca1ku8anl.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

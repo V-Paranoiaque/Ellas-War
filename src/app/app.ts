@@ -3,7 +3,10 @@ import {
   Component,
   OnInit,
   OnDestroy,
+  computed,
+  effect,
   inject,
+  untracked,
 } from '@angular/core';
 import { OAuthService } from 'angular-oauth2-oidc';
 import { Router, RouterModule } from '@angular/router';
@@ -67,6 +70,18 @@ export class AppComponent implements OnInit, OnDestroy {
     }
 
     inject(SeoService).init();
+
+    // At each login: the address of a device can change
+    const pushPlayer = computed(() =>
+      this.user.getPropertyNb('push') === 1 && this.user.pushPossible()
+        ? this.user.getPropertyNb('id')
+        : 0
+    );
+    effect(() => {
+      if (pushPlayer() > 0) {
+        void untracked(() => this.user.pushRegister());
+      }
+    });
 
     this.sub = this.socket.onChange.subscribe({
       next: (event: { action: string; username: string }) => {
@@ -166,6 +181,10 @@ export class AppComponent implements OnInit, OnDestroy {
       this.user.setConfig(data);
     });
 
+    this.socket.on('push', (body: string) => {
+      this.platform.pushShow(body);
+    });
+
     //oauth
     this.socket.on('connectionToken', (data?: { token: string }) => {
       this.appComponentChangeDetectorRef.markForCheck();
@@ -205,6 +224,7 @@ export class AppComponent implements OnInit, OnDestroy {
     this.socket.removeListener('ress');
     this.socket.removeListener('userRefresh');
     this.socket.removeListener('config');
+    this.socket.removeListener('push');
     this.socket.removeListener('connectionToken');
     this.socket.removeListener('oauth2Server');
     this.socket.removeListener('oauth2Close');

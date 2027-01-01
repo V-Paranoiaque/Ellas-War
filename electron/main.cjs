@@ -134,6 +134,9 @@ if (!app.requestSingleInstanceLock()) {
     }
   });
 
+  // Windows shows no notification without it (appId of electron-builder)
+  app.setAppUserModelId('com.ellaswar.ewnext');
+
   app.whenReady().then(() => {
     protocol.handle(SCHEME, (request) => {
       const file = resolveFile(request.url);

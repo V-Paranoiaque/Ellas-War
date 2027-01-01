@@ -32,6 +32,14 @@
             <label class="form-check-label fw-bold" for="gameSound" [translate]="'Sound'"></label>
           </div>
         </div>
+        @if (user.pushPossible()) {
+        <div class="mb-3">
+          <div class="form-check form-switch">
+            <input id="gamePush" class="form-check-input" type="checkbox" [(ngModel)]="push" (change)="pushModify()" />
+            <label class="form-check-label fw-bold" for="gamePush" [translate]="'Notifications: attacks, wars and messages'"></label>
+          </div>
+        </div>
+        }
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" [translate]="'Close'"></button>

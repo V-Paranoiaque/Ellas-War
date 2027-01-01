@@ -11,6 +11,15 @@ jest.mock('@capgo/capacitor-social-login', () => ({
   SocialLogin: mockSocialLogin,
 }));
 
+const mockMessaging = {
+  requestPermissions: jest.fn<() => Promise<object>>(),
+  getToken: jest.fn<(options?: object) => Promise<object>>(),
+};
+jest.mock('@capacitor-firebase/messaging', () => ({
+  FirebaseMessaging: mockMessaging,
+}));
+jest.mock('firebase/app', () => ({ initializeApp: jest.fn() }));
+
 describe('PlatformService', () => {
   let service: PlatformService;
 
@@ -140,5 +149,34 @@ describe('PlatformService', () => {
     await expect(service.microsoftLogin('client', redirectUrl)).rejects.toThrow(
       'No Microsoft ID token received'
     );
+  });
+
+  it('registers the apps and the website for the notifications', async () => {
+    const config = { vapidKey: 'key' };
+    mockMessaging.requestPermissions.mockResolvedValue({ receive: 'granted' });
+    mockMessaging.getToken.mockResolvedValue({ token: 'device' });
+    const worker = { register: jest.fn(), ready: Promise.resolve('worker') };
+    Object.defineProperty(navigator, 'serviceWorker', {
+      value: worker,
+      configurable: true,
+    });
+
+    expect(service.pushPossible(config)).toBe(false);
+    Object.defineProperty(window, 'PushManager', {
+      value: {},
+      configurable: true,
+    });
+    expect(service.pushPossible({ vapidKey: '' })).toBe(false);
+    expect(service.pushPossible(config)).toBe(true);
+    expect(await service.pushToken(config)).toBe('device');
+    expect(mockMessaging.getToken).toHaveBeenCalledWith({
+      vapidKey: 'key',
+      serviceWorkerRegistration: 'worker',
+    });
+
+    jest.spyOn(Capacitor, 'isNativePlatform').mockReturnValue(true);
+    expect(await service.pushToken()).toBe('device');
+    mockMessaging.requestPermissions.mockResolvedValue({ receive: 'denied' });
+    await expect(service.pushToken()).rejects.toThrow('refused');
   });
 });

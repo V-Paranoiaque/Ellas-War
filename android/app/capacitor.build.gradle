@@ -8,6 +8,7 @@ android {
 }
 
 dependencies {
+    implementation project(':capacitor-firebase-messaging')
     implementation project(':capacitor-app')
     implementation project(':capgo-capacitor-social-login')
 

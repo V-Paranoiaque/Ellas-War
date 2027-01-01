@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { environment } from './../environments/environment';
 import { SocketComponent as Socket } from './socketio.service';
 import { ToolsComponent as Tools } from './tools.service';
-import { PlatformService } from './platform.service';
+import { PlatformService, PushConfig } from './platform.service';
 import { OauthProvider, oauthConfig, oauthEvents } from './oauth.config';
 
 type UserInfo = Record<string, unknown>;
@@ -15,6 +15,7 @@ interface UserConfig {
   url: string;
   weather: string;
   development: number;
+  firebase?: PushConfig;
 }
 
 @Component({
@@ -490,7 +491,26 @@ export class UserComponent {
     }
   }
 
+  pushPossible() {
+    return this.platform.pushPossible(this.config.firebase);
+  }
+
+  /** Returns false if the player refuses the notifications on this device */
+  async pushRegister(): Promise<boolean> {
+    try {
+      const token = await this.platform.pushToken(this.config.firebase);
+      localStorage.setItem('push', token);
+      this.socket.emit('pushRegister', token);
+      return true;
+    } catch (err) {
+      console.error(err);
+      return false;
+    }
+  }
+
   disconnect() {
+    this.socket.emit('pushUnregister', localStorage.getItem('push'));
+    localStorage.removeItem('push');
     const localToken = localStorage.getItem('token');
     localStorage.removeItem('token');
     this.socket.emit('deconnection', {

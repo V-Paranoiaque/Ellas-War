@@ -9,6 +9,8 @@ const config: CapacitorConfig = {
   ios: {
     // Webview stays below the status bar (Cordova StatusBarOverlaysWebView=false)
     contentInset: 'automatic',
+    // No notifications (they need a paid Apple account): without Firebase
+    includePlugins: ['@capacitor/app', '@capgo/capacitor-social-login'],
   },
   // Keep the origins used by Cordova (https://localhost on Android,
   // app://localhost on iOS) so the localStorage (login token, server)

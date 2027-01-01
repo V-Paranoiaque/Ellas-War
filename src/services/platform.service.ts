@@ -1,6 +1,10 @@
 import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Capacitor } from '@capacitor/core';
+import type { FirebaseOptions } from 'firebase/app';
+
+/** Public config of the Firebase web app, given by the server */
+export type PushConfig = FirebaseOptions & { vapidKey: string };
 
 /**
  * Platforms the front-end can run on:
@@ -108,6 +112,53 @@ export class PlatformService {
       typeof window.PublicKeyCredential?.parseRequestOptionsFromJSON ===
         'function'
     );
+  }
+
+  /** iOS, Sailfish OS and Ubuntu Touch have no notifications */
+  pushPossible(config?: PushConfig): boolean {
+    if (!this.isBrowser()) {
+      return false;
+    }
+    const platform = this.getPlatform();
+    return platform === 'web'
+      ? !!config?.vapidKey && 'PushManager' in window
+      : ['android', 'electron'].includes(platform);
+  }
+
+  /**
+   * Ask the permission, and return the address of this device for the server.
+   * Empty on Electron, notified by the socket. Rejected if the player refuses
+   */
+  async pushToken(config?: PushConfig): Promise<string> {
+    if (this.getPlatform() === 'electron') {
+      return '';
+    }
+    // Loaded on demand, like the sign-in
+    if (!this.isNative()) {
+      const { initializeApp } = await import('firebase/app');
+      initializeApp(config!);
+    }
+    const { FirebaseMessaging } = await import('@capacitor-firebase/messaging');
+    const { receive } = await FirebaseMessaging.requestPermissions();
+    if (receive !== 'granted') {
+      throw new Error('Notifications refused');
+    }
+    if (this.isNative()) {
+      return (await FirebaseMessaging.getToken()).token;
+    }
+    await navigator.serviceWorker.register('/sw.js');
+    const res = await FirebaseMessaging.getToken({
+      vapidKey: config!.vapidKey,
+      serviceWorkerRegistration: await navigator.serviceWorker.ready,
+    });
+    return res.token;
+  }
+
+  /** Notification of the desktop app, when its window is not used */
+  pushShow(body: string): void {
+    if (this.getPlatform() === 'electron' && !document.hasFocus()) {
+      new Notification('Ellas War', { body }).onclick = () => window.focus();
+    }
   }
 
   /** Use a registered key. Rejected if the player cancels */

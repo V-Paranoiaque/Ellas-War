@@ -74,6 +74,7 @@ export class OptionsComponent implements OnInit, OnDestroy {
   public pauseAllowed: number;
   public pauseNb: number;
   public sound: number;
+  public push: number;
 
   cog = cog;
   crown = crown;
@@ -108,6 +109,7 @@ export class OptionsComponent implements OnInit, OnDestroy {
     this.pauseAllowed = 0;
     this.pauseNb = 4;
     this.sound = this.user.getPropertyNb('sound');
+    this.push = this.user.getPropertyNb('push');
     this.currentLanguage = this.user.getProperty('language') as string;
     this.currentStyle = this.user.getProperty('style') as string;
   }
@@ -243,6 +245,15 @@ export class OptionsComponent implements OnInit, OnDestroy {
 
   soundModify() {
     this.socket.emit('soundModify', this.sound);
+  }
+
+  async pushModify() {
+    if (this.push && !(await this.user.pushRegister())) {
+      this.push = 0;
+      this.optionsComponentChangeDetectorRef.markForCheck();
+      return;
+    }
+    this.socket.emit('pushModify', this.push);
   }
 
   styleChange(event: Event) {
