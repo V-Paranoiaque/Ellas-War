@@ -27,5 +27,10 @@ describe('MainPublicBottomMenuSubComponent', () => {
 
     fixture.detectChanges();
     expect(app).toBeTruthy();
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector(
+        'a[href="https://ellaswar.eu/download/"]'
+      )
+    ).not.toBeNull();
   });
 });

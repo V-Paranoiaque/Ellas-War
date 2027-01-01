@@ -4,6 +4,9 @@
     role="navigation"
     class="text-center">
     <a class="badge nav-link" [routerLink]="['/guides']" [translate]="'Guides'"></a>
+    @if (environment.mobile === 0) {
+    <a class="badge nav-link" [href]="seo.portalUrl('download')" [translate]="'Apps and downloads'"></a>
+    }
     <a class="badge nav-link" [routerLink]="['/sitemap']" [translate]="'Sitemap'"></a>
     <a class="badge nav-link" [routerLink]="['/tandcs']" [translate]="'Terms and Conditions of use'"
       ></a

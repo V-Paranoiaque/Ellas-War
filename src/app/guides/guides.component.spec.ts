@@ -56,7 +56,7 @@ describe('GuidesComponent', () => {
     )['@graph'];
 
     expect(article.datePublished).toEqual(guide.published);
-    expect(article.image).toMatch(/^https:.*\.jpg$/);
+    expect(article.image).toMatch(/^https:.*\.webp$/);
     expect(breadcrumb.itemListElement.length).toEqual(3);
     expect(breadcrumb.itemListElement[2].name).toEqual(
       guide.content.en.heading

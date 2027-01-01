@@ -43,4 +43,5 @@ export const environment = {
     native_redirect_url: 'com.ellaswar.ewnextmobile://auth/microsoft',
   },
   discord: 'https://discord.gg/gbhWrPJjfh',
+  portal: 'https://ellaswar.eu',
 };

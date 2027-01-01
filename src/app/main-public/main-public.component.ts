@@ -189,6 +189,7 @@ export class MainPublicComponent implements OnInit, OnDestroy {
             this.localevars.facebook,
             ...Object.values(this.localevars.store),
             environment.discord,
+            this.seo.portalUrl(),
           ].filter(link => link !== ''),
         },
       ],

@@ -137,13 +137,24 @@ export class SeoService {
       property: 'og:image',
       content: this.imageUrl(screenshot),
     });
+    this.meta.updateTag({ property: 'og:image:width', content: '1920' });
+    this.meta.updateTag({ property: 'og:image:height', content: '1080' });
   }
 
   /** Absolute URL of a screenshot, in the language of the domain */
   imageUrl(screenshot: string) {
     return this.url(
-      `/assets/i18n/${this.getLanguage()}/screenshot/web/${screenshot}.jpg`
+      `/assets/i18n/${this.getLanguage()}/screenshot/web/${screenshot}.webp`
     );
+  }
+
+  /** Portal of the game: presentation, apps and downloads */
+  portalUrl(page: 'home' | 'download' = 'home') {
+    const french = this.getLanguage() === 'fr';
+    if (page === 'download') {
+      return environment.portal + (french ? '/fr/telecharger/' : '/download/');
+    }
+    return environment.portal + (french ? '/fr/' : '/');
   }
 
   /** Structured data of the team behind the site */

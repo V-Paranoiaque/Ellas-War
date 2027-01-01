@@ -93,6 +93,28 @@ describe('SeoService', () => {
     );
   });
 
+  it('uses a screenshot as preview image', () => {
+    seo.update('/');
+    expect(
+      doc.head
+        .querySelector('meta[property="og:image"]')
+        ?.getAttribute('content')
+    ).toEqual(
+      'https://ellaswar.co.uk/assets/i18n/en/screenshot/web/city.webp'
+    );
+  });
+
+  it('links to the portal in the language of the site', () => {
+    expect(seo.portalUrl()).toEqual('https://ellaswar.eu/');
+    expect(seo.portalUrl('download')).toEqual('https://ellaswar.eu/download/');
+
+    jest.spyOn(seo, 'getLanguage').mockReturnValue('fr');
+    expect(seo.portalUrl()).toEqual('https://ellaswar.eu/fr/');
+    expect(seo.portalUrl('download')).toEqual(
+      'https://ellaswar.eu/fr/telecharger/'
+    );
+  });
+
   it('writes JSON-LD that cannot close its script element', () => {
     seo.setJsonLd({ name: '</script>' });
     const script = doc.head.querySelector('script[type="application/ld+json"]');

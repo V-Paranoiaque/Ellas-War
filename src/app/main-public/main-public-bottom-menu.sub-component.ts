@@ -6,6 +6,9 @@ import {
 } from '@ngx-translate/core';
 import { RouterModule } from '@angular/router';
 
+import { environment } from '../../environments/environment';
+import { SeoService } from '../../services/seo.service';
+
 @Component({
   selector: 'app-main-public-bottom-menu',
   templateUrl: './main-public-bottom-menu.sub-component.html',
@@ -14,4 +17,6 @@ import { RouterModule } from '@angular/router';
 })
 export class MainPublicBottomMenuSubComponent {
   translate = inject(TranslateService);
+  readonly seo = inject(SeoService);
+  readonly environment = environment;
 }
