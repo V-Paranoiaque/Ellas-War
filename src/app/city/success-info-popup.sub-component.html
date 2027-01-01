@@ -529,7 +529,7 @@
           title="{{ 'The best defense is the defense' | translate }}" text="{{
               'Win a war with { value } defensive victories'
                 | translate: { value: 10 }
-            }}" currently="{{ statsPlayer.gagner }}" point="1">
+            }}" point="1">
         </app-success-card>
         }
         @if (listDisplay[79] > 0) {
@@ -537,7 +537,7 @@
           title="{{ 'The best defense is the defense' | translate }}" text="{{
               'Win a war with { value } defensive victories'
                 | translate: { value: 50 }
-            }}" currently="{{ statsPlayer.gagner }}" point="2">
+            }}" point="2">
         </app-success-card>
         }
 
@@ -957,6 +957,27 @@
             }}" currently="{{ statsPlayer.nbdays }}" point="5">
         </app-success-card>
         }
+        @if (listDisplay[156] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[156] === 1 }"
+          title="{{ 'Faithful to the city' | translate }}" text="{{
+              'Connect every day for { value } days.' | translate: { value: 100 }
+            }}" currently="{{ statsPlayer.nbdays }}" point="1">
+        </app-success-card>
+        }
+        @if (listDisplay[157] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[157] === 1 }"
+          title="{{ 'Faithful to the city' | translate }}" text="{{
+              'Connect every day for { value } days.' | translate: { value: 200 }
+            }}" currently="{{ statsPlayer.nbdays }}" point="2">
+        </app-success-card>
+        }
+        @if (listDisplay[158] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[158] === 1 }"
+          title="{{ 'Faithful to the city' | translate }}" text="{{
+              'Connect every day for { value } days.' | translate: { value: 365 }
+            }}" currently="{{ statsPlayer.nbdays }}" point="3">
+        </app-success-card>
+        }
 
         <!-- Field -->
         @if (listDisplay[102] > 0) {
@@ -1138,42 +1159,42 @@
         @if (listDisplay[147] > 0) {
         <app-success-card [ngClass]="{ 'text-secondary': listDisplay[147] === 1 }"
           title="{{ 'Sea explorer' | translate }}" text="{{ 'Participate to 1 Sea Battle' | translate }}"
-          currently="{{ statsPlayer.sb_win }}" point="1">
+          currently="{{ statsPlayer.sb_participate }}" point="1">
         </app-success-card>
         }
         @if (listDisplay[148] > 0) {
         <app-success-card [ngClass]="{ 'text-secondary': listDisplay[148] === 1 }"
           title="{{ 'Sea explorer' | translate }}" text="{{
               'Participate to { value } Sea Battles' | translate: { value: 5 }
-            }}" currently="{{ statsPlayer.gagner }}" point="2">
+            }}" currently="{{ statsPlayer.sb_participate }}" point="2">
         </app-success-card>
         }
         @if (listDisplay[149] > 0) {
         <app-success-card [ngClass]="{ 'text-secondary': listDisplay[149] === 1 }"
           title="{{ 'Sea explorer' | translate }}" text="{{
               'Participate to { value } Sea Battles' | translate: { value: 10 }
-            }}" currently="{{ statsPlayer.gagner }}" point="3">
+            }}" currently="{{ statsPlayer.sb_participate }}" point="3">
         </app-success-card>
         }
         @if (listDisplay[150] > 0) {
         <app-success-card [ngClass]="{ 'text-secondary': listDisplay[150] === 1 }"
           title="{{ 'Sea explorer' | translate }}" text="{{
               'Participate to { value } Sea Battles' | translate: { value: 20 }
-            }}" currently="{{ statsPlayer.gagner }}" point="4">
+            }}" currently="{{ statsPlayer.sb_participate }}" point="4">
         </app-success-card>
         }
         @if (listDisplay[151] > 0) {
         <app-success-card [ngClass]="{ 'text-secondary': listDisplay[151] === 1 }"
           title="{{ 'Sea explorer' | translate }}" text="{{
               'Participate to { value } Sea Battles' | translate: { value: 50 }
-            }}" currently="{{ statsPlayer.gagner }}" point="5">
+            }}" currently="{{ statsPlayer.sb_participate }}" point="5">
         </app-success-card>
         }
         @if (listDisplay[152] > 0) {
         <app-success-card [ngClass]="{ 'text-secondary': listDisplay[152] === 1 }"
           title="{{ 'Sea explorer' | translate }}" text="{{
               'Participate to { value } Sea Battles' | translate: { value: 100 }
-            }}" currently="{{ statsPlayer.gagner }}" point="6">
+            }}" currently="{{ statsPlayer.sb_participate }}" point="6">
         </app-success-card>
         }
 
@@ -1184,32 +1205,233 @@
         }
         @if (listDisplay[142] > 0) {
         <app-success-card [ngClass]="{ 'text-secondary': listDisplay[142] === 1 }" title="{{ 'Sea leg' | translate }}"
-          text="{{ 'Win { value } Sea Battles' | translate: { value: 5 } }}" currently="{{ statsPlayer.gagner }}"
+          text="{{ 'Win { value } Sea Battles' | translate: { value: 5 } }}" currently="{{ statsPlayer.sb_win }}"
           point="2">
         </app-success-card>
         }
         @if (listDisplay[143] > 0) {
         <app-success-card [ngClass]="{ 'text-secondary': listDisplay[143] === 1 }" title="{{ 'Sea leg' | translate }}"
-          text="{{ 'Win { value } Sea Battles' | translate: { value: 10 } }}" currently="{{ statsPlayer.gagner }}"
+          text="{{ 'Win { value } Sea Battles' | translate: { value: 10 } }}" currently="{{ statsPlayer.sb_win }}"
           point="3">
         </app-success-card>
         }
         @if (listDisplay[144] > 0) {
         <app-success-card [ngClass]="{ 'text-secondary': listDisplay[144] === 1 }" title="{{ 'Sea leg' | translate }}"
-          text="{{ 'Win { value } Sea Battles' | translate: { value: 20 } }}" currently="{{ statsPlayer.gagner }}"
+          text="{{ 'Win { value } Sea Battles' | translate: { value: 20 } }}" currently="{{ statsPlayer.sb_win }}"
           point="4">
         </app-success-card>
         }
         @if (listDisplay[145] > 0) {
         <app-success-card [ngClass]="{ 'text-secondary': listDisplay[145] === 1 }" title="{{ 'Sea leg' | translate }}"
-          text="{{ 'Win { value } Sea Battles' | translate: { value: 50 } }}" currently="{{ statsPlayer.gagner }}"
+          text="{{ 'Win { value } Sea Battles' | translate: { value: 50 } }}" currently="{{ statsPlayer.sb_win }}"
           point="5">
         </app-success-card>
         }
         @if (listDisplay[146] > 0) {
         <app-success-card [ngClass]="{ 'text-secondary': listDisplay[146] === 1 }" title="{{ 'Sea leg' | translate }}"
-          text="{{ 'Win { value } Sea Battles' | translate: { value: 100 } }}" currently="{{ statsPlayer.gagner }}"
+          text="{{ 'Win { value } Sea Battles' | translate: { value: 100 } }}" currently="{{ statsPlayer.sb_win }}"
           point="6">
+        </app-success-card>
+        }
+
+        <!-- Sanctuaries -->
+        @if (listDisplay[153] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[153] === 1 }"
+          title="{{ 'Guardian of the sanctuary' | translate }}" text="{{ 'Own 1 sanctuary' | translate }}"
+          currently="{{ statsPlayer.sanctuaries }}" point="1">
+        </app-success-card>
+        }
+        @if (listDisplay[154] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[154] === 1 }"
+          title="{{ 'Guardian of the sanctuary' | translate }}" text="{{
+              'Own { value } sanctuaries at the same time' | translate: { value: 3 }
+            }}" currently="{{ statsPlayer.sanctuaries }}" point="2">
+        </app-success-card>
+        }
+        @if (listDisplay[155] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[155] === 1 }"
+          title="{{ 'Guardian of the sanctuary' | translate }}" text="{{
+              'Own { value } sanctuaries at the same time' | translate: { value: 5 }
+            }}" currently="{{ statsPlayer.sanctuaries }}" point="3">
+        </app-success-card>
+        }
+
+        <!-- Daily quests -->
+        @if (listDisplay[159] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[159] === 1 }"
+          title="{{ 'Daily hero' | translate }}" text="{{
+              'Complete { value } daily quests' | translate: { value: 10 }
+            }}" currently="{{ statsPlayer.daily_quests }}" point="1">
+        </app-success-card>
+        }
+        @if (listDisplay[160] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[160] === 1 }"
+          title="{{ 'Daily hero' | translate }}" text="{{
+              'Complete { value } daily quests' | translate: { value: 50 }
+            }}" currently="{{ statsPlayer.daily_quests }}" point="2">
+        </app-success-card>
+        }
+        @if (listDisplay[161] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[161] === 1 }"
+          title="{{ 'Daily hero' | translate }}" text="{{
+              'Complete { value } daily quests' | translate: { value: 200 }
+            }}" currently="{{ statsPlayer.daily_quests }}" point="3">
+        </app-success-card>
+        }
+        @if (listDisplay[162] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[162] === 1 }"
+          title="{{ 'Daily hero' | translate }}" text="{{
+              'Complete { value } daily quests' | translate: { value: 500 }
+            }}" currently="{{ statsPlayer.daily_quests }}" point="4">
+        </app-success-card>
+        }
+
+        <!-- Quest chests -->
+        @if (listDisplay[163] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[163] === 1 }"
+          title="{{ 'Pandora\'s box' | translate }}" text="{{ 'Open 1 quest chest' | translate }}"
+          currently="{{ statsPlayer.quest_chests }}" point="1">
+        </app-success-card>
+        }
+        @if (listDisplay[164] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[164] === 1 }"
+          title="{{ 'Pandora\'s box' | translate }}" text="{{
+              'Open { value } quest chests' | translate: { value: 10 }
+            }}" currently="{{ statsPlayer.quest_chests }}" point="2">
+        </app-success-card>
+        }
+        @if (listDisplay[165] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[165] === 1 }"
+          title="{{ 'Pandora\'s box' | translate }}" text="{{
+              'Open { value } quest chests' | translate: { value: 50 }
+            }}" currently="{{ statsPlayer.quest_chests }}" point="3">
+        </app-success-card>
+        }
+
+        <!-- Daily games -->
+        @if (listDisplay[166] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[166] === 1 }"
+          title="{{ 'Sharp mind' | translate }}" text="{{
+              'Win { value } daily games' | translate: { value: 10 }
+            }}" currently="{{ statsPlayer.games_won }}" point="1">
+        </app-success-card>
+        }
+        @if (listDisplay[167] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[167] === 1 }"
+          title="{{ 'Sharp mind' | translate }}" text="{{
+              'Win { value } daily games' | translate: { value: 50 }
+            }}" currently="{{ statsPlayer.games_won }}" point="2">
+        </app-success-card>
+        }
+        @if (listDisplay[168] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[168] === 1 }"
+          title="{{ 'Sharp mind' | translate }}" text="{{
+              'Win { value } daily games' | translate: { value: 200 }
+            }}" currently="{{ statsPlayer.games_won }}" point="3">
+        </app-success-card>
+        }
+
+        <!-- Ambrosia -->
+        @if (listDisplay[169] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[169] === 1 }"
+          title="{{ 'Nectar of the gods' | translate }}" text="{{
+              'Spend { value } Ambrosia'
+                | translate
+                  : {
+                      value:
+                        1000 | number: '' : currentLocale(),
+                    }
+            }}" currently="{{ statsPlayer.ambrosia_spent }}" point="1">
+        </app-success-card>
+        }
+        @if (listDisplay[170] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[170] === 1 }"
+          title="{{ 'Nectar of the gods' | translate }}" text="{{
+              'Spend { value } Ambrosia'
+                | translate
+                  : {
+                      value:
+                        10000 | number: '' : currentLocale(),
+                    }
+            }}" currently="{{ statsPlayer.ambrosia_spent }}" point="2">
+        </app-success-card>
+        }
+        @if (listDisplay[171] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[171] === 1 }"
+          title="{{ 'Nectar of the gods' | translate }}" text="{{
+              'Spend { value } Ambrosia'
+                | translate
+                  : {
+                      value:
+                        50000 | number: '' : currentLocale(),
+                    }
+            }}" currently="{{ statsPlayer.ambrosia_spent }}" point="3">
+        </app-success-card>
+        }
+
+        <!-- Diamond -->
+        @if (listDisplay[172] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[172] === 1 }"
+          title="{{ 'Diamond thief' | translate }}" text="{{ 'Take the Diamond' | translate }}"
+          currently="{{ statsPlayer.diamond_steal }}" point="1">
+        </app-success-card>
+        }
+        @if (listDisplay[173] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[173] === 1 }"
+          title="{{ 'Diamond thief' | translate }}" text="{{
+              'Take the Diamond { value } times' | translate: { value: 10 }
+            }}" currently="{{ statsPlayer.diamond_steal }}" point="2">
+        </app-success-card>
+        }
+        @if (listDisplay[174] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[174] === 1 }"
+          title="{{ 'Diamond thief' | translate }}" text="{{
+              'Take the Diamond { value } times' | translate: { value: 50 }
+            }}" currently="{{ statsPlayer.diamond_steal }}" point="3">
+        </app-success-card>
+        }
+
+        @if (listDisplay[175] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[175] === 1 }"
+          title="{{ 'Diamond Keeper' | translate }}" text="{{ 'Win the Diamond challenge' | translate }}"
+          currently="{{ statsPlayer.diamond_win }}" point="1">
+        </app-success-card>
+        }
+        @if (listDisplay[176] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[176] === 1 }"
+          title="{{ 'Diamond Keeper' | translate }}" text="{{
+              'Win the Diamond challenge { value } times' | translate: { value: 5 }
+            }}" currently="{{ statsPlayer.diamond_win }}" point="2">
+        </app-success-card>
+        }
+        @if (listDisplay[177] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[177] === 1 }"
+          title="{{ 'Diamond Keeper' | translate }}" text="{{
+              'Win the Diamond challenge { value } times' | translate: { value: 10 }
+            }}" currently="{{ statsPlayer.diamond_win }}" point="3">
+        </app-success-card>
+        }
+
+        <!-- Alliance objectives -->
+        @if (listDisplay[178] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[178] === 1 }"
+          title="{{ 'All together' | translate }}"
+          text="{{ 'Succeed 1 weekly objective with your alliance' | translate }}"
+          currently="{{ statsPlayer.alliance_objectives }}" point="1">
+        </app-success-card>
+        }
+        @if (listDisplay[179] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[179] === 1 }"
+          title="{{ 'All together' | translate }}" text="{{
+              'Succeed { value } weekly objectives with your alliance' | translate: { value: 10 }
+            }}" currently="{{ statsPlayer.alliance_objectives }}" point="2">
+        </app-success-card>
+        }
+        @if (listDisplay[180] > 0) {
+        <app-success-card [ngClass]="{ 'text-secondary': listDisplay[180] === 1 }"
+          title="{{ 'All together' | translate }}" text="{{
+              'Succeed { value } weekly objectives with your alliance' | translate: { value: 50 }
+            }}" currently="{{ statsPlayer.alliance_objectives }}" point="3">
         </app-success-card>
         }
 

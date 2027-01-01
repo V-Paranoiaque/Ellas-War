@@ -50,7 +50,16 @@ export class SuccessInfoPopupSubComponent implements OnInit, OnDestroy {
     classh: 0,
     classh10: 0,
     nbdays: 0,
+    sb_participate: 0,
     sb_win: 0,
+    sanctuaries: 0,
+    daily_quests: 0,
+    quest_chests: 0,
+    games_won: 0,
+    ambrosia_spent: 0,
+    diamond_steal: 0,
+    diamond_win: 0,
+    alliance_objectives: 0,
   };
   public hfNext: { id: number; type: number }[];
   public hfDisplay: { id: number; type: number }[];
