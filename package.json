@@ -1,7 +1,7 @@
 {
   "name": "@v-paranoiaque/ew",
   "description": "Front-end of the Ellas War Game",
-  "version": "2.2.3",
+  "version": "2.3.0",
   "homepage": "https://ellaswar.eu",
   "author": {
     "name": "Ellas War Team",
@@ -52,7 +52,7 @@
     "@capacitor/app": "^9.0.3",
     "@capacitor/core": "^9.2.1",
     "@capacitor/ios": "^9.2.1",
-    "@capgo/capacitor-social-login": "^9.0.3",
+    "@capgo/capacitor-social-login": "^9.0.4",
     "@ngx-translate/core": "^18.2.0",
     "@ngx-translate/http-loader": "^18.2.0",
     "angular-oauth2-oidc": "^22.0.2",
@@ -67,10 +67,10 @@
     "zone.js": "^0.16.4"
   },
   "devDependencies": {
-    "@angular-eslint/builder": "22.9.0",
-    "@angular-eslint/schematics": "22.9.0",
+    "@angular-eslint/builder": "22.9.1",
+    "@angular-eslint/schematics": "22.9.1",
     "@angular/build": "^22.3.2",
-    "@angular/cdk": "^22.3.5",
+    "@angular/cdk": "^22.3.6",
     "@angular/cli": "~22.3.2",
     "@angular/compiler-cli": "^22.3.4",
     "@capacitor/cli": "^9.2.1",
@@ -99,8 +99,8 @@
     "@types/jest": "^30.0.0",
     "@types/jest-axe": "^3.5.9",
     "@types/node": "^26.6.12",
-    "angular-eslint": "^22.9.0",
-    "electron": "^45.8.2",
+    "angular-eslint": "^22.9.1",
+    "electron": "^45.8.3",
     "electron-builder": "^26.18.1",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
@@ -111,7 +111,7 @@
     "jest-junit": "^17.0.0",
     "jest-preset-angular": "^18.0.0",
     "prettier": "^3.10.3",
-    "typescript-eslint": "^8.77.0"
+    "typescript-eslint": "^8.79.0"
   },
   "overrides": {
     "node-forge": "^1.4.4",

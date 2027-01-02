@@ -9,7 +9,7 @@
       "desktop": "ellaswar.desktop"
     }
   },
-  "version": "2.2.3",
+  "version": "2.3.0",
   "maintainer": "Ellas War Team <contact@ellaswar.com>",
   "framework": "ubuntu-touch-24.04-1.x"
 }
