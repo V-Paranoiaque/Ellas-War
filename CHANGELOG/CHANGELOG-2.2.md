@@ -15,13 +15,13 @@
 * Code optimization
 * Fix account reset when blocked
 * Fix lightning cost calculation
-* Fix multiple oage refresh
+* Fix multiple page refresh
 * Fix spying from the diamond page
 * Improve SEO
 
 # 2.2.3
 * Search feature in the player ranking
-* Add daily games: quiz, labyrinth and Strategos
+* Add daily games: quiz, labyrinth and Strategies
 * Fix favicon not reset after a disconnection
 * Add a 5 day protection for new cities
 * Add 8 types of daily quests
